@@ -1,0 +1,13 @@
+// Costos y duracion son estimaciones didacticas: NO son cotizaciones ni disponibilidad comprobada.
+export const destinos = [
+ {id:'copan',nombre:'Copán Ruinas',departamento:'Copán',categoria:'Cultura',emoji:'🏛️',lat:14.8401,lon:-89.1437,costo:1800,dias:2,color:'terracotta',descripcion:'Patrimonio arqueológico y recorridos culturales por el occidente hondureño.',actividades:['Arqueología','Historia maya','Caminatas culturales'],ar:true},
+ {id:'roatan',nombre:'Roatán',departamento:'Islas de la Bahía',categoria:'Playa',emoji:'🏝️',lat:16.3170,lon:-86.5378,costo:5200,dias:3,color:'turquoise',descripcion:'Playas caribeñas, arrecifes y actividades marinas.',actividades:['Snorkel','Playas','Naturaleza'],ar:false},
+ {id:'yojoa',nombre:'Lago de Yojoa',departamento:'Cortés / Santa Bárbara',categoria:'Naturaleza',emoji:'🌿',lat:14.8744,lon:-87.9826,costo:1200,dias:1,color:'forest',descripcion:'Paisajes de lago, observación de aves y gastronomía local.',actividades:['Senderos','Gastronomía','Observación de aves'],ar:false},
+ {id:'omoa',nombre:'Fortaleza de San Fernando',departamento:'Cortés',categoria:'Cultura',emoji:'🏰',lat:15.7705,lon:-88.0343,costo:850,dias:1,color:'sand',descripcion:'Fortaleza histórica en Omoa, con arquitectura y relatos del Caribe colonial.',actividades:['Historia','Fotografía','Arquitectura'],ar:true},
+ {id:'pico',nombre:'Parque Nacional Pico Bonito',departamento:'Atlántida',categoria:'Naturaleza',emoji:'⛰️',lat:15.675,lon:-86.857,costo:2400,dias:2,color:'moss',descripcion:'Bosque tropical, rutas de senderismo y experiencias de naturaleza.',actividades:['Senderismo','Bosque','Aventura'],ar:true},
+ {id:'comayagua',nombre:'Comayagua colonial',departamento:'Comayagua',categoria:'Cultura',emoji:'⛪',lat:14.4619,lon:-87.6370,costo:1000,dias:1,color:'clay',descripcion:'Centro histórico, arquitectura religiosa y tradiciones culturales.',actividades:['Centro histórico','Museos','Fotografía'],ar:false},
+ {id:'tela',nombre:'Tela',departamento:'Atlántida',categoria:'Playa',emoji:'🌊',lat:15.7746,lon:-87.4673,costo:1900,dias:2,color:'sea',descripcion:'Playas, naturaleza costera y opciones para escapadas familiares.',actividades:['Playas','Relajación','Gastronomía'],ar:false},
+ {id:'lempira',nombre:'Gracias',departamento:'Lempira',categoria:'Cultura',emoji:'🏞️',lat:14.5908,lon:-88.5834,costo:1450,dias:2,color:'mountain',descripcion:'Centro colonial, tradiciones locales y paisajes montañosos.',actividades:['Cultura','Arquitectura','Montaña'],ar:false},
+];
+export const categorias=['Todas','Naturaleza','Cultura','Playa'];
+export const findDestino=id=>destinos.find(d=>d.id===id);

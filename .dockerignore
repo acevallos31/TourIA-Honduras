@@ -1,5 +1,6 @@
 node_modules
 .git
+.contexto/
 .env
 .env.*
 !.env.example

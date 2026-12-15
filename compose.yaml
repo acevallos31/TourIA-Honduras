@@ -37,6 +37,11 @@ services:
       PGDATABASE: ${POSTGRES_DB:?Set POSTGRES_DB in .env}
       OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
       OPENROUTER_MODEL: ${OPENROUTER_MODEL:-}
+      MQTT_ENABLED: ${MQTT_ENABLED:-false}
+      MQTT_BROKER_URL: ${MQTT_BROKER_URL:-mqtt://test.mosquitto.org:1883}
+      MQTT_TOPIC: ${MQTT_TOPIC:-touria/483442755384051713/copan/ocupacion}
+      MQTT_RECONNECT_MS: ${MQTT_RECONNECT_MS:-5000}
+      IOT_STALE_AFTER_SECONDS: ${IOT_STALE_AFTER_SECONDS:-300}
     depends_on:
       postgres:
         condition: service_healthy

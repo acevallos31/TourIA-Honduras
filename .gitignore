@@ -5,3 +5,13 @@ dist/
 !.env.example
 *.log
 .DS_Store
+.contexto/
+output/
+tmp/
+*.dump
+*.bak
+*.y4m
+*.gguf
+.ollama/
+*.pdf
+!public/ar/assets/marcador-hiro-a4.pdf

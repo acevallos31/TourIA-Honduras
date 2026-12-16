@@ -9,19 +9,21 @@ import { sendJson as send } from './http.mjs';
 import { createIotRepository } from './iot/repository.mjs';
 import { createIotService } from './iot/service.mjs';
 import { createIotHandler } from './iot/http.mjs';
+import { consultarPronostico } from './weather.mjs';
+import { aiConfiguration, answerConversation, enrichPlan, generateExplanation } from './assistant.mjs';
 
 const PORT = Number(process.env.PORT || 8787);
 const HOST = process.env.HOST || '127.0.0.1';
 const iotRepository = createIotRepository();
 const iotService = createIotService({ repository: iotRepository });
 const handleIotRequest = createIotHandler({ repository: iotRepository, status: iotService.status });
-async function readJson(req) {
+async function readJson(req, maximum = limitesPlanificador.cuerpoMaximoBytes) {
  const chunks = [];
  let bytes = 0;
  for await (const chunk of req) {
   bytes += chunk.length;
-  if (bytes > limitesPlanificador.cuerpoMaximoBytes)
-   throw new ErrorValidacion('La solicitud supera el límite de 8192 bytes.');
+  if (bytes > maximum)
+   throw new ErrorValidacion(`La solicitud supera el límite de ${maximum} bytes.`);
   chunks.push(chunk);
  }
  const raw = Buffer.concat(chunks).toString('utf8');
@@ -35,16 +37,34 @@ export function createApiServer({ iotHandler = handleIotRequest } = {}) {
  const requestPath = requestUrl.pathname;
  if (await iotHandler(req, res, requestUrl)) return;
  if (req.method === 'GET' && requestPath === '/api/health') {
-  try {const db = await dbHealth(); return send(res,200,{ok:true,db,ai:!!(process.env.OPENROUTER_API_KEY&&process.env.OPENROUTER_MODEL)})}
+  try {const db = await dbHealth(); return send(res,200,{ok:true,db,ai:aiConfiguration().provider!=='none'})}
   catch {return send(res,503,{ok:false,db:{configured:true,connected:false},ai:false})}
+ }
+ if (req.method === 'GET' && requestPath === '/api/capabilities') {
+  const ai = aiConfiguration();
+  return send(res,200,{ia:{configurada:ai.provider!=='none',proveedor:ai.provider,modelo:ai.model||null},
+   herramientas:['consultar_destinos','consultar_detalle_destino','consultar_clima','consultar_ocupacion']});
+ }
+ const weatherMatch = requestPath.match(/^\/api\/destinations\/([a-z0-9_-]{1,40})\/weather$/);
+ if (req.method === 'GET' && weatherMatch) {
+  try {
+   const destination = (await loadDestinations(destinos)).find(d=>d.id===weatherMatch[1]);
+   if (!destination) return send(res,404,{error:'Destino no encontrado.'});
+   return send(res,200,{estado:'disponible',...await consultarPronostico(destination)});
+  } catch {return send(res,503,{estado:'no_disponible',error:'Clima temporalmente no disponible.',fuente:'Open-Meteo'})}
+ }
+ if (requestPath === '/api/assistant' && req.method === 'POST') {
+  try {return send(res,200,await answerConversation(await readJson(req,32768)))}
+  catch(err) {return send(res,err instanceof ErrorValidacion?400:503,
+   {error:err instanceof ErrorValidacion?err.message:'El asistente no está disponible en este momento.'})}
  }
  if (req.method === 'GET' && requestPath === '/api/destinations') {
   try {const rows=await loadDestinations(destinos);return send(res,200,{data:rows,total:rows.length,origen:process.env.PGHOST?'postgresql':'catalogo_local'})}
   catch {return send(res,503,{error:'Catalogo temporalmente no disponible'})}
  }
  if (requestPath !== '/api/recommend' || req.method !== 'POST') return send(res,404,{error:'No encontrado'});
- let data;
- try {data = validarSolicitud(await readJson(req))}
+ let data, raw;
+ try {raw=await readJson(req);data = validarSolicitud(raw)}
  catch (err) {
   return send(res, err instanceof ErrorValidacion ? 400 : 500, {
    error: err instanceof ErrorValidacion ? err.message : 'No se pudo procesar la solicitud.',
@@ -58,6 +78,15 @@ export function createApiServer({ iotHandler = handleIotRequest } = {}) {
  catch {return send(res,500,{error:'No se pudo procesar la recomendación.'})}
  const { texto } = data;
  const fuente_catalogo = process.env.PGHOST ? 'postgresql' : 'catalogo_local';
+ if (raw.incluir_condiciones === true) {
+  plan = await enrichPlan(plan);
+  let ai;
+  try {ai=await generateExplanation({consulta:texto,origen_viaje:typeof raw.origen_viaje==='string'?raw.origen_viaje.slice(0,100):'No indicado',...plan})}
+  catch { /* Se conserva el plan y se identifica la respuesta por reglas. */ }
+  return send(res,200,{...plan,fuente_catalogo,...(ai||{origen:'reglas',mensaje:plan.ajuste
+   ? 'Destinos compatibles según las reglas del catálogo. Revisa el clima y la ocupación disponibles. La IA generativa no está disponible.'
+   : 'No hay coincidencias exactas. Las alternativas muestran qué criterios incumplen. IA generativa no disponible.'})});
+ }
  if (!process.env.OPENROUTER_API_KEY || !process.env.OPENROUTER_MODEL)
   return send(res,200,{...plan,origen:'reglas',fuente_catalogo,mensaje:plan.ajuste
    ? 'Recomendación basada en reglas; los destinos cumplen los criterios indicados.'

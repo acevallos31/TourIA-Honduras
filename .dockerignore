@@ -10,3 +10,4 @@ coverage
 *.docx
 *.pdf
 *.log
+!public/ar/assets/marcador-hiro-a4.pdf

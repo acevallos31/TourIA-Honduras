@@ -1,14 +1,12 @@
-# Backend IoT de TourIA Honduras — Encargo 006-A
+# Backend IoT de TourIA Honduras
 
 ## Alcance y estado
 
-Implementación local del consumidor MQTT, persistencia preparada y endpoints de lectura.
-MQTT está deshabilitado por defecto. No se ejecutan migraciones al iniciar el API ni al importar módulos.
-No se modifica React, RA, el recomendador o el agente.
+Consumidor MQTT, persistencia PostgreSQL, endpoints de lectura y panel React implementados. En el cierre del 16/12/2026 se respaldó la base de TourIA, se aplicó `001_iot.sql` y se desplegó el receptor habilitado. No se ejecutan migraciones al iniciar el API ni al importar módulos.
 
 **Confirmado en aislamiento:** 170 pruebas aprobadas (61 previas intactas + 109 nuevas), sintaxis y compilación de producción correctas con Node 22.24.0. MQTT.js 5.17.0 se carga correctamente. Las pruebas utilizan dobles y red Docker `none`, sin base activa ni broker público.
 
-**Pendiente:** ejecución SQL real, despliegue y recorrido Wokwi → consumidor Node → PostgreSQL. Los resultados de los dobles no prueban conectividad, permisos SQL o entrega real.
+**Validación actual:** el broker público está conectado y suscrito en la API desplegada. MQTT → Node → PostgreSQL se comprobó con mensajes sintéticos de software en una base temporal; el panel y el estado sin mediciones se comprobaron en el sistema activo. La prueba de Wokwi y cámara física corresponde a la secuencia de [DEMO_DAY.md](DEMO_DAY.md) y no se declara ejecutada sin observarla. Ver [resultados y capturas](PRUEBAS_Y_EVIDENCIAS.md).
 
 ## Arquitectura y decisiones
 
@@ -136,18 +134,17 @@ El límite de payload se aplica después de que la biblioteca MQTT recibe el paq
 
 El firmware publica eventos y no se ha confirmado un heartbeat periódico. Por tanto, un dato puede pasar a desactualizado aunque el dispositivo siga conectado. El umbral de 300 segundos es configurable y no equivale a presencia de visitantes en tiempo real.
 
-## Validación posterior — requiere autorización
+## Puesta en marcha y comprobación
 
-No ejecutar migraciones, desplegar o activar el broker como parte de una revisión de código.
+Los comandos reproducibles para una instalación nueva o existente están en el [README](../README.md). El consumidor solo se habilita con PostgreSQL configurado y el esquema migrado; las credenciales permanecen en `.env`. Respaldar una base existente antes de modificar su esquema.
 
-1. Revisar el diff y conservar copia de seguridad del volumen mediante el procedimiento autorizado del responsable. Confirmar el proyecto `touria-hn-local` y el override loopback, sin tocar PostgreSQL de Windows.
-2. Construir únicamente la nueva imagen API después de autorizarlo, manteniendo `MQTT_ENABLED=false`. Revisar el plan con `npm run db:migrate -- --plan` dentro de esa imagen; no conecta a la base.
-3. Tras autorización SQL, ejecutar **una sola vez** `npm run db:migrate -- --apply` con las PG* de TourIA, desde la imagen nueva. Verificar tablas, restricciones, dispositivo y registro de versión. No utilizar un cliente configurado por omisión para otra base.
-4. Desplegar el backend nuevo con MQTT todavía deshabilitado. Verificar salud/catálogo/recomendaciones y los tres endpoints IoT. Copán debe mostrar `sin_datos` si todavía no hay historial; un fallo de esquema debe ser 503.
-5. Solo tras autorizar la conexión pública, configurar las variables MQTT y habilitar el consumidor. Confirmar suscripción, reiniciar la simulación Wokwi y provocar entrada/salida. Comparar el payload con el historial y el último estado; comprobar reinicio de contadores.
-6. Comprobar antigüedad, desconexión y cierre en un entorno de ensayo autorizado. No detener la base o contenedores activos para inducir fallos.
+1. Confirmar proyecto Compose y volumen propios; configurar el tópico y dispositivo del contrato.
+2. Aplicar `node server/migrate.mjs --apply` con las variables de la base correcta; `--plan` permite revisar sin conexión.
+3. Con `MQTT_ENABLED=true`, comprobar `/api/health`, `/api/iot/status` y `/api/destinations/copan/occupancy`. Copán muestra `sin_datos` hasta recibir un evento.
+4. Iniciar Wokwi, esperar conexión y provocar entrada/salida según la guía. Comparar monitor serie, historial y panel React.
+5. Identificar simulación y fecha de recepción. Ensayar desconexión y cierre únicamente en una base temporal; no detener servicios activos para inducir fallos.
 
-Esta fase no autoriza panel React, cambios de reglas del recomendador, integración del agente ni OpenRouter.
+El panel React y las herramientas del asistente consultan estos endpoints/repositorio. Las reglas originales de compatibilidad turística se conservan.
 
 ## Repetición de pruebas
 

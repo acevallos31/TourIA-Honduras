@@ -1,0 +1,17 @@
+{
+  "marker": "found",
+  "status": "Marcador detectado: maqueta RA visible",
+  "blocked": [],
+  "errors": [],
+  "camera": "synthetic video Hiro, no physical camera",
+  "interacciones_verificadas": [
+    "clic directo sobre pieza 3D: Volumen superior",
+    "seleccion explicativa: Acceso frontal",
+    "giro del modelo: 45 grados"
+  ],
+  "escala_maqueta": [
+    0.55,
+    0.55,
+    0.55
+  ]
+}

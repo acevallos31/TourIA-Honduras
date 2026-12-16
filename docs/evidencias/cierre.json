@@ -1,0 +1,36 @@
+{
+  "fecha": "2026-12-16T16:09:34.8564426Z",
+  "url": "http://127.0.0.1:18084",
+  "catalogo_destinos": 8,
+  "ia_planificador": {
+    "origen": "llm",
+    "proveedor": "ollama"
+  },
+  "ia_asistente": {
+    "origen": "llm",
+    "proveedor": "ollama"
+  },
+  "responsive": [
+    {
+      "width": 320,
+      "document": 320
+    },
+    {
+      "width": 390,
+      "document": 390
+    },
+    {
+      "width": 820,
+      "document": 820
+    },
+    {
+      "width": 1440,
+      "document": 1440
+    }
+  ],
+  "errores_javascript": [],
+  "peticiones_externas_navegador": [],
+  "ar": "Hiro reconocido e interacción verificada con cámara sintética; prueba física pendiente",
+  "iot": "receptor conectado; mediciones activas aún sin datos; escritura comprobada en base temporal",
+  "git": "sin commits/push/merge"
+}

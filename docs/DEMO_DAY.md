@@ -2,8 +2,8 @@
 
 ## Preparación
 
-1. Iniciar Docker Desktop, Ollama y TourIA siguiendo el [README](../README.md). En el equipo de exposición: **http://127.0.0.1:18084**.
-2. Abrir el portal, el [proyecto Wokwi](https://wokwi.com/projects/483442755384051713) y la experiencia AR de Copán. El clima y el broker público necesitan Internet. La primera respuesta del modelo local puede tardar cerca de un minuto en este equipo.
+1. Iniciar TourIA en el CT 121 con Docker Compose, siguiendo el [README](../README.md). Abrir mediante HTTPS cuando se demuestre cámara desde un móvil. La URL local de diagnóstico es **http://127.0.0.1:18084** desde el LXC.
+2. Abrir el portal, el [proyecto Wokwi](https://wokwi.com/projects/483442755384051713) y la experiencia AR de Copán. El clima y el broker público necesitan Internet. Para mostrar IA real, verificar previamente que OpenRouter esté configurado y que la respuesta lleve origen `llm`; la latencia depende del proveedor.
 3. Imprimir el [marcador Hiro A4](../public/ar/assets/marcador-hiro-a4.pdf) al 100%, sin recortar ni deformar, con buen contraste y papel mate. También puede mostrarse desde otra pantalla.
 4. Preparar una cámara real y luz uniforme. Cerrar otras aplicaciones que usen la cámara. En este PC se admite localhost; para un teléfono que acceda a otro equipo se necesita una URL HTTPS configurada por el responsable. No sirve el localhost del teléfono para acceder al PC.
 5. Confirmar con el docente la aceptación del seguimiento por patrón Hiro como mecanismo equivalente a Image Tracking (§6.1 de la rúbrica). No se afirma que exista esa aprobación.
@@ -15,7 +15,7 @@
 | 0:00–0:30 | Problema, público y propuesta de valor. Presentar el alcance como MVP académico |
 | 0:30–1:05 | Explorar ocho destinos y filtrar Cultura; abrir una ficha, su fotografía y clima con fecha/fuente |
 | 1:05–1:50 | Planificar Cultura, L 2000, dos días, interés en Copán Ruinas. Mostrar compatibilidad, condiciones y etiqueta del origen |
-| 1:50–2:20 | En Conversar, escribir «Hola, quiero viajar» para ver la pregunta por reglas; completar presupuesto, días e interés para obtener una selección con Ollama |
+| 1:50–2:20 | En Conversar, escribir «Hola, quiero viajar» para ver la pregunta por reglas; completar presupuesto, días e interés para obtener una selección con OpenRouter si está habilitado, o por reglas si no lo está |
 | 2:20–3:00 | Ejecutar una entrada/salida en Wokwi y observar la medición en el panel IoT |
 | 3:00–4:10 | Mostrar la maqueta 3D, iniciar AR real, reconocer Hiro y explorar sus partes |
 | 4:10–4:40 | Distinguir integraciones reales, datos simulados y alcance; mostrar repositorio/documentación y cerrar con el CTA del portal |
@@ -42,7 +42,7 @@ Limitaciones: permiso denegado, cámara ocupada, reflejos, poca luz, desenfoque,
 
 ## Video de respaldo, 3–4 minutos
 
-Grabar pantalla a 1080p, navegador sin herramientas de desarrollo ni archivos `.env` abiertos. Usar el guion anterior con transiciones breves y narración. Mostrar una respuesta real con la etiqueta de Ollama, un evento MQTT reflejado en React y una toma donde se vean cámara, marcador y selección de una parte aumentada. Para AR física, otra persona puede grabar el papel y la pantalla; no hace falta mostrar rostros.
+Grabar pantalla a 1080p, navegador sin herramientas de desarrollo ni archivos `.env` abiertos. Usar el guion anterior con transiciones breves y narración. Mostrar una respuesta real con la etiqueta de OpenRouter (solo cuando la API lo confirme), un evento MQTT reflejado en React y una toma donde se vean cámara, marcador y selección de una parte aumentada. Para AR física, otra persona puede grabar el papel y la pantalla; no hace falta mostrar rostros.
 
 Conservar fecha y versión demostrada. Identificar «ocupación simulada», «maqueta conceptual» y cualquier tramo no verificado. No montar una simulación sintética como si fuera cámara física ni editar una captura para declarar éxito. Si Wokwi falla durante la exposición, mostrar evidencia previa identificada y explicar el estado del servicio.
 

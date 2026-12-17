@@ -19,16 +19,20 @@ test('El asistente conserva las reglas y marca los datos ausentes si falla IA o 
  assert.equal(result.origen,'reglas');assert(result.lugares.every(d=>d.costo<=1200&&d.dias<=1&&d.categoria==='Cultura'));
  assert(result.condiciones.every(c=>c.clima.estado==='no_disponible'&&c.ocupacion.medicion===null));
 });
-test('Generación Ollama usa el proveedor real y no inventa una respuesta ante errores',async()=>{
- let request;
+test('OpenRouter valida la seleccion y no inventa respuestas ante errores',async()=>{
+ let request,auth;
+ const config={provider:'openrouter',model:'modelo/prueba',key:'sk-test-abcdef',url:'https://openrouter.ai/api/v1/chat/completions'};
  const context={consulta:'cultura',lugares:[destinos[0]]};
- const output=await generateExplanation(context,{config:{provider:'ollama',model:'modelo',url:'http://local/api/chat'},
-  fetchImpl:async(url,options)=>{request=JSON.parse(options.body);return {ok:true,json:async()=>({message:{content:JSON.stringify({destino_id:'copan',orden_actividades:[0,1,2]})}})}}});
- assert.equal(output.origen,'llm');assert.equal(output.proveedor,'ollama');assert.equal(request.stream,false);
+ const output=await generateExplanation(context,{config,
+  fetchImpl:async(url,options)=>{request=JSON.parse(options.body);auth=options.headers.Authorization;
+   return {ok:true,json:async()=>({choices:[{message:{content:JSON.stringify({destino_id:'copan',orden_actividades:[0,1,2]})}}]})}}});
+ assert.equal(output.origen,'llm');assert.equal(output.proveedor,'openrouter');
+ assert.equal(request.model,'modelo/prueba');assert.equal(request.max_tokens,200);
+ assert.equal(auth,'Bearer sk-test-abcdef');
  assert.equal(JSON.parse(request.messages[1].content).consulta,'cultura');
  assert.match(output.mensaje,/1800/);assert.match(output.mensaje,/Día 2/);
- await assert.rejects(generateExplanation(context, {config:{provider:'ollama'},fetchImpl:async()=>({ok:false})}));
- await assert.rejects(generateExplanation(context, {config:{provider:'ollama'},fetchImpl:async()=>({ok:true,json:async()=>({message:{content:'{"destino_id":"inventado","orden_actividades":[0]}'}})})}));
+ await assert.rejects(generateExplanation(context,{config,fetchImpl:async()=>({ok:false,status:429})}));
+ await assert.rejects(generateExplanation(context,{config,fetchImpl:async()=>({ok:true,json:async()=>({choices:[{message:{content:'{"destino_id":"inventado","orden_actividades":[0]}'}}]})})}));
 });
 test('El clima del servidor usa las coordenadas del catálogo y conserva fecha y fuente',async()=>{
  let url;

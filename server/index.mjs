@@ -2,7 +2,7 @@ import http from 'node:http';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { destinos } from '../src/data/destinations.mjs';
-import { sugerir, construirContexto } from '../src/lib/recommend.mjs';
+import { sugerir } from '../src/lib/recommend.mjs';
 import { ErrorValidacion, limitesPlanificador, validarSolicitud } from '../src/lib/recommend-input.mjs';
 import { closeDatabase, dbHealth, loadDestinations } from './db.mjs';
 import { sendJson as send } from './http.mjs';
@@ -78,7 +78,7 @@ export function createApiServer({ iotHandler = handleIotRequest } = {}) {
  catch {return send(res,500,{error:'No se pudo procesar la recomendación.'})}
  const { texto } = data;
  const fuente_catalogo = process.env.PGHOST ? 'postgresql' : 'catalogo_local';
- if (raw.incluir_condiciones === true) {
+ if (raw.incluir_condiciones === true || aiConfiguration().provider === 'openrouter') {
   plan = await enrichPlan(plan);
   let ai;
   try {ai=await generateExplanation({consulta:texto,origen_viaje:typeof raw.origen_viaje==='string'?raw.origen_viaje.slice(0,100):'No indicado',...plan})}
@@ -87,33 +87,9 @@ export function createApiServer({ iotHandler = handleIotRequest } = {}) {
    ? 'Destinos compatibles según las reglas del catálogo. Revisa el clima y la ocupación disponibles. La IA generativa no está disponible.'
    : 'No hay coincidencias exactas. Las alternativas muestran qué criterios incumplen. IA generativa no disponible.'})});
  }
- if (!process.env.OPENROUTER_API_KEY || !process.env.OPENROUTER_MODEL)
-  return send(res,200,{...plan,origen:'reglas',fuente_catalogo,mensaje:plan.ajuste
+ return send(res,200,{...plan,origen:'reglas',fuente_catalogo,mensaje:plan.ajuste
    ? 'Recomendación basada en reglas; los destinos cumplen los criterios indicados.'
    : 'No hay destinos que cumplan todos los criterios indicados.'});
- try {
-  const ac = new AbortController();
-  const timeout = setTimeout(() => ac.abort(), 14000);
-  let ai;
-  try {
-   const response = await fetch('https://openrouter.ai/api/v1/chat/completions',{
-    method:'POST',signal:ac.signal,
-    headers:{'Authorization':`Bearer ${process.env.OPENROUTER_API_KEY}`,'Content-Type':'application/json','X-Title':'TourIA Honduras PoC'},
-    body:JSON.stringify({model:process.env.OPENROUTER_MODEL,temperature:0.2,max_tokens:280,
-      messages:[
-       {role:'system',content:'Eres TourIA Honduras. Usa SOLO el catalogo proporcionado. Los costos son estimaciones academicas, no precios reales. No inventes disponibilidad, horarios, seguridad ni trayectos. Responde en espanol en menos de 100 palabras, explicando las recomendaciones y sus limites.'},
-       {role:'user',content:`Preferencias: ${JSON.stringify(plan.criterios)}. Consulta: ${texto}. Catalogo filtrado: ${construirContexto(plan.lugares)}`}
-      ]})
-   });
-   if (!response.ok) throw new Error('Proveedor no disponible');
-   const body = await response.json();
-   ai = String(body.choices?.[0]?.message?.content || '').slice(0,1600);
-   if (!ai) throw new Error('Respuesta de IA vacia');
-  } finally {clearTimeout(timeout)}
-  return send(res,200,{...plan,origen:'llm',fuente_catalogo,mensaje:ai});
- } catch {
-  return send(res,503,{error:'El proveedor de recomendaciones no está disponible.'});
- }
 });
 }
 export const server = createApiServer();

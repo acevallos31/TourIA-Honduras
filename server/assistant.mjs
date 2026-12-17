@@ -5,16 +5,9 @@ import { validarSolicitud, ErrorValidacion } from '../src/lib/recommend-input.mj
 import { consultarPronostico } from './weather.mjs';
 import { createIotRepository } from './iot/repository.mjs';
 import { measurementStatus } from './iot/http.mjs';
+import { openRouterConfiguration, selectTourismWithOpenRouter } from './ai/openrouter.mjs';
 
-export function aiConfiguration(env = process.env) {
-  if ((env.AI_PROVIDER === 'openrouter' || !env.AI_PROVIDER) && env.OPENROUTER_API_KEY && env.OPENROUTER_MODEL)
-    return { provider: 'openrouter', model: env.OPENROUTER_MODEL, key: env.OPENROUTER_API_KEY,
-      url: 'https://openrouter.ai/api/v1/chat/completions' };
-  if (env.AI_PROVIDER === 'ollama' && env.OLLAMA_MODEL)
-    return { provider: 'ollama', model: env.OLLAMA_MODEL,
-      url: (env.OLLAMA_BASE_URL || 'http://127.0.0.1:11434').replace(/\/$/, '') + '/api/chat' };
-  return { provider: 'none' };
-}
+export const aiConfiguration = openRouterConfiguration;
 
 export function createTourismTools({ catalog = () => loadDestinations(destinos),
   weather = consultarPronostico, repository = createIotRepository() } = {}) {
@@ -62,20 +55,7 @@ export async function generateExplanation(context, { config = aiConfiguration(),
         estado:c.ocupacion.estado,recibido_en:c.ocupacion.medicion.recibido_en}:{estado:'sin_medicion'},
     }})};
   const messages = [{ role: 'system', content: system }, { role: 'user', content: JSON.stringify(compact) }];
-  const ollama = config.provider === 'ollama';
-  const schema={type:'object',additionalProperties:false,required:['destino_id','orden_actividades'],properties:{
-    destino_id:{type:'string',enum:context.lugares.map(d=>d.id)},
-    orden_actividades:{type:'array',items:{type:'integer',minimum:0,maximum:2},minItems:1,maxItems:3,uniqueItems:true}}};
-  const response = await fetchImpl(config.url, { method: 'POST', signal: AbortSignal.timeout(90000),
-    headers: { 'Content-Type': 'application/json', ...(!ollama ? { Authorization: 'Bearer ' + config.key } : {}) },
-    body: JSON.stringify(ollama ? { model: config.model, messages, format:schema, stream: false, keep_alive: '5m',
-      options: { temperature: 0.1, num_predict: 90, num_ctx: 4096 } }
-      : { model: config.model, messages, response_format:{type:'json_object'}, temperature: 0.1, max_tokens: 120 }) });
-  if (!response.ok) throw new Error('IA no disponible.');
-  const data = await response.json();
-  const text = ollama ? data.message?.content : data.choices?.[0]?.message?.content;
-  if (typeof text !== 'string' || !text.trim()) throw new Error('IA no disponible.');
-  const choice=JSON.parse(text);
+  const { selection: choice, model } = await selectTourismWithOpenRouter(messages, { config, fetchImpl });
   const destination=context.lugares.find(d=>d.id===choice.destino_id);
   if(!destination||!Array.isArray(choice.orden_actividades)||!choice.orden_actividades.length||
     choice.orden_actividades.length>3||new Set(choice.orden_actividades).size!==choice.orden_actividades.length||
@@ -90,7 +70,7 @@ export async function generateExplanation(context, { config = aiConfiguration(),
     weather?.estado==='disponible'?`Clima: ${weather.temperatura} °C; lluvia ${weather.lluvia} mm. Fuente: Open-Meteo, ${weather.fecha.replace('T',' ')}.`:'Clima no disponible.',
     occupancy?.medicion?`Ocupación simulada: ${occupancy.medicion.ocupacion}% (${occupancy.estado}).`:'Sin medición de ocupación disponible.',
     'Secuencia ilustrativa; confirma horarios y precios con los operadores.'].join('\n');
-  return { mensaje: message, origen: 'llm', proveedor: config.provider, modelo: config.model,
+  return { mensaje: message, origen: 'llm', proveedor: 'openrouter', modelo: model,
     seleccion_ia:{destino_id:destination.id,orden_actividades:choice.orden_actividades} };
 }
 

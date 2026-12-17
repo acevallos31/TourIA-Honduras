@@ -629,5 +629,82 @@
     if (status) status.textContent = chosen.message;
     return chosen;
   }
-  window.TourIAScene = { createScene, scenes, copanSelector };
+
+  const terrain = {
+    roatan: 'Roatán occidental · 15 km · altura ×14',
+    yojoa: 'Cuenca del lago · 21 km · altura ×3',
+    omoa: 'Costa de Omoa · 9 km · altura ×2,5',
+    pico: 'Sierra de Nombre de Dios · 19 km · altura ×2,4',
+    comayagua: 'Valle de Comayagua · 23 km · altura ×3',
+    tela: 'Bahía de Tela · 16 km · altura ×4',
+    lempira: 'Gracias y montaña de Celaque · 21 km · altura ×2,5',
+  };
+  function modelSelector(base, model, onChange) {
+    if (model === scenes.copan) return copanSelector(base, onChange);
+    const id = Object.keys(terrain).find((key) => scenes[key] === model);
+    if (!id) return;
+    const parts = Array.from(base.children);
+    const glb = document.createElement('a-entity');
+    const note = document.querySelector('[data-description],.chip small');
+    const select = document.createElement('select');
+    select.className = 'copan-select';
+    select.setAttribute('aria-label', 'Modelo de ' + model.name);
+    select.add(new Option('Relieve real', 'terrain'));
+    select.add(new Option('Maqueta conceptual', 'site'));
+    const credit = document.createElement('a');
+    credit.className = 'terrain-credit';
+    credit.href = '/ar/terrain/fuentes.html';
+    credit.target = '_blank';
+    credit.rel = 'noopener';
+    credit.textContent = 'Copernicus DEM ↗';
+    function change() {
+      const active = select.value === 'terrain';
+      for (const part of parts) {
+        part.setAttribute('visible', !active);
+        part.classList.toggle('ar-part', !active && !!onChange);
+      }
+      glb.setAttribute('visible', active);
+      credit.hidden = !active;
+      note.textContent = active ? terrain[id] : model.message;
+      onChange?.(
+        select.value,
+        active
+          ? 'Relieve del entorno con alturas ampliadas. Gira el modelo para observar las pendientes.'
+          : model.message,
+      );
+    }
+    glb.addEventListener(
+      'model-loaded',
+      () => {
+        // Hillshade is baked into the mesh. Avoid double shading on steep slopes.
+        glb.getObject3D('mesh').traverse((part) => {
+          if (!part.isMesh) return;
+          const previous = part.material;
+          part.material = new AFRAME.THREE.MeshBasicMaterial({vertexColors:true});
+          previous.dispose();
+        });
+        function fitTerrain() {
+          const scale = onChange ? .73 : Math.min(1, innerWidth / innerHeight * 1.22);
+          glb.object3D.scale.setScalar(scale);
+        }
+        fitTerrain();
+        window.addEventListener('resize', fitTerrain);
+        document.querySelector('.chip, .overlay>div').append(select, credit);
+        select.onchange = change;
+        change();
+      },
+      { once: true },
+    );
+    glb.addEventListener(
+      'model-error',
+      () => {
+        glb.remove();
+        note.textContent = 'Relieve no disponible. Mostrando la maqueta.';
+      },
+      { once: true },
+    );
+    glb.setAttribute('gltf-model', 'url(/ar/terrain/' + id + '.glb)');
+    base.append(glb);
+  }
+  window.TourIAScene = { createScene, scenes, copanSelector, modelSelector };
 })();

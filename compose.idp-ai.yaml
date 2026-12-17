@@ -1,0 +1,15 @@
+# Optional Compose override. Use together with compose.yaml only after the
+# IDP gateway is deployed and a matching 32-byte token exists at this path.
+# Does not add an Ollama container or publish an extra port.
+services:
+  api:
+    environment:
+      AI_PROVIDER: idp
+      IDP_AI_ENDPOINT: https://idp.nocpbx.com/api/integrations/touria/select
+      IDP_TOURIA_TOKEN_FILE: /run/secrets/idp-touria-token
+    secrets:
+      - idp-touria-token
+
+secrets:
+  idp-touria-token:
+    file: /etc/touria/secrets/idp-service-token.key

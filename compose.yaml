@@ -38,8 +38,6 @@ services:
       OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
       OPENROUTER_MODEL: ${OPENROUTER_MODEL:-}
       AI_PROVIDER: ${AI_PROVIDER:-}
-      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
-      OLLAMA_MODEL: ${OLLAMA_MODEL:-}
       MQTT_ENABLED: ${MQTT_ENABLED:-false}
       MQTT_BROKER_URL: ${MQTT_BROKER_URL:-mqtt://test.mosquitto.org:1883}
       MQTT_TOPIC: ${MQTT_TOPIC:-touria/483442755384051713/copan/ocupacion}

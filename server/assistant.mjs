@@ -5,9 +5,9 @@ import { validarSolicitud, ErrorValidacion } from '../src/lib/recommend-input.mj
 import { consultarPronostico } from './weather.mjs';
 import { createIotRepository } from './iot/repository.mjs';
 import { measurementStatus } from './iot/http.mjs';
-import { openRouterConfiguration, selectTourismWithOpenRouter } from './ai/openrouter.mjs';
+import { providerConfiguration, selectTourismWithOpenRouter } from './ai/openrouter.mjs';
 
-export const aiConfiguration = openRouterConfiguration;
+export const aiConfiguration = providerConfiguration;
 
 export function createTourismTools({ catalog = () => loadDestinations(destinos),
   weather = consultarPronostico, repository = createIotRepository() } = {}) {
@@ -70,7 +70,7 @@ export async function generateExplanation(context, { config = aiConfiguration(),
     weather?.estado==='disponible'?`Clima: ${weather.temperatura} °C; lluvia ${weather.lluvia} mm. Fuente: Open-Meteo, ${weather.fecha.replace('T',' ')}.`:'Clima no disponible.',
     occupancy?.medicion?`Ocupación simulada: ${occupancy.medicion.ocupacion}% (${occupancy.estado}).`:'Sin medición de ocupación disponible.',
     'Secuencia ilustrativa; confirma horarios y precios con los operadores.'].join('\n');
-  return { mensaje: message, origen: 'llm', proveedor: 'openrouter', modelo: model,
+  return { mensaje: message, origen: 'llm', proveedor: config.provider, modelo: model,
     seleccion_ia:{destino_id:destination.id,orden_actividades:choice.orden_actividades} };
 }
 

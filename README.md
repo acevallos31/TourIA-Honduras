@@ -94,3 +94,7 @@ No hace falta repetir toda la suite antes de cada demostración; priorizar el re
 - [Licencias de fuentes, bibliotecas, modelos y recursos](docs/LICENCIAS.md).
 
 `.env`, contexto privado, respaldos, secretos, archivos temporales y respaldos están excluidos de Git. Integrantes, contribuciones, permisos de entrega y publicación deben ser acreditados por el responsable; no se fabrican resultados ni autorías.
+
+### RA en los ocho destinos
+
+En Copán, el selector permite alternar entre la maqueta y una Estela M conceptual en cámara y en vista 3D. La estela es una ilustración sin glifos auténticos. El visor ofrece además Altar M si carga el GLB opcional de la instalación. [Validación y alcance](docs/RA_DESTINOS.md).

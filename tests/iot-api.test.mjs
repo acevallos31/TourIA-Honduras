@@ -165,7 +165,7 @@ test('IoT API integrada informa MQTT deshabilitado y no usa fallback para ocupac
   assert.equal((await fetch(base + '/api/destinations/copan/occupancy')).status, 503);
 });
 
-test('API cierra ordenadamente por SIGTERM con MQTT deshabilitado', { timeout: 5000 }, async t => {
+test('API cierra ordenadamente por SIGTERM con MQTT deshabilitado', { timeout: 5000, skip: process.platform === 'win32' && 'Windows termina el proceso sin entregar SIGTERM' }, async t => {
   const child = spawn(process.execPath, ['server/index.mjs'], { env: { ...process.env,
     PORT: '0', HOST: '127.0.0.1', MQTT_ENABLED: 'false', PGHOST: '',
     OPENROUTER_API_KEY: '', OPENROUTER_MODEL: '' }, stdio: ['ignore', 'pipe', 'pipe'] });

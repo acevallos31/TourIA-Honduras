@@ -11,7 +11,7 @@ En el equipo de exposición: **http://127.0.0.1:18084**. Solo el portal se publi
 - Clima Open-Meteo con fuente/fecha y estados de indisponibilidad.
 - Panel de Copán: ocupación simulada, historial, antigüedad y alertas, con persistencia PostgreSQL.
 - Tres maquetas conceptuales, seguimiento Hiro e interacción explicativa con partes del contenido aumentado.
-- Página **`/propuesta`** (botón «Nuestra propuesta» del encabezado): identidad visual, problema y solución, propuesta de valor, mercado objetivo, posicionamiento, mensajes, canales, plan de acciones y formulario «Solicitar información» persistido en PostgreSQL.
+- Página **`/propuesta`** (botón «Nuestra propuesta» del encabezado): video de presentación de 2:22 con capítulos (identidad, problema y solución, mercado, posicionamiento, mensajes, canales, plan y embudo), misión y visión, estrategia de marketing y formulario «Solicitar información» persistido en PostgreSQL.
 
 Costos y aforo son académicos/simulados. No se implementan reservas, pagos, cuentas ni campañas comerciales. El alcance y la rúbrica están en [PROYECTO.md](docs/PROYECTO.md).
 
@@ -85,7 +85,7 @@ Abrir `/api/health`, `/api/capabilities` y `/api/iot/status` desde la URL del po
 2. Planificar Cultura, L 2000, dos días, con interés en Copán Ruinas. Revisar compatibilidad y etiqueta IA/reglas.
 3. Iniciar el [ESP32 Wokwi](https://wokwi.com/projects/483442755384051713), esperar conexión MQTT y pulsar A→B para entrada, B→A para salida; observar el panel React hasta diez segundos después. Código y circuito: [iot/wokwi](iot/wokwi/README.md).
 4. Explorar una maqueta y abrir cámara AR. Imprimir el [Hiro A4](public/ar/assets/marcador-hiro-a4.pdf), reconocerlo y seleccionar una parte para resaltarla y leer su explicación.
-5. Pulsar «Nuestra propuesta», recorrer las secciones de `/propuesta` y enviar una solicitud de información. Detalle y evidencias en [PORTAL_Y_MARKETING.md](docs/PORTAL_Y_MARKETING.md).
+5. Pulsar «Nuestra propuesta», reproducir el video (o saltar a un capítulo), revisar misión, visión y estrategia, y enviar una solicitud de información. Detalle y evidencias en [PORTAL_Y_MARKETING.md](docs/PORTAL_Y_MARKETING.md).
 
 La guía de cámara real, seguimiento, interacción y grabación está en [DEMO_DAY.md](docs/DEMO_DAY.md). La rúbrica exige Image Tracking o equivalente aprobado: TourIA usa seguimiento de patrón Hiro; el equipo debe confirmar su aceptación con el docente. No se declara una aprobación no documentada.
 
@@ -97,12 +97,14 @@ npm test
 npm run build
 ```
 
+El video de `/propuesta` se genera desde el código: tras cambiar el guion (`src/data/video.mjs`) o la composición (`scripts/video/`), `npm run video` vuelve a escribir `public/video/`. Requiere Node.js 22 y Google Chrome o Chromium (variable `CHROME_PATH` si no está en la ruta habitual).
+
 No hace falta repetir toda la suite antes de cada demostración; priorizar el recorrido funcional. Resultados y capturas de la versión desplegada: [PRUEBAS_Y_EVIDENCIAS.md](docs/PRUEBAS_Y_EVIDENCIAS.md).
 
 ## Documentación y créditos
 
 - [Síntesis, problema, público, propuesta, arquitectura, datos, tecnologías y marketing](docs/PROYECTO.md).
-- [Portal web y estrategia de marketing: requisitos, mercado, posicionamiento, canales, acciones y evidencias](docs/PORTAL_Y_MARKETING.md).
+- [Portal web y estrategia de marketing: requisitos, misión y visión, video, mercado, posicionamiento, canales, acciones y evidencias](docs/PORTAL_Y_MARKETING.md).
 - [Demo Day, AR física y video de respaldo](docs/DEMO_DAY.md).
 - [Contrato MQTT, persistencia y endpoints](docs/IOT_BACKEND.md).
 - [Fotografías: autores, fuentes y licencias](docs/FOTOGRAFIAS.md); créditos React publicados en `/creditos-fotografias`.

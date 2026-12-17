@@ -15,7 +15,7 @@ TourIA Honduras es un prototipo universitario para explorar ocho destinos y eleg
 | Componente | Estado y naturaleza |
 |---|---|
 | Portal React y ocho destinos | Funcional; fotografías reales locales con atribución |
-| Página `/propuesta` y contacto | Funcional; identidad, propuesta de valor y estrategia de marketing propuesta. Las solicitudes de información se guardan en PostgreSQL |
+| Página `/propuesta` y contacto | Funcional; video de presentación con capítulos, misión y visión, y estrategia de marketing propuesta. Las solicitudes de información se guardan en PostgreSQL |
 | Catálogo y persistencia IoT | PostgreSQL real; catálogo académico y mediciones sintéticas |
 | MQTT | Transporte real con broker público; dispositivos y aforo simulados, origen sin autenticar |
 | ESP32 | Microcontrolador simulado en Wokwi; programa y circuito incluidos en `iot/wokwi/` |
@@ -84,7 +84,7 @@ Los errores previsibles tienen estados visibles: catálogo local de demostració
 
 ## Estrategia de marketing propuesta
 
-La versión completa (identidad, mercado, perfiles ilustrativos, posicionamiento, canales, plan de cuatro semanas, embudo y coherencia) se presenta en la página `/propuesta` y en [PORTAL_Y_MARKETING.md](PORTAL_Y_MARKETING.md). Esta sección resume lo esencial.
+La versión completa (identidad, mercado, perfiles ilustrativos, posicionamiento, canales, plan de cuatro semanas, embudo y coherencia) se presenta en el video y la sección de estrategia de la página `/propuesta`, y en [PORTAL_Y_MARKETING.md](PORTAL_Y_MARKETING.md), que también recoge la misión, la visión y los valores. Esta sección resume lo esencial.
 
 **Segmento y necesidad:** personas que planifican escapadas nacionales con restricciones de tiempo y presupuesto, interesadas en playa, cultura o naturaleza. **Posicionamiento:** un punto de partida visual y transparente para descubrir Honduras y comparar opciones.
 
@@ -106,7 +106,7 @@ Referencia: `Requerimientos_Proyecto_Integrador_Tecnologias_Emergentes_CCC504.pd
 | Fase | Puntos | Evidencia preparada |
 |---|---:|---|
 | Ideación y pitch | 5 | Problema, usuarios, propuesta de valor, pitch y arquitectura de este documento |
-| Portal y marketing | 5 | Portal demostrable, página `/propuesta`, CTA, formulario de contacto, diseño responsive y estrategia propuesta ([detalle y evidencias](PORTAL_Y_MARKETING.md)) |
+| Portal y marketing | 5 | Portal demostrable, página `/propuesta` con video de presentación, misión y visión, CTA, formulario de contacto, diseño responsive y estrategia propuesta ([detalle y evidencias](PORTAL_Y_MARKETING.md)) |
 | Producto y Demo Day | 25 | Código, instrucciones reproducibles, integraciones, modelo de datos y comprobación del sistema desplegado |
 | AR | 10 | Hiro imprimible, contenido 3D, selección explicativa de partes, giro, guía y evidencia de reconocimiento |
 

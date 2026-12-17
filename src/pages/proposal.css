@@ -323,6 +323,52 @@
 @media(max-width:1020px){.pCalendar{grid-template-columns:1fr 1fr}}
 @media(max-width:640px){.pCalendar,.pFunnel{grid-template-columns:1fr}}
 
+/* Contacto */
+.pContactGrid{display:grid;grid-template-columns:.95fr 1.05fr;gap:56px;align-items:start}
+.pContactLinks{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.pContactLinks a{display:flex;align-items:center;gap:16px;padding:16px 18px;border:1px solid #e0d6c2;border-radius:14px;background:rgba(255,255,255,.6);transition:background .2s ease,border-color .2s ease}
+.pContactLinks a:hover{background:#fff;border-color:#cfbf9f}
+.pContactLinks a>span:first-child{display:grid;place-items:center;flex:0 0 42px;height:42px;border-radius:12px;background:var(--deep);color:var(--gold2)}
+.pContactLinks a>span:nth-child(2){flex:1}
+.pContactLinks b{display:block;font-size:.95rem}
+.pContactLinks small{display:block;margin-top:2px;font-size:.8rem;color:var(--muted)}
+.pContactLinks a>span:last-child{color:#b9804c;font-weight:800}
+.proposal .pContactProject{margin-top:22px;font-size:.76rem;letter-spacing:.04em;color:#7a6b55}
+.pFormCard{padding:36px;border-radius:20px;background:#fff;box-shadow:0 24px 60px rgba(24,60,49,.12)}
+.pFormCard h3{font-family:'Playfair Display',Georgia,serif;font-size:1.7rem}
+.proposal .pFormHelp{margin:6px 0 22px;font-size:.8rem;color:var(--muted)}
+.pFormCard form>label,.pFormRow label{display:block;font-size:.82rem;font-weight:700;color:#2f4a3d}
+.pFormRow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pFormCard input:not([type=radio]):not([type=checkbox]),.pFormCard textarea{display:block;width:100%;margin-top:8px;padding:13px 14px;border:1px solid #d5dcd0;border-radius:8px;background:#fcfcf8;color:var(--ink);font-size:.95rem;transition:border-color .2s ease,box-shadow .2s ease}
+.pFormCard input:not([type=radio]):not([type=checkbox]):focus,.pFormCard textarea:focus{border-color:var(--forest);box-shadow:0 0 0 3px rgba(32,89,69,.14);outline:none}
+.pFormCard input[aria-invalid=true]:not([type=radio]):not([type=checkbox]),.pFormCard textarea[aria-invalid=true]{border-color:#b5562f;background:#fff8f4}
+.pFormCard textarea{resize:vertical;min-height:130px}
+.pFormCard form>label{margin-top:18px}
+.proposal .pCounter{margin-top:6px;text-align:right;font-size:.72rem;color:#7c8a7f}
+.pChoices{margin:20px 0 0;padding:0;border:0}
+.pChoices legend{margin-bottom:10px;padding:0;font-size:.82rem;font-weight:700;color:#2f4a3d}
+.pChoices>div{display:flex;flex-wrap:wrap;gap:8px}
+.pChoices label{position:relative;display:inline-flex;align-items:center;padding:10px 14px;border:1px solid #d5dcd0;border-radius:999px;background:#fcfcf8;font-size:.8rem;font-weight:600;color:#3f5549;cursor:pointer;transition:background .2s ease,border-color .2s ease,color .2s ease}
+.pChoices label:hover{border-color:#aebfab}
+.pChoices label.is-on{border-color:var(--forest);background:var(--forest);color:#fff}
+.pChoices input{position:absolute;opacity:0;width:1px;height:1px}
+.pChoices label:focus-within{outline:3px solid #e0a84c;outline-offset:2px}
+.pTrap{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.pFormCard .pConsent{display:flex;gap:12px;align-items:flex-start;margin-top:20px;font-weight:400;font-size:.8rem;line-height:1.6;color:#4d5f54;cursor:pointer}
+.pConsent input{flex:0 0 18px;width:18px;height:18px;margin-top:2px;accent-color:var(--forest)}
+.proposal .pFieldError{margin-top:8px;font-size:.78rem;font-weight:700;color:#a5482a}
+.proposal .pFieldError::before{content:'! ';font-weight:800}
+.proposal .pFormAlert{margin-top:18px;padding:12px 14px;border:1px solid #e2b9a2;border-radius:8px;background:#fdf1ea;font-size:.84rem;color:#8b3f22}
+.pSubmit{width:100%;margin-top:22px}
+.pSubmit:disabled{opacity:.7;cursor:progress;transform:none}
+.pFormSuccess{padding:12px 0;text-align:center}
+.pFormSuccessIcon{display:inline-grid;place-items:center;width:64px;height:64px;border-radius:50%;background:#e1ecdf;color:var(--forest);font-size:28px;font-weight:800}
+.pFormSuccess h3{margin-top:18px}
+.pFormSuccess>p{max-width:420px;margin:12px auto 0;font-size:.92rem;line-height:1.7;color:var(--muted)}
+.pFormSuccessActions{display:grid;gap:10px;margin-top:26px}
+@media(max-width:1020px){.pContactGrid{grid-template-columns:1fr;gap:36px}}
+@media(max-width:560px){.pFormCard{padding:26px 20px}.pFormRow{grid-template-columns:1fr;gap:0}.pFormRow label+label{margin-top:18px}}
+
 /* Pie */
 .pFooter a{color:#e8c48a;text-decoration:underline;text-underline-offset:4px;line-height:2}
 .pFooter a:hover{color:#f3d6a4}

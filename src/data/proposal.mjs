@@ -10,6 +10,13 @@ export const secciones = [
   {id: 'posicionamiento', label: 'Posicionamiento'},
   {id: 'marketing', label: 'Marketing'},
   {id: 'acciones', label: 'Acciones'},
+  {id: 'contacto', label: 'Contacto'},
+];
+
+export const accesosContacto = [
+  {icono: '✦', titulo: 'Prueba el asistente', texto: 'Genera una recomendación en segundos.', href: '/#planificador'},
+  {icono: '◈', titulo: 'Explora en realidad aumentada', texto: 'Maquetas 3D de Copán, Omoa y Pico Bonito.', href: '/#ra'},
+  {icono: '⌖', titulo: 'Recorre los destinos', texto: 'Ocho lugares con fotografías acreditadas.', href: '/#explorar'},
 ];
 
 export const problemas = [

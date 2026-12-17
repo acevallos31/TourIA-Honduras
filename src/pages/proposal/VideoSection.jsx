@@ -18,7 +18,10 @@ export default function VideoSection() {
   useEffect(() => {
     const v = ref.current;
     if (!v) return undefined;
-    const actualizar = () => setActual(capituloEn(v.currentTime));
+    const actualizar = () => {
+      setActual(capituloEn(v.currentTime));
+      if (v.currentTime > 0) setIniciado(true);
+    };
     const alReproducir = () => setIniciado(true);
     v.addEventListener('timeupdate', actualizar);
     v.addEventListener('seeked', actualizar);
@@ -35,6 +38,7 @@ export default function VideoSection() {
     if (!v) return;
     v.currentTime = capitulo.inicio + 0.05;
     setActual(capitulos.indexOf(capitulo));
+    setIniciado(true);
     v.play().catch(() => { /* Si el navegador bloquea la reproducción, el video queda en el capítulo elegido. */ });
   };
 

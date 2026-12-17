@@ -6,8 +6,8 @@
  for(const link of document.querySelectorAll('[data-preview]'))link.href='/ar/preview.html?destino='+encodeURIComponent(chosen);
  const button=document.getElementById('start-camera');
  if(!isSecureContext||!navigator.mediaDevices?.getUserMedia){button.disabled=true;status.textContent='Para usar cámara, abre TourIA en HTTPS o localhost. La vista 3D sigue disponible.';return}
- let scene,video,timeout;
- const points={
+ let scene,video,timeout,lostTimer;
+ let points={
   copan:[{title:'Plataformas',parts:[1,2,3,4],text:'Explora los volúmenes escalonados de esta maqueta. Introducen la arquitectura y la arqueología del catálogo de Copán; la forma es conceptual.'},
    {title:'Acceso frontal',parts:[6,7,8],text:'La escalinata ilustrativa ayuda a distinguir el frente. Gira la maqueta o el marcador para observar su relación con las plataformas.'},
    {title:'Volumen superior',parts:[5],text:'Este volumen representa de forma esquemática la parte superior. Prepara una visita cultural; no reproduce un edificio identificado del sitio.'}],
@@ -23,18 +23,20 @@
  if(chosen==='omoa'){for(let i=10;i<30;i++)points[0].parts.push(i);for(let i=30;i<model.parts.length;i++)points[1].parts.push(i);}
  if(chosen==='pico'){for(let i=8;i<26;i++)points[1].parts.push(i);for(let i=26;i<model.parts.length;i++)points[2].parts.push(i);}
  let modelEntity,selected=-1,visible=false;
+ const real=chosen==='copan';
+ if(real)points=[{title:'Altar M',parts:[],text:'Modelo fotogrametrico del Altar M de Copan Ruinas. Fuente: Sketchfab, sandma, CC BY 4.0.'}];
  const controls=document.getElementById('ar-controls'),pointButtons=document.getElementById('ar-points');
  function selectPoint(index){
   if(!visible||!modelEntity)return;
   selected=index;const point=points[index];
-  Array.from(modelEntity.children).forEach((part,i)=>part.setAttribute('color',point.parts.includes(i)?'#dba54e':model.parts[i][1].color));
+  if(!real)Array.from(modelEntity.children).forEach((part,i)=>part.setAttribute('color',point.parts.includes(i)?'#dba54e':model.parts[i][1].color));
   Array.from(pointButtons.children).forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)));
   document.getElementById('poi-description').textContent=point.title+': '+point.text;
   document.body.dataset.poi=String(index);
  }
  points.forEach((point,i)=>{const b=document.createElement('button');b.type='button';b.textContent=point.title;b.disabled=true;b.setAttribute('aria-pressed','false');b.onclick=()=>selectPoint(i);pointButtons.appendChild(b)});
  document.getElementById('ar-turn').onclick=()=>{if(visible)modelEntity.object3D.rotation.y+=Math.PI/4};
- document.getElementById('ar-reset').onclick=()=>{if(visible){modelEntity.object3D.rotation.y=0;selectPoint(0)}};
+ document.getElementById('ar-reset').onclick=()=>{if(visible){modelEntity.object3D.rotation.set(0,0,0);modelEntity.object3D.scale.setScalar(.55);selectPoint(0)}};
  function tracking(found){visible=found;controls.hidden=false;for(const b of controls.querySelectorAll('button'))b.disabled=!found;
   if(!found)document.getElementById('poi-description').textContent='Vuelve a enfocar Hiro para explorar las partes de la maqueta.';
   else selectPoint(selected<0?0:selected);
@@ -46,14 +48,34 @@
   if(scene)return;start.hidden=true;status.textContent='Solicitando acceso a la cámara…';
   scene=document.createElement('a-scene');scene.setAttribute('embedded','');scene.setAttribute('renderer','logarithmicDepthBuffer: true; precision: medium; alpha: true');scene.setAttribute('vr-mode-ui','enabled: false');
   scene.setAttribute('arjs','sourceType: webcam; debugUIEnabled: false; cameraParametersUrl: /ar/assets/camera_para.dat;');
-  const marker=document.createElement('a-marker');marker.id='marker';marker.setAttribute('type','pattern');marker.setAttribute('url','/ar/assets/hiro.patt');marker.setAttribute('smooth','true');marker.setAttribute('emitevents','true');
+  const marker=document.createElement('a-marker');marker.id='marker';marker.setAttribute('type','pattern');marker.setAttribute('url','/ar/assets/hiro.patt');marker.setAttribute('smooth','true');marker.setAttribute('smoothCount','8');marker.setAttribute('smoothTolerance','0.02');marker.setAttribute('smoothThreshold','3');marker.setAttribute('emitevents','true');
   const target=document.createElement('a-entity');marker.appendChild(target);scene.appendChild(marker);
   const camera=document.createElement('a-entity');camera.setAttribute('camera','');camera.setAttribute('cursor','rayOrigin: mouse; fuse: false');camera.setAttribute('raycaster','objects: .ar-part; far: 20');scene.appendChild(camera);
-  marker.addEventListener('markerFound',()=>{clearTimeout(timeout);status.textContent='Marcador detectado: maqueta RA visible';document.body.dataset.marker='found';tracking(true)});
-  marker.addEventListener('markerLost',()=>{status.textContent='Marcador perdido: vuelve a enfocar Hiro';document.body.dataset.marker='lost';tracking(false)});
+  marker.addEventListener('markerFound',()=>{clearTimeout(lostTimer);clearTimeout(timeout);status.textContent='Marcador detectado: maqueta RA visible';document.body.dataset.marker='found';tracking(true)});
+  marker.addEventListener('markerLost',()=>{status.textContent='Marcador perdido: vuelve a enfocar Hiro';document.body.dataset.marker='lost';clearTimeout(lostTimer);lostTimer=setTimeout(()=>tracking(false),350)});
   document.body.appendChild(scene);TourIAScene.createScene(target,chosen,false);modelEntity=document.getElementById('touria-model');modelEntity.setAttribute('scale','.55 .55 .55');
-  Array.from(modelEntity.children).forEach((part,index)=>{part.classList.add('ar-part');part.addEventListener('click',()=>selectPoint(Math.max(0,points.findIndex(point=>point.parts.includes(index))))) });
-  timeout=setTimeout(error,20000);
+  if(!real)Array.from(modelEntity.children).forEach((part,index)=>{part.classList.add('ar-part');part.addEventListener('click',()=>selectPoint(Math.max(0,points.findIndex(point=>point.parts.includes(index))))) });
+  if(real){
+ const glb=document.createElement('a-entity');
+ glb.addEventListener('model-loaded',()=>{
+  const T=AFRAME.THREE,mesh=glb.getObject3D('mesh');
+  const box=new T.Box3().setFromObject(mesh),size=box.getSize(new T.Vector3()),center=box.getCenter(new T.Vector3());
+  const k=1.25/Math.max(size.x,size.y,size.z);
+  if(!Number.isFinite(k)||k<=0)return;
+  glb.object3D.scale.setScalar(k);
+  glb.object3D.position.set(-center.x*k,-box.min.y*k,-center.z*k);
+  for(const child of Array.from(modelEntity.children))if(child!==glb)child.remove();
+ });
+ glb.addEventListener('model-error',()=>{status.textContent='GLB no disponible; se conserva la maqueta.';glb.remove()});
+ glb.setAttribute('gltf-model','url(/ar/assets/altar_m_parque_arqueologico_copan_ruinas_hn.glb)');
+ modelEntity.appendChild(glb);
+ }
+ const fingers=new Map();let distance=0;
+ scene.style.touchAction='none';
+ scene.addEventListener('pointerdown',e=>{if(!visible)return;fingers.set(e.pointerId,[e.clientX,e.clientY]);scene.setPointerCapture?.(e.pointerId);distance=0});
+ scene.addEventListener('pointermove',e=>{if(!visible||!fingers.has(e.pointerId))return;const old=fingers.get(e.pointerId);fingers.set(e.pointerId,[e.clientX,e.clientY]);if(fingers.size===1){modelEntity.object3D.rotation.y+=(e.clientX-old[0])*.012;modelEntity.object3D.rotation.x+=(e.clientY-old[1])*.012;}else if(fingers.size===2){const [a,b]=Array.from(fingers.values());const d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(distance>0)modelEntity.object3D.scale.setScalar(Math.max(.2,Math.min(1.4,modelEntity.object3D.scale.x*d/distance)));distance=d;}});
+ for(const event of ['pointerup','pointercancel','lostpointercapture'])scene.addEventListener(event,e=>{fingers.delete(e.pointerId);distance=0});
+ timeout=setTimeout(error,20000);
  };
  window.addEventListener('pagehide',()=>{clearTimeout(timeout);(video||document.querySelector('video'))?.srcObject?.getTracks().forEach(track=>track.stop());scene?.pause()});
 })();

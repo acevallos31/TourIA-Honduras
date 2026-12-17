@@ -7,6 +7,7 @@ import {DestinationPhoto,PhotoCredit} from './components/DestinationPhoto.jsx';
 import PhotoCredits from './components/PhotoCredits.jsx';
 import OccupancyPanel from './components/OccupancyPanel.jsx';
 import AssistantChat from './components/AssistantChat.jsx';
+import ModelSelector from './components/ModelSelector.jsx';
 import {OccupancySummary,PlanConditions,GenerationLabel} from './components/LiveConditions.jsx';
 const money=x=>'L '+new Intl.NumberFormat('es-HN').format(x);
 function Icon({name}){const icons={sun:'☀',compass:'✧',location:'⌖',arrow:'↗',layers:'◈',spark:'✦',map:'⌁',camera:'▣'};return <span aria-hidden="true">{icons[name]||'✦'}</span>}
@@ -18,16 +19,17 @@ function Details({d,onClose,onGoAR}){if(!d)return null;return <div className="ve
 function Planner({setDetail}) {
  const [interes,setInteres]=useState('Todas'),[presupuesto,setPresupuesto]=useState('2500'),[dias,setDias]=useState('2'),[texto,setTexto]=useState(''),[origin,setOrigin]=useState(''),[mode,setMode]=useState('form');
  const [result,setResult]=useState(null),[busy,setBusy]=useState(false),[error,setError]=useState('');
+ const [modelChoice,setModelChoice]=useState('');
  const motivos={categoria:'Otra categoría',presupuesto:'Supera el presupuesto',dias:'Requiere más días'};
  async function submit(e) {
   e.preventDefault();setBusy(true);setError('');setResult(null);
-  try {setResult(await solicitarRecomendacion({interes,presupuesto:Number(presupuesto),dias:Number(dias),texto,origen_viaje:origin},{incluirCondiciones:true}))}
+  try {setResult(await solicitarRecomendacion({interes,presupuesto:Number(presupuesto),dias:Number(dias),texto,origen_viaje:origin},{incluirCondiciones:true,modeloIA:modelChoice}))}
   catch(err) {setError(err.message || 'No se pudo procesar la recomendación.')}
   finally {setBusy(false)}
  }
  return <section className="plannerWrap" id="planificador">
   <div className="plannerIntro"><div className="eyebrow pale">✦ TU ASISTENTE TURÍSTICO</div><h2>Tu próximo viaje,<br/><em>a tu manera.</em></h2><p>Cuéntanos qué buscas. TourIA reúne tus preferencias, el clima y la ocupación disponible para ayudarte a elegir tu próxima escapada.</p><div className="flowPoints"><span>01 · Preferencias</span><span>02 · Destinos</span><span>03 · Tu ruta</span></div><div className="assistantBubble"><span className="bubbleMark">✶</span><span>Cada respuesta indica su origen: reglas del catálogo o IA generativa. Las condiciones incluyen fuente y fecha; la ocupación del piloto es simulada.</span></div></div>
-  <div className="plannerPanel"><div className="plannerTabs" role="group" aria-label="Modo del asistente"><button className={mode==='form'?'active':''} onClick={()=>setMode('form')}>Planificar viaje</button><button className={mode==='chat'?'active':''} onClick={()=>setMode('chat')}>Conversar con TourIA</button></div>{mode==='chat'?<AssistantChat setDetail={setDetail}/>:<><h3>Diseña tu experiencia <span>✳</span></h3>
+  <div className="plannerPanel"><ModelSelector value={modelChoice} onChange={setModelChoice}/><div className="plannerTabs" role="group" aria-label="Modo del asistente"><button className={mode==='form'?'active':''} onClick={()=>setMode('form')}>Planificar viaje</button><button className={mode==='chat'?'active':''} onClick={()=>setMode('chat')}>Conversar con TourIA</button></div>{mode==='chat'?<AssistantChat setDetail={setDetail} modelChoice={modelChoice}/>:<><h3>Diseña tu experiencia <span>✳</span></h3>
    <form onSubmit={submit}>
     <label>¿Qué te gustaría conocer?<select value={interes} onChange={e=>setInteres(e.target.value)}>{categorias.map(c=><option key={c}>{c}</option>)}</select></label>
     <div className="duo"><label>Presupuesto por persona (L)<input type="number" min="0" max={limitesPlanificador.presupuestoMaximo} value={presupuesto} onChange={e=>setPresupuesto(e.target.value)}/></label><label>Días disponibles<input type="number" min="1" max={limitesPlanificador.diasMaximos} value={dias} onChange={e=>setDias(e.target.value)}/></label></div>

@@ -89,6 +89,10 @@ No hace falta repetir toda la suite antes de cada demostración; priorizar el re
 
 ## Documentación y créditos
 
+- [Guías turísticas enriquecidas: ocho destinos y 33 atractivos](docs/GUIAS_TURISTICAS.md). En el portal, la fotografía, el nombre y **Ver destino** abren `/destinos/<slug>`; cada guía permite compartir su enlace.
+- Diagramas interactivos Archify: [flujo de funcionamiento](docs/diagramas/flujo-funcionamiento.html) y [arquitectura tecnológica](docs/diagramas/arquitectura-touria.html). Descarga los HTML para abrirlos sin conexión; la vista HTML de GitHub muestra su código. [Uso y fuentes editables](docs/diagramas/README.md).
+- Acceso desde el portal: **Sobre el proyecto y sus diagramas**, en el pie de página (`/proyecto`). Los diagramas se incorporan automáticamente a `dist/diagramas/` al compilar; no requieren archivos privados.
+
 - [Arquitectura, bibliotecas y realidad aumentada v2](docs/AR_EXPERIENCE_V2.md).
 
 - [Síntesis, problema, público, propuesta, arquitectura, datos, tecnologías y marketing](docs/PROYECTO.md).

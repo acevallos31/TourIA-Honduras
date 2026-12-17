@@ -1,18 +1,19 @@
-// Contenido de la página /propuesta (portal y estrategia de marketing).
+// Contenido de la página /propuesta y del video de presentación (scripts/video).
 // Segmentos, perfiles y acciones son propuestas académicas: no describen
 // campañas ejecutadas, entrevistas realizadas ni resultados comerciales.
 
 export const secciones = [
-  {id: 'inicio', label: 'Inicio'},
+  {id: 'video', label: 'Video'},
   {id: 'mision', label: 'Misión y visión'},
-  {id: 'propuesta', label: 'Propuesta'},
-  {id: 'identidad', label: 'Identidad'},
-  {id: 'mercado', label: 'Mercado'},
-  {id: 'posicionamiento', label: 'Posicionamiento'},
-  {id: 'marketing', label: 'Marketing'},
-  {id: 'acciones', label: 'Acciones'},
+  {id: 'estrategia', label: 'Estrategia de marketing'},
   {id: 'contacto', label: 'Contacto'},
 ];
+
+export const estrategia = {
+  objetivo: 'Que turistas nacionales de 20 a 40 años descubran TourIA y generen su primera recomendación durante el primer mes de lanzamiento.',
+  metrica: 'Recomendaciones completadas',
+  posicionamiento: 'El portal de turismo inteligente que compara destinos hondureños según tu presupuesto y tus días, con datos de fuente visible y exploración en 3D y realidad aumentada.',
+};
 
 export const accesosContacto = [
   {icono: '✦', titulo: 'Prueba el asistente', texto: 'Genera una recomendación en segundos.', href: '/#planificador'},
@@ -72,14 +73,6 @@ export const segmento = {
     {k: 'Presupuesto', v: 'L 850 a L 5,200 por persona*'},
   ],
 };
-
-export const caracteristicas = [
-  'Viajan en fines de semana largos, feriados y vacaciones cortas.',
-  'Organizan el viaje en pareja, con amigos o en familia, y deciden en grupo.',
-  'Descubren destinos en redes sociales y comparten planes por mensajería.',
-  'Usan principalmente el teléfono para buscar y comparar opciones.',
-  'Les atraen la playa, la cultura y la naturaleza del país.',
-];
 
 export const necesidades = [
   {icono: '⇄', titulo: 'Comparar rápido', texto: 'Ver en un solo lugar qué opciones caben en su presupuesto y sus días.'},
@@ -216,11 +209,4 @@ export const valores = [
   {icono: '✺', titulo: 'Orgullo local', texto: 'Promovemos lo nuestro y un turismo interno responsable.'},
   {icono: '✦', titulo: 'Innovación útil', texto: 'Usamos IA y realidad aumentada cuando ayudan a decidir mejor.'},
   {icono: '⇄', titulo: 'Cercanía', texto: 'Hablamos el idioma del viajero y diseñamos para su día a día.'},
-];
-
-export const datosClave = [
-  {valor: '08', texto: 'destinos con fotografías acreditadas'},
-  {valor: '03', texto: 'experiencias 3D y de realidad aumentada'},
-  {valor: '01', texto: 'piloto IoT de ocupación en Copán (simulado)'},
-  {valor: '24/7', texto: 'acceso en línea, gratis y sin registro'},
 ];

@@ -45,7 +45,7 @@ export default function ContactSection() {
   return <section className="pSection pSection--sand" id="contacto" aria-labelledby="contacto-titulo">
     <div className="pWrap pContactGrid">
       <div className="pContactIntro">
-        <SectionHeading numero="07" eyebrow="Contacto" id="contacto-titulo"
+        <SectionHeading numero="03" eyebrow="Contacto" id="contacto-titulo"
           titulo={<>¿Quieres saber más de <em>TourIA?</em></>}
           texto="Solicita información, propón una alianza o coordina una demostración. Tu solicitud queda registrada para que el equipo pueda responderte."/>
         <ul className="pContactLinks" aria-label="Otras formas de conocer TourIA">{accesosContacto.map(a => <li key={a.href}>

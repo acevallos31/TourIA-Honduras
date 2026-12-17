@@ -7,6 +7,7 @@ export const secciones = [
   {id: 'propuesta', label: 'Propuesta'},
   {id: 'identidad', label: 'Identidad'},
   {id: 'mercado', label: 'Mercado'},
+  {id: 'posicionamiento', label: 'Posicionamiento'},
 ];
 
 export const problemas = [
@@ -95,6 +96,34 @@ export const segmentosSecundarios = [
     texto: 'Estudiantes y docentes que buscan escapadas económicas y valoran probar tecnologías como IA y realidad aumentada.'},
   {etiqueta: 'A futuro', titulo: 'Operadores y oficinas de turismo',
     texto: 'Podrían aportar información verificada de horarios y precios. No forman parte del prototipo actual.'},
+];
+
+export const posicionamiento = [
+  {texto: 'Para '},
+  {texto: 'turistas nacionales que planifican escapadas con tiempo y presupuesto limitados', enfasis: true},
+  {texto: ', TourIA Honduras es '},
+  {texto: 'el portal de turismo inteligente', enfasis: true},
+  {texto: ' que compara destinos y recomienda opciones según sus criterios. A diferencia de buscar en redes sociales o acudir a una agencia, TourIA reúne '},
+  {texto: 'costos orientativos, clima con fuente y exploración 3D y RA', enfasis: true},
+  {texto: ' en un solo lugar, e indica siempre si la recomendación proviene de la IA o de las reglas del catálogo.'},
+];
+
+export const pilares = [
+  {icono: '✓', titulo: 'Transparente', texto: 'Fuente, fecha y origen de cada dato y recomendación.'},
+  {icono: '⇄', titulo: 'Personalizado', texto: 'Resultados según interés, presupuesto y días.'},
+  {icono: '◈', titulo: 'Visual', texto: 'Fotografías reales, 3D y realidad aumentada.'},
+  {icono: '✺', titulo: 'Local', texto: 'Hecho en Honduras, para descubrir lo nuestro.'},
+];
+
+export const alternativas = ['Redes sociales', 'Buscadores y blogs', 'Agencias de viaje'];
+
+export const comparacion = [
+  {criterio: 'Destinos, costos y clima en un solo lugar', valores: ['no', 'parcial', 'si']},
+  {criterio: 'Filtrar por presupuesto y días', valores: ['no', 'parcial', 'si']},
+  {criterio: 'Fuente y fecha visibles en cada dato', valores: ['no', 'parcial', 'parcial']},
+  {criterio: 'Exploración 3D y realidad aumentada', valores: ['no', 'no', 'no']},
+  {criterio: 'Inspiración visual con fotografías', valores: ['si', 'parcial', 'parcial']},
+  {criterio: 'Autoservicio 24/7 y sin registro', valores: ['si', 'si', 'no']},
 ];
 
 export const pasos = [

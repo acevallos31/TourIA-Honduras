@@ -59,6 +59,7 @@ export async function selectTourismWithOpenRouter(messages, {
   fetchImpl = fetch,
   readSecret = readFile,
   logUsage = () => {},
+  conversational = false,
 } = {}) {
   if (!Object.hasOwn(PROVIDERS, config.provider) ||
       config.url !== PROVIDERS[config.provider].url ||
@@ -80,29 +81,29 @@ export async function selectTourismWithOpenRouter(messages, {
       signal: AbortSignal.timeout(30000),
       body: JSON.stringify({
         model: config.model,
-        temperature: 0.1,
-        max_tokens: 200,
-        ...(config.provider === 'openrouter' ? { response_format: { type: 'json_object' } } : {}),
+        temperature: conversational ? 0.5 : 0.1,
+        max_tokens: conversational ? 1200 : 200,
+        ...(!conversational && config.provider === 'openrouter' ? { response_format: { type: 'json_object' } } : {}),
         messages,
       }),
     });
     if (!response.ok) {
       // Do not automatically retry 429 with other keys/models to bypass quotas.
       status = response.status === 429 ? 'quota' : 'http_error';
-      throw new Error('Proveedor de IA temporalmente no disponible.');
+      throw new Error('Proveedor de IA HTTP ' + response.status);
     }
     const body = await response.json();
     const text = body?.choices?.[0]?.message?.content;
-    if (typeof text !== 'string' || !text.trim() || text.length > 6000) {
+    if (typeof text !== 'string' || !text.trim() || text.length > (conversational ? 12000 : 6000)) {
       throw new Error('Respuesta del proveedor no valida.');
     }
-    const selection = parseSelection(text);
+    const selection = conversational ? null : parseSelection(text);
     usage = {
       input_tokens: Number.isInteger(body.usage?.prompt_tokens) ? body.usage.prompt_tokens : null,
       output_tokens: Number.isInteger(body.usage?.completion_tokens) ? body.usage.completion_tokens : null,
     };
     status = 'success';
-    return { selection, model: config.model, usage };
+    return { selection, ...(conversational ? { text: text.trim() } : {}), model: config.model, usage };
   } finally {
     try {
       logUsage({ provider: config.provider, model: config.model, status,

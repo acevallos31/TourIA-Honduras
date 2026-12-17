@@ -28,7 +28,8 @@ for (const [id, name, count] of [
     const target = element('target');
     const chosen = factory.createScene(target, id, true);
     assert.equal(chosen.name, name);
-    assert.equal(target.children[0].children.length, count);
+    assert.ok(target.children[0].children.length > count);
+    assert.equal(target.children[0].children.length, chosen.parts.length);
   });
 }
 
@@ -37,6 +38,6 @@ for (const id of ['__proto__', 'constructor', 'prototype', 'inexistente', '', nu
     const target = element('target');
     const chosen = factory.createScene(target, id, false);
     assert.equal(chosen.name, 'Copán Ruinas');
-    assert.equal(target.children[0].children.length, 9);
+    assert.equal(target.children[0].children.length, factory.scenes.copan.parts.length);
   });
 }

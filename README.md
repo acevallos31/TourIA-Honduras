@@ -2,13 +2,13 @@
 
 Prototipo universitario de turismo inteligente para Honduras. Incluye React, Node.js, PostgreSQL, Open-Meteo, MQTT con ESP32 simulado en Wokwi, recomendaciones y experiencias 3D/realidad aumentada.
 
-**Arquitectura de IA:** TourIA se conecta directamente a **OpenRouter** desde su propio backend Node.js. Se adaptaron patrones de proveedor y validación del proyecto académico Intelligent Data Platform, pero ambos sistemas son independientes. **No se utiliza IDP como servicio ni se instala Ollama.**
+**Arquitectura de IA:** TourIA se conecta directamente a **OpenRouter o Nous Research** desde su propio backend Node.js. Se adaptaron patrones de proveedor y validación del proyecto académico Intelligent Data Platform, pero ambos sistemas son independientes. **No se utiliza IDP como servicio ni se instala Ollama.**
 
 ## Alcance y estado
 
 - Ocho destinos con fotos locales y atribución.
 - Planificación por presupuesto, duración e intereses, con fallback por reglas.
-- OpenRouter opcional: el modelo selecciona un destino y actividades permitidas; Node valida y compone el itinerario. Solo se etiqueta `llm` cuando existe respuesta real.
+- OpenRouter o Nous Research opcionales: el modelo seleccionado valida un destino y actividades permitidas; Node valida y compone el itinerario. Solo se etiqueta `llm` cuando existe respuesta real.
 - Clima Open-Meteo con fecha y fuente.
 - Ocupación **simulada** de Copán mediante Wokwi, MQTT y PostgreSQL, tras habilitar y migrar el módulo IoT.
 - Maquetas conceptuales 3D/AR con marcador Hiro; cámara móvil física pendiente de validar.
@@ -38,7 +38,7 @@ docker compose run --rm --no-deps -e MQTT_ENABLED=false api node server/migrate.
 
 **No ejecutar `docker compose down -v`**: se perderían los volúmenes de PostgreSQL.
 
-### Habilitar OpenRouter sin involucrar a IDP
+### Habilitar OpenRouter o Nous Research sin involucrar a IDP
 
 Configurar en `.env` (no se publica en Git):
 
@@ -48,7 +48,7 @@ OPENROUTER_MODEL=
 OPENROUTER_ALLOW_PAID_MODELS=false
 ```
 
-El modelo se elige desde el catálogo dentro de la web; no requiere un identificador fijo en `.env`. La selección se valida en la API y, por defecto, solo se autorizan modelos gratuitos.
+El modelo y el proveedor se eligen desde los catálogos dentro de la web; no requieren un identificador fijo en `.env`. Cada proveedor usa su propia clave; por defecto solo se autorizan modelos gratuitos con precio conocido. Para Nous Research, el administrador debe autorizar explícitamente los modelos cuyo catálogo no informa un precio. Consulte [Nous Research](docs/NOUS_RESEARCH.md).
 
 Crear un secreto **propio de TourIA**, legible por el UID 1000 de la API, según [integración OpenRouter](docs/OPENROUTER_TOURIA.md). El override `compose.openrouter-secret.yaml` monta `/etc/touria/secrets/openrouter-api-key` en el contenedor API. La clave no se guarda en React ni debe copiarse desde IDP.
 

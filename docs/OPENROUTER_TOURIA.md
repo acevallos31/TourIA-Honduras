@@ -32,7 +32,10 @@ read -rsp "TourIA OpenRouter API key: " API_KEY
 printf '\n'
 printf '%s' "$API_KEY" > /etc/touria/secrets/openrouter-api-key
 unset API_KEY
-chmod 600 /etc/touria/secrets/openrouter-api-key
+# The API image runs as the 'node' user (UID 1000).
+# Docker Compose file-backed secrets may keep the host file ownership.
+chown 1000:1000 /etc/touria/secrets/openrouter-api-key
+chmod 400 /etc/touria/secrets/openrouter-api-key
 ```
 
 El token debe ser propio de TourIA. No extraer ni copiar credenciales

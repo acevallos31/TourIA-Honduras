@@ -1,19 +1,36 @@
-# Evidencias y guion de demostración
+# Evidencias de la versión desplegada
 
-Estado: código y pruebas unitarias preparados. No se debe declarar verificada una prueba de cámara, un despliegue público o una llamada LLM hasta ejecutar el escenario correspondiente.
+Fecha: 16 de diciembre de 2026. Rama: `mejora/integracion-tecnologias-emergentes`; cierre local sin commit ni push. Entorno: Docker Desktop, proyecto `touria-hn-local`, **http://127.0.0.1:18084**.
 
-| ID | Prueba | Paso | Evidencia esperada |
-|---|---|---|---|
-| T01 | React | `npm run dev` | Portada y catálogo renderizados |
-| T02 | Filtros | Seleccionar Cultura | Se muestran solo destinos de cultura |
-| T03 | Planificador | Presupuesto L 1200, 1 día, Cultura | Omoa o Comayagua recomendado |
-| T04 | Consulta clima | Abrir ficha de destino | Dato Open-Meteo con hora y fuente o aviso de indisponibilidad |
-| T05 | Vista 3D | Ir a Realidad aumentada, seleccionar Copán | Maqueta geométrica visible sin cámara |
-| T06 | RA cámara | Abrir desde HTTPS con cámara, enfocar Hiro | Superposición y seguimiento del marcador |
-| T07 | Estado de fuente | Comprobar mensaje | Identifica que es una maqueta ilustrativa |
-| T08 | Proveedor LLM | Configurar OpenRouter y llamar la API | Respuesta generativa etiquetada como tal |
-| T09 | Seguridad | Inspeccionar bundle frontend | Sin claves privadas |
+Se aplicó la migración IoT tras respaldar la base. PostgreSQL mantuvo contenedor y volumen; únicamente se reconstruyeron API/frontend. La captura AR corresponde al ajuste final de escala e interacción. No se declara una URL pública en Internet.
 
-**Guion para video (2-4 min):** presentar objetivo → filtrar destinos → generar recomendación → consultar clima → abrir vista 3D → enseñar marcador Hiro y activar RA real (si se validó en un teléfono) → mostrar pruebas y explicar limitaciones.
+## Comprobación funcional integral
 
-No editar filas para decir "aprobado" sin capturas, video o salida de prueba asociados.
+| Escenario | Resultado observado | Evidencia |
+|---|---|---|
+| Portada y propuesta | Portal navegable con CTA | [Inicio](evidencias/inicio.png) |
+| Ocho destinos / fotografías | Ocho tarjetas, imágenes locales y detalle con clima | [Catálogo](evidencias/catalogo.png), [ficha](evidencias/detalle.png), [créditos](evidencias/creditos.png) |
+| Planificador | Cultura, L 2000, dos días; compatibilidad y condiciones consultadas | [Planificador](evidencias/planificador.png) |
+| Asistente Ollama | Respuesta real etiquetada con proveedor/modelo; selección y actividades validadas | [IA](evidencias/asistente.png) |
+| Reglas | Pregunta para completar preferencias identificada por reglas | [Reglas](evidencias/asistente-reglas.png) |
+| Clima | Consulta real de Open-Meteo a través del backend, con fuente y fecha | Ficha y condiciones del planificador |
+| IoT activo | API conectada y suscrita al broker; PostgreSQL disponible. Copán sin mediciones, identificado como tal | [Panel](evidencias/iot.png) |
+| Escritura IoT | Broker público → consumidor → PostgreSQL temporal: cero, entrada, salida, más de 100% y sincronización; NO prueba del ESP32 | Registro de la fase de integración conservado por el responsable fuera de Git |
+| Tres maquetas 3D | Renderizado, encuadre, zoom y giro funcionales | [Copán](evidencias/3d-copan.png), [Omoa](evidencias/3d-omoa.png), [Pico Bonito](evidencias/3d-pico.png) |
+| AR y propósito | Hiro reconocido con cámara sintética; clic sobre una pieza, selección explicativa y giro ejecutados | [AR](evidencias/ar.png), [registro](evidencias/ar-validacion.json) |
+| Responsive | 320, 390, 820 y 1440 px sin desbordamiento | [Móvil](evidencias/movil-planificador.png), [registro visual](evidencias/visual.json) |
+| Recursos locales | Sin peticiones externas desde el navegador durante la revisión; integraciones externas consultadas por backend | Registro visual: errores vacíos y peticiones externas vacías |
+
+La suite anterior aprobó **176 pruebas**. Los cuatro casos pertinentes del asistente se revalidaron después del ajuste estructurado. En este cierre se priorizó el recorrido funcional desplegado y la compilación Docker; no se repitió la suite completa sin necesidad.
+
+## Tramos físicos pendientes de observación
+
+El intento automatizado anterior de Wokwi no produjo mediciones. No se atribuyen al ESP32 los eventos de un publicador de software. La base activa conserva el estado sin datos hasta que llegue un mensaje real del piloto. La secuencia exacta A→B/B→A y la confirmación monitor serie → React están en [DEMO_DAY.md](DEMO_DAY.md).
+
+El reconocimiento e interacción AR se comprobaron usando un video sintético de Hiro, sin acceder a la cámara física. La prueba física debe mostrar el marcador y la superposición, mover el papel, seleccionar una pieza y registrar el resultado. No se entrega este ensayo sintético como evidencia de cámara real.
+
+El docente debe confirmar la aceptación de seguimiento por patrón Hiro como mecanismo equivalente a Image Tracking. Su aprobación, la grabación física y el video final no se presumen.
+
+## Capturas y video
+
+Las imágenes de `docs/evidencias/` pertenecen al portal desplegado. No contienen `.env`, contraseñas ni respaldos. El marcador está en [PDF A4](../public/ar/assets/marcador-hiro-a4.pdf). La [guía de Demo Day](DEMO_DAY.md) incluye el guion de grabación de 3–4 minutos y la preparación de cámara real. El equipo debe añadir el enlace del video después de grabarlo y publicarlo con acceso al docente.

@@ -1,0 +1,234 @@
+{
+  "copan": {
+    "destination": "Copán Ruinas",
+    "alt": "Escalinata y relieves de piedra del parque arqueológico de Copán.",
+    "position": "50% 56%",
+    "author": "ButteBag",
+    "title": "Some of the Copan Ruins further from the entrance.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Some_of_the_Copan_Ruins_further_from_the_entrance.jpg",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Some_of_the_Copan_Ruins_further_from_the_entrance.jpg",
+    "downloadedFrom": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Some_of_the_Copan_Ruins_further_from_the_entrance.jpg",
+    "downloadedSha256": "b2f4d2c2fa5521c9dc4ec7c9e5393c2d00ff546292cfeb8e360cf6a2664ff552",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "accessedAt": "2026-12-15",
+    "changes": "Orientación normalizada, redimensión y compresión WebP. Recorte de presentación mediante CSS; sin alteración del contenido.",
+    "small": {
+      "src": "/images/destinations/copan-480.webp",
+      "width": 480,
+      "height": 360,
+      "bytes": 51280,
+      "sha256": "1f717a32e9223d6ec65009bfb823140a372e5d6aa2d14eb0cdf5d71e4405fc52"
+    },
+    "large": {
+      "src": "/images/destinations/copan-1280.webp",
+      "width": 1280,
+      "height": 960,
+      "bytes": 352842,
+      "sha256": "8d4f56fecd01456538e23f2379b006381bee84d04f1beb3a92991d7cc4e5c55a"
+    }
+  },
+  "roatan": {
+    "destination": "Roatán",
+    "alt": "Arena clara y mar turquesa en la playa de West Bay, Roatán.",
+    "position": "50% 58%",
+    "author": "Adalberto Hernandez Vega",
+    "title": "West Bay Beach -Roatan -Honduras-23May2009-g.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:West_Bay_Beach_-Roatan_-Honduras-23May2009-g.jpg",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/45/West_Bay_Beach_-Roatan_-Honduras-23May2009-g.jpg",
+    "downloadedFrom": "https://upload.wikimedia.org/wikipedia/commons/4/45/West_Bay_Beach_-Roatan_-Honduras-23May2009-g.jpg",
+    "downloadedSha256": "21fc03ccfbba81b34ebc3f6e2b1632a23ff2489466d249f3114633577de2d4c0",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "accessedAt": "2026-12-15",
+    "changes": "Orientación normalizada, redimensión y compresión WebP. Recorte de presentación mediante CSS; sin alteración del contenido.",
+    "small": {
+      "src": "/images/destinations/roatan-480.webp",
+      "width": 480,
+      "height": 320,
+      "bytes": 18314,
+      "sha256": "dec2a6707983d08cf3dccea47baa87a883e364d0ae1a855497b11358c8ff5e32"
+    },
+    "large": {
+      "src": "/images/destinations/roatan-1280.webp",
+      "width": 1280,
+      "height": 852,
+      "bytes": 137014,
+      "sha256": "2e45494ac0dcfe38912d57fffdf897f776e82b40d1f05852c52047ef682d9aff"
+    }
+  },
+  "yojoa": {
+    "destination": "Lago de Yojoa",
+    "alt": "Montañas y nubes reflejadas en las aguas del Lago de Yojoa.",
+    "position": "50% 55%",
+    "author": "Frank Domínguez 15",
+    "title": "Yojoa Lake.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yojoa_Lake.jpg",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/17/Yojoa_Lake.jpg",
+    "downloadedFrom": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Yojoa_Lake.jpg/1280px-Yojoa_Lake.jpg",
+    "downloadedSha256": "d89f76b9d2816a26581032906230b659f1dcd17bcdf8927956b337a269a0a9bf",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "accessedAt": "2026-12-15",
+    "changes": "Orientación normalizada, redimensión y compresión WebP. Recorte de presentación mediante CSS; sin alteración del contenido.",
+    "small": {
+      "src": "/images/destinations/yojoa-480.webp",
+      "width": 480,
+      "height": 360,
+      "bytes": 10058,
+      "sha256": "d62067d6fe863691289c87fdbb83a619215f5aae3e1adaa7b22fd397dc43e524"
+    },
+    "large": {
+      "src": "/images/destinations/yojoa-1280.webp",
+      "width": 1280,
+      "height": 960,
+      "bytes": 65080,
+      "sha256": "938c25f9297b3ee5abfcefb2f3f2780da17c3660d58355ed5217882a97eff281"
+    }
+  },
+  "omoa": {
+    "destination": "Fortaleza de San Fernando",
+    "alt": "Murallas de piedra de la Fortaleza de San Fernando de Omoa.",
+    "position": "50% 56%",
+    "author": "Dennis Garcia",
+    "title": "Exterior Fuerte de Omoa Honduras.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Exterior_Fuerte_de_Omoa_Honduras.jpg",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/53/Exterior_Fuerte_de_Omoa_Honduras.jpg",
+    "downloadedFrom": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Exterior_Fuerte_de_Omoa_Honduras.jpg/1280px-Exterior_Fuerte_de_Omoa_Honduras.jpg",
+    "downloadedSha256": "1d7c07638fdd08da1470a8974ef41f44bc6fe57d489014ab446ecf09cf4419c8",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "accessedAt": "2026-12-15",
+    "changes": "Orientación normalizada, redimensión y compresión WebP. Recorte de presentación mediante CSS; sin alteración del contenido.",
+    "small": {
+      "src": "/images/destinations/omoa-480.webp",
+      "width": 480,
+      "height": 360,
+      "bytes": 35844,
+      "sha256": "a9c50bb30bbebbe1c26a5edc1287811c443876fe5e1b7a8513de6c06e400fa73"
+    },
+    "large": {
+      "src": "/images/destinations/omoa-1280.webp",
+      "width": 1280,
+      "height": 960,
+      "bytes": 286214,
+      "sha256": "e9b4336d185cc4896cffcf4f35542faadcf7b4435c573dae83e4bb75ef5bbab7"
+    }
+  },
+  "pico": {
+    "destination": "Parque Nacional Pico Bonito",
+    "alt": "Cumbres y bosque tropical de Pico Bonito entre nubes.",
+    "position": "50% 50%",
+    "author": "Denis Fournier",
+    "title": "Pico-Bonito (12122463094).jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pico-Bonito_(12122463094).jpg",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/09/Pico-Bonito_%2812122463094%29.jpg",
+    "downloadedFrom": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Pico-Bonito_%2812122463094%29.jpg/1280px-Pico-Bonito_%2812122463094%29.jpg",
+    "downloadedSha256": "08124c141ff8a39ae5ad119a6ea80cb9875aa15bddac79db9e5cd286d2d4b712",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "accessedAt": "2026-12-15",
+    "changes": "Orientación normalizada, redimensión y compresión WebP. Recorte de presentación mediante CSS; sin alteración del contenido.",
+    "small": {
+      "src": "/images/destinations/pico-480.webp",
+      "width": 480,
+      "height": 320,
+      "bytes": 27392,
+      "sha256": "4f3cfce8e44afe5b8a213dd0ba6f3e4b5d99209773d3f30ccd5559896e061814"
+    },
+    "large": {
+      "src": "/images/destinations/pico-1280.webp",
+      "width": 1280,
+      "height": 853,
+      "bytes": 213050,
+      "sha256": "59d9846d859afe9c8037d6474c712f32b55611c2be574bc34fbc2278dffef31f"
+    }
+  },
+  "comayagua": {
+    "destination": "Comayagua colonial",
+    "alt": "Fachada ornamentada de la Catedral de la Inmaculada Concepción de Comayagua.",
+    "position": "50% 42%",
+    "author": "Luis Alfredo Romero",
+    "title": "Immaculate concepction Cathedral of Comayagua Façade 2022.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Immaculate_concepction_Cathedral_of_Comayagua_Fa%C3%A7ade_2022.jpg",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Immaculate_concepction_Cathedral_of_Comayagua_Fa%C3%A7ade_2022.jpg",
+    "downloadedFrom": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Immaculate_concepction_Cathedral_of_Comayagua_Fa%C3%A7ade_2022.jpg/1280px-Immaculate_concepction_Cathedral_of_Comayagua_Fa%C3%A7ade_2022.jpg",
+    "downloadedSha256": "1ed8e3da96f5358501383869b81dbd8ca6f1231cd77ecbfafb56003489d34032",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "accessedAt": "2026-12-15",
+    "changes": "Orientación normalizada, redimensión y compresión WebP. Recorte de presentación mediante CSS; sin alteración del contenido.",
+    "small": {
+      "src": "/images/destinations/comayagua-480.webp",
+      "width": 480,
+      "height": 360,
+      "bytes": 33756,
+      "sha256": "caf082879dc6247fa8155476fafaa7e6197fe4236cd000e16f9769e5c3289879"
+    },
+    "large": {
+      "src": "/images/destinations/comayagua-1280.webp",
+      "width": 1280,
+      "height": 960,
+      "bytes": 228262,
+      "sha256": "615c12e84a72f00c3786dfd90ff2fc86914419ca439ce58585af8d06d12b5d9e"
+    }
+  },
+  "tela": {
+    "destination": "Tela",
+    "alt": "Vista aérea de la playa y el paseo costero de Tela.",
+    "position": "50% 58%",
+    "author": "Stefano Foggetti",
+    "title": "Ciudad de tela honduras playa.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ciudad_de_tela_honduras_playa.jpg",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7e/Ciudad_de_tela_honduras_playa.jpg",
+    "downloadedFrom": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Ciudad_de_tela_honduras_playa.jpg/1280px-Ciudad_de_tela_honduras_playa.jpg",
+    "downloadedSha256": "988665a8b9e6272f5b1dd72f9c8d22e05b0f8749d17b8dbf231b4351e437160a",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "accessedAt": "2026-12-15",
+    "changes": "Orientación normalizada, redimensión y compresión WebP. Recorte de presentación mediante CSS; sin alteración del contenido.",
+    "small": {
+      "src": "/images/destinations/tela-480.webp",
+      "width": 480,
+      "height": 270,
+      "bytes": 37728,
+      "sha256": "4d9a40f505368cf9c6d87e73a1e3764d9d7d5b30aa972588a73cdfa48f8fb2c7"
+    },
+    "large": {
+      "src": "/images/destinations/tela-1280.webp",
+      "width": 1280,
+      "height": 720,
+      "bytes": 293844,
+      "sha256": "4d18c73b40b99470b7a5f0d14ae062b8ee90ffd750de40535124c7fcfa3e3c0f"
+    }
+  },
+  "lempira": {
+    "destination": "Gracias",
+    "alt": "Fuerte de San Cristóbal sobre una colina de Gracias, Lempira.",
+    "position": "50% 72%",
+    "author": "ETXEVERZ",
+    "title": "Fuerte de San Cristóbal en Gracias, Honduras.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fuerte_de_San_Crist%C3%B3bal_en_Gracias,_Honduras.jpg",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/57/Fuerte_de_San_Crist%C3%B3bal_en_Gracias%2C_Honduras.jpg",
+    "downloadedFrom": "https://upload.wikimedia.org/wikipedia/commons/5/57/Fuerte_de_San_Crist%C3%B3bal_en_Gracias%2C_Honduras.jpg",
+    "downloadedSha256": "85c3f4d83263a5e159100476426835a448d29d669294a038bf1a3239819c255d",
+    "license": "Dominio público",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Fuerte_de_San_Crist%C3%B3bal_en_Gracias,_Honduras.jpg#Licensing",
+    "accessedAt": "2026-12-15",
+    "changes": "Orientación normalizada, redimensión y compresión WebP. Recorte de presentación mediante CSS; sin alteración del contenido.",
+    "small": {
+      "src": "/images/destinations/lempira-480.webp",
+      "width": 480,
+      "height": 360,
+      "bytes": 18828,
+      "sha256": "bcd163bbd96594449a9080228512355711e92833a57be38afd0505f1da0054d2"
+    },
+    "large": {
+      "src": "/images/destinations/lempira-1280.webp",
+      "width": 1280,
+      "height": 960,
+      "bytes": 92910,
+      "sha256": "13da676a4d854abf577338e3f5dd90ffb27ec3a1e857d53dca3933e0519d5b87"
+    }
+  }
+}

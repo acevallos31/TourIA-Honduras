@@ -37,6 +37,14 @@ services:
       PGDATABASE: ${POSTGRES_DB:?Set POSTGRES_DB in .env}
       OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
       OPENROUTER_MODEL: ${OPENROUTER_MODEL:-}
+      AI_PROVIDER: ${AI_PROVIDER:-}
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-}
+      MQTT_ENABLED: ${MQTT_ENABLED:-false}
+      MQTT_BROKER_URL: ${MQTT_BROKER_URL:-mqtt://test.mosquitto.org:1883}
+      MQTT_TOPIC: ${MQTT_TOPIC:-touria/483442755384051713/copan/ocupacion}
+      MQTT_RECONNECT_MS: ${MQTT_RECONNECT_MS:-5000}
+      IOT_STALE_AFTER_SECONDS: ${IOT_STALE_AFTER_SECONDS:-300}
     depends_on:
       postgres:
         condition: service_healthy
@@ -58,7 +66,7 @@ services:
       dockerfile: deploy/Dockerfile.frontend
     restart: unless-stopped
     ports:
-      - "${TOURIA_HTTP_PORT:-18084}:80"
+      - "${TOURIA_HTTP_BIND:-127.0.0.1}:${TOURIA_HTTP_PORT:-18084}:80"
     depends_on:
       api:
         condition: service_healthy

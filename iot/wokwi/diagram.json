@@ -1,0 +1,46 @@
+
+{
+  "version": 1,
+  "author": "TourIA Honduras - CEUTEC",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "sensorA",
+      "top": 60,
+      "left": -130,
+      "attrs": {
+        "color": "green",
+        "label": "Sensor A",
+        "key": "A"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "sensorB",
+      "top": 150,
+      "left": -130,
+      "attrs": {
+        "color": "red",
+        "label": "Sensor B",
+        "key": "B"
+      }
+    }
+  ],
+  "connections": [
+    ["esp:TX", "$serialMonitor:RX", "", []],
+    ["esp:RX", "$serialMonitor:TX", "", []],
+    ["sensorA:1.r", "esp:25", "green", []],
+    ["sensorA:2.r", "esp:GND.1", "black", []],
+    ["sensorB:1.r", "esp:26", "red", []],
+    ["sensorB:2.r", "esp:GND.1", "black", []]
+  ],
+  "dependencies": {}
+}

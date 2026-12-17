@@ -1,0 +1,66 @@
+{
+  "origin": "http://127.0.0.1:18084",
+  "scenes": [
+    {
+      "id": "copan",
+      "name": "Copán Ruinas",
+      "parts": 9,
+      "rendering": true,
+      "center": [
+        0,
+        0.024602045827613363,
+        0.9964452805325431
+      ]
+    },
+    {
+      "id": "omoa",
+      "name": "Fortaleza de San Fernando",
+      "parts": 10,
+      "rendering": true,
+      "center": [
+        0,
+        -0.06522712929117572,
+        0.9965011978858601
+      ]
+    },
+    {
+      "id": "pico",
+      "name": "Parque Nacional Pico Bonito",
+      "parts": 8,
+      "rendering": true,
+      "center": [
+        0,
+        0.032549122149960974,
+        0.9964403335932668
+      ]
+    }
+  ],
+  "widths": [
+    {
+      "width": 320,
+      "document": 320
+    },
+    {
+      "width": 390,
+      "document": 390
+    },
+    {
+      "width": 820,
+      "document": 820
+    },
+    {
+      "width": 1440,
+      "document": 1440
+    }
+  ],
+  "denied": [],
+  "errors": [],
+  "recommendation": {
+    "origen": "llm",
+    "proveedor": "ollama"
+  },
+  "chat": {
+    "origen": "llm",
+    "proveedor": "ollama"
+  }
+}

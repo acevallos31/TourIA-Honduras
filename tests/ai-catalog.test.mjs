@@ -66,5 +66,9 @@ test('catalog choice: model IDs are checked server-side; no arbitrary paid or un
  await assert.rejects(chooseConfiguredModel('not/in/catalog',{config,loadCatalog}));
  await assert.rejects(chooseConfiguredModel('bad model',{config,loadCatalog}));
  await assert.rejects(chooseConfiguredModel(['test/free'],{config,loadCatalog}));
+ const paidConfigured = { ...config, model: 'test/paid' };
+ await assert.rejects(chooseConfiguredModel(undefined,{config:paidConfigured,loadCatalog}));
+ const freeConfigured = { ...config, model: 'test/free' };
+ assert.equal((await chooseConfiguredModel(undefined,{config:freeConfigured,loadCatalog})).model,'test/free');
  clearModelCatalogCache();
 });

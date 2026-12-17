@@ -41,3 +41,17 @@ for (const id of ['__proto__', 'constructor', 'prototype', 'inexistente', '', nu
     assert.equal(target.children[0].children.length, factory.scenes.copan.parts.length);
   });
 }
+
+import { destinos } from '../src/data/destinations.mjs';
+test('Cada destino tiene una escena propia y puntos válidos', () => {
+  assert.equal(destinos.length, 8);
+  for (const {id, ar} of destinos) {
+    assert.equal(ar, true);
+    const model = factory.createScene(element('target'), id, false);
+    assert.equal(model, factory.scenes[id]);
+    if (['copan','omoa','pico'].includes(id)) continue;
+    assert.ok(model.points.length >= 2);
+    const indices = Array.from(model.points.flatMap(point => point.parts));
+    assert.deepEqual(indices.sort((a,b)=>a-b), Array.from(model.parts.keys()));
+  }
+});

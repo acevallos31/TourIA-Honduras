@@ -35,6 +35,36 @@
    ['a-cone',{position:'.4 .28 .29','radius-bottom':'.12','radius-top':'0',height:'.29',color:'#2a7650'}]
   ]}
  };
+ // Procedural details use only original geometry, shared by both viewers.
+ const box=(x,y,z,w,h,d,color)=>['a-box',{position:[x,y,z].join(' '),width:String(w),height:String(h),depth:String(d),color}];
+ const sphere=(x,y,z,scale,color)=>['a-sphere',{position:[x,y,z].join(' '),radius:'1',scale,color,'segments-width':'12','segments-height':'8'}];
+ for(let i=0;i<10;i++) {
+  scenes.copan.parts.push(box(0,.12+i*.045,.54-i*.027,.24,.045,.075,i%2?'#c7b99d':'#a99a80'));
+ }
+ for(let level=0;level<4;level++) {
+  const w=1-level*.16;
+  for(let i=0;i<7;i++) scenes.copan.parts.push(box(-w/2+w*(i+.5)/7,.19+level*.13,.42-level*.07,w/8,.035,.025,'#8e806b'));
+ }
+ for(let i=0;i<10;i++) {
+  for(const z of [-.44,.44]) scenes.omoa.parts.push(box(-.49+i*.109,.39,z,.065,.065,.12,'#bda584'));
+ }
+ for(const x of [-.51,.51]) for(const z of [-.42,.42]) {
+  for(let i=0;i<6;i++){const a=i*Math.PI/3;scenes.omoa.parts.push(box(x+.12*Math.cos(a),.55,z+.12*Math.sin(a),.055,.06,.055,'#c8b391'));}
+ }
+ scenes.pico.message='Relieve irregular, bosque tropical y curso de agua ilustrativos; no es un mapa topográfico.';
+ const p=scenes.pico.parts;
+ p[1]=sphere(-.18,.19,-.12,'.43 .49 .39','#37694b');
+ p[2]=sphere(.25,.13,-.14,'.34 .35 .33','#54835a');
+ p[3]=sphere(-.08,.34,-.23,'.22 .34 .22','#456f4e');
+ p[5]=sphere(-.43,.28,.34,'.11 .14 .11','#246647');
+ p[7]=sphere(.4,.25,.29,'.10 .13 .10','#2a7650');
+ for(let i=0;i<18;i++){
+  const a=i*2.399963, radius=.36+.19*((i%4)/3);
+  const x=Math.cos(a)*radius,z=Math.sin(a)*radius;
+  p.push(sphere(x,.10+(i%3)*.025,z,'.075 .11 .075',i%2?'#2b7047':'#438752'));
+ }
+ for(let i=0;i<9;i++)p.push(box(.06+Math.sin(i*.65)*.07,.058,.10+i*.055,.065,.012,.08,'#67b9bd'));
+ p.push(box(.06,.18,.08,.045,.24,.025,'#a8dfe1'));
  function createScene(target,id,animation){const chosen=typeof id==='string'&&Object.prototype.hasOwnProperty.call(scenes,id)?scenes[id]:scenes.copan;target.innerHTML='';const base=document.createElement('a-entity');base.setAttribute('id','touria-model');base.setAttribute('scale',animation?'1 1 1':'.85 .85 .85');if(animation)base.setAttribute('animation','property: rotation; to: 0 360 0; dur: 18000; easing: linear; loop: true');for(const [tag,props] of chosen.parts){const elem=document.createElement(tag);for(const [k,v]of Object.entries(props))elem.setAttribute(k,v);base.appendChild(elem)}target.appendChild(base);const title=document.querySelector('[data-dest-title]');if(title)title.textContent=chosen.name;const status=document.querySelector('[data-description]');if(status)status.textContent=chosen.message;return chosen}
  window.TourIAScene={createScene,scenes};
 })();

@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import React, {useEffect, useRef, useState} from 'react';
 import {DestinationPhoto, PhotoCredit} from '../components/DestinationPhoto.jsx';
 import {secciones, datosClave} from '../data/proposal.mjs';
 import ValueSection from './proposal/ValueSection.jsx';
@@ -30,12 +30,23 @@ function useSeccionActiva(ids) {
 }
 
 function ProposalHeader({activa}) {
+  const navRef = useRef(null);
+  useEffect(() => {
+    // En pantallas angostas el menú se desplaza para mantener visible la sección activa.
+    const nav = navRef.current;
+    const link = nav?.querySelector('a.on');
+    if (!nav || !link || nav.scrollWidth <= nav.clientWidth) return;
+    const left = link.offsetLeft - (nav.clientWidth - link.offsetWidth) / 2;
+    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    nav.scrollTo({left: Math.max(0, left), behavior: reduce ? 'auto' : 'smooth'});
+  }, [activa]);
   return <header className="pTop">
+    <a className="pSkip" href="#contenido">Saltar al contenido</a>
     <a className="brand" href="/" aria-label="TourIA Honduras: volver al portal">
       <span className="brandIcon" aria-hidden="true">✺</span>
       <span>Tour<span className="accent">IA</span><small>HONDURAS</small></span>
     </a>
-    <nav className="pNav" aria-label="Secciones de la propuesta">
+    <nav className="pNav" aria-label="Secciones de la propuesta" ref={navRef}>
       {secciones.filter(s => s.id !== 'inicio').map(s => <a key={s.id} href={`#${s.id}`}
         className={activa === s.id ? 'on' : undefined}
         aria-current={activa === s.id ? 'location' : undefined}>{s.label}</a>)}
@@ -117,7 +128,7 @@ export default function ProposalPage() {
   }, []);
   return <div className="proposal">
     <ProposalHeader activa={activa}/>
-    <main>
+    <main id="contenido" tabIndex={-1}>
       <Hero/>
       <Facts/>
       <ValueSection/>

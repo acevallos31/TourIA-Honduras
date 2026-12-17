@@ -7,7 +7,9 @@
 /* Encabezado */
 .pTop{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:24px;min-height:76px;padding:12px max(4vw,24px);background:rgba(251,250,245,.94);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid #ede9dc}
 .pTop .brand{flex:0 0 auto}
-.pNav{display:flex;gap:4px;margin:0 auto;scrollbar-width:none}
+.pNav{position:relative;display:flex;gap:4px;margin:0 auto;scrollbar-width:none}
+.pSkip{position:absolute;top:-60px;left:16px;z-index:60;padding:10px 16px;border-radius:6px;background:var(--forest);color:#fff;font-weight:700;font-size:.85rem}
+.pSkip:focus{top:12px}
 .pNav::-webkit-scrollbar{display:none}
 .pNav a{padding:9px 14px;border-radius:999px;font-size:.82rem;font-weight:600;color:#445f53;white-space:nowrap;transition:background .2s,color .2s}
 .pNav a:hover{background:#efece0;color:#1f5641}
@@ -373,12 +375,20 @@
 .pFooter a{color:#e8c48a;text-decoration:underline;text-underline-offset:4px;line-height:2}
 .pFooter a:hover{color:#f3d6a4}
 
+@media(max-width:1320px){
+  .pBack{display:none}
+}
+@media(max-width:1180px){
+  .pTop{flex-wrap:wrap;gap:8px 16px;padding:12px 20px}
+  .pTopActions{margin-left:auto}
+  .pNav{order:3;width:calc(100% + 40px);margin:0 -20px;padding:2px 16px;overflow-x:auto}
+  .proposal section[id]{scroll-margin-top:124px}
+}
 @media(max-width:1020px){
   .pHero{padding:64px 0 72px}
   .pHeroGrid{grid-template-columns:1fr;gap:30px}
   .pHeroVisual{width:100%;max-width:500px;margin:0 auto}
-  .pNav a{padding:8px 10px;font-size:.78rem}
-  .pBack{display:none}
+  .pNav a{padding:8px 12px;font-size:.8rem}
   .pFacts ul{grid-template-columns:1fr 1fr}
   .pSection{padding:84px 0}
   .pVs{grid-template-columns:1fr}
@@ -386,12 +396,6 @@
   .pBenefits{grid-template-columns:1fr 1fr}
   .pSteps{grid-template-columns:1fr;gap:24px}
   .pSteps>.pBtn{grid-row:3;grid-column:1;justify-self:start}
-}
-@media(max-width:800px){
-  .pTop{flex-wrap:wrap;gap:8px 16px;padding:12px 20px}
-  .pTopActions{margin-left:auto}
-  .pNav{order:3;width:calc(100% + 40px);margin:0 -20px;padding:2px 16px;overflow-x:auto}
-  .proposal section[id]{scroll-margin-top:124px}
 }
 @media(max-width:560px){
   .proposal .pWrap{padding:0 20px}
@@ -422,3 +426,4 @@
   .pBtn:hover,.pBenefits li:hover{transform:none}
   .pMock{transform:none}
 }
+.proposal main:focus{outline:none}

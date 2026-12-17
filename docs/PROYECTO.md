@@ -19,7 +19,7 @@ TourIA Honduras es un prototipo universitario para explorar ocho destinos y eleg
 | MQTT | Transporte real con broker público; dispositivos y aforo simulados, origen sin autenticar |
 | ESP32 | Microcontrolador simulado en Wokwi; programa y circuito incluidos en `iot/wokwi/` |
 | Planificador | Filtra por categoría, presupuesto y días; identifica alternativas incompatibles |
-| Asistente | TourIA consulta OpenRouter directamente desde su API cuando tiene credenciales; la selección se valida contra el catálogo. Sin proveedor, aplica reglas explícitas. |
+| Asistente | TourIA consulta OpenRouter directamente desde su API cuando tiene credenciales; la selección del modelo se valida contra el catálogo oficial de OpenRouter y la selección turística se valida contra el catálogo hondureño. Sin proveedor, aplica reglas explícitas. |
 | Reglas | Alternativa identificada ante indisponibilidad; las preguntas para completar preferencias también se etiquetan por reglas |
 | Clima | Consulta real Open-Meteo por backend, con fecha y fuente; puede no estar disponible |
 | 3D y AR | Seguimiento real del patrón Hiro; maquetas geométricas conceptuales, no escaneos de monumentos |

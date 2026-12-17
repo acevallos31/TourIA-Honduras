@@ -11,6 +11,7 @@ import { createIotService } from './iot/service.mjs';
 import { createIotHandler } from './iot/http.mjs';
 import { consultarPronostico } from './weather.mjs';
 import { aiConfiguration, answerConversation, enrichPlan, generateExplanation } from './assistant.mjs';
+import { modelCatalog, chooseConfiguredModel } from './ai/catalog.mjs';
 
 const PORT = Number(process.env.PORT || 8787);
 const HOST = process.env.HOST || '127.0.0.1';
@@ -40,6 +41,21 @@ export function createApiServer({ iotHandler = handleIotRequest } = {}) {
   try {const db = await dbHealth(); return send(res,200,{ok:true,db,ai:aiConfiguration().provider!=='none'})}
   catch {return send(res,503,{ok:false,db:{configured:true,connected:false},ai:false})}
  }
+ if (req.method === 'GET' && requestPath === '/api/ai/models') {
+  try {
+   const models = await modelCatalog();
+   return send(res,200,{
+    proveedor:'openrouter',
+    configurada:aiConfiguration().provider==='openrouter',
+    permitir_pago:process.env.OPENROUTER_ALLOW_PAID_MODELS==='true',
+    predeterminado:aiConfiguration().model||null,
+    total:models.length,
+    modelos:models
+   });
+  } catch {
+   return send(res,503,{error:'El catalogo de modelos de OpenRouter no esta disponible.'});
+  }
+ }
  if (req.method === 'GET' && requestPath === '/api/capabilities') {
   const ai = aiConfiguration();
   return send(res,200,{ia:{configurada:ai.provider!=='none',proveedor:ai.provider,modelo:ai.model||null},
@@ -54,7 +70,12 @@ export function createApiServer({ iotHandler = handleIotRequest } = {}) {
   } catch {return send(res,503,{estado:'no_disponible',error:'Clima temporalmente no disponible.',fuente:'Open-Meteo'})}
  }
  if (requestPath === '/api/assistant' && req.method === 'POST') {
-  try {return send(res,200,await answerConversation(await readJson(req,32768)))}
+  try {
+   const input = await readJson(req,32768);
+   return send(res,200,await answerConversation(input,{
+    generate:async context=>generateExplanation(context,{config:await chooseConfiguredModel(input.modelo_ia)})
+   }));
+  }
   catch(err) {return send(res,err instanceof ErrorValidacion?400:503,
    {error:err instanceof ErrorValidacion?err.message:'El asistente no está disponible en este momento.'})}
  }
@@ -81,7 +102,7 @@ export function createApiServer({ iotHandler = handleIotRequest } = {}) {
  if (raw.incluir_condiciones === true || aiConfiguration().provider === 'openrouter') {
   plan = await enrichPlan(plan);
   let ai;
-  try {ai=await generateExplanation({consulta:texto,origen_viaje:typeof raw.origen_viaje==='string'?raw.origen_viaje.slice(0,100):'No indicado',...plan})}
+  try {ai=await generateExplanation({consulta:texto,origen_viaje:typeof raw.origen_viaje==='string'?raw.origen_viaje.slice(0,100):'No indicado',...plan},{config:await chooseConfiguredModel(raw.modelo_ia)})}
   catch { /* Se conserva el plan y se identifica la respuesta por reglas. */ }
   return send(res,200,{...plan,fuente_catalogo,...(ai||{origen:'reglas',mensaje:plan.ajuste
    ? 'Destinos compatibles según las reglas del catálogo. Revisa el clima y la ocupación disponibles. La IA generativa no está disponible.'

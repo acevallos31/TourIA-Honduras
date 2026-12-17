@@ -43,12 +43,11 @@ cifradas ni claves maestras de IDP. En `/opt/touria-honduras/.env` definir:
 
 ```dotenv
 AI_PROVIDER=openrouter
-OPENROUTER_MODEL=ID_DEL_MODELO_AUTORIZADO
+OPENROUTER_MODEL=
+OPENROUTER_ALLOW_PAID_MODELS=false
 ```
 
-Elegir un identificador REAL de un modelo disponible en OpenRouter y
-comprobar su soporte para salida JSON. El modelo y la clave se configuran
-en el servidor, nunca en React.
+El identificador fijo es OPCIONAL. El endpoint `GET /api/ai/models` consulta el catálogo real y expone modelos de texto capaces de respuestas JSON, precios aproximados y la distinción gratuitos/de pago. El planificador y el chat incorporan un selector dinámico; el modelo elegido se valida contra el catálogo en el backend. `OPENROUTER_MODEL` permite configurar un modelo por defecto sin modificar la interfaz. Para impedir gastos accidentales, la selección de modelos de pago está deshabilitada salvo habilitación explícita `OPENROUTER_ALLOW_PAID_MODELS=true` por el administrador. Los precios publicados no son una factura ni un control de gasto.
 
 Desde `/opt/touria-honduras`:
 
@@ -56,6 +55,7 @@ Desde `/opt/touria-honduras`:
 docker compose -f compose.yaml -f compose.openrouter-secret.yaml config --quiet
 docker compose -f compose.yaml -f compose.openrouter-secret.yaml up -d --build api
 curl -fsS http://127.0.0.1:18084/api/capabilities | jq .
+curl -fsS http://127.0.0.1:18084/api/ai/models | jq '{total,configurada,permitir_pago,modelos:(.modelos[0:8])}'
 ```
 
 La configuración de claves se puede gestionar por .env en un laboratorio

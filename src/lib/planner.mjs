@@ -10,14 +10,14 @@ function recomendacionLocal(entrada, motivo) {
   };
 }
 
-export async function solicitarRecomendacion(entrada, { fetchImpl = globalThis.fetch, incluirCondiciones = false } = {}) {
+export async function solicitarRecomendacion(entrada, { fetchImpl = globalThis.fetch, incluirCondiciones = false, modeloIA = '' } = {}) {
   const datos = validarSolicitud(entrada);
   let response;
   try {
     response = await fetchImpl('/api/recommend', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({...datos,...(incluirCondiciones ? {incluir_condiciones:true,origen_viaje:String(entrada.origen_viaje||'').slice(0,100)} : {})}),
+      body: JSON.stringify({...datos,...(incluirCondiciones ? {incluir_condiciones:true,origen_viaje:String(entrada.origen_viaje||'').slice(0,100)} : {}),...(modeloIA?{modelo_ia:modeloIA}:{})}),
     });
   } catch {
     return recomendacionLocal(datos, 'No se pudo contactar con el servicio.');

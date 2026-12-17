@@ -6,11 +6,11 @@ const ENDPOINT = 'https://openrouter.ai/api/v1/chat/completions';
 const MODEL_PATTERN = /^[a-zA-Z0-9_./:@-]{1,200}$/;
 
 export function openRouterConfiguration(env = process.env) {
-  const provider = env.AI_PROVIDER || (env.OPENROUTER_MODEL ? 'openrouter' : '');
+  const provider = env.AI_PROVIDER || ((env.OPENROUTER_MODEL || env.OPENROUTER_API_KEY || env.OPENROUTER_API_KEY_FILE) ? 'openrouter' : '');
   const model = String(env.OPENROUTER_MODEL || '').trim();
   const key = String(env.OPENROUTER_API_KEY || '').trim();
   const keyFile = String(env.OPENROUTER_API_KEY_FILE || '').trim();
-  if (provider !== 'openrouter' || !MODEL_PATTERN.test(model) || (!key && !keyFile)) {
+  if (provider !== 'openrouter' || (model && !MODEL_PATTERN.test(model)) || (!key && !keyFile)) {
     return { provider: 'none' };
   }
   return { provider: 'openrouter', model, key, keyFile, url: ENDPOINT };

@@ -5,6 +5,7 @@ import ValueSection from './proposal/ValueSection.jsx';
 import IdentitySection from './proposal/IdentitySection.jsx';
 import MarketSection from './proposal/MarketSection.jsx';
 import PositioningSection from './proposal/PositioningSection.jsx';
+import MarketingSection from './proposal/MarketingSection.jsx';
 import './proposal.css';
 
 function useSeccionActiva(ids) {
@@ -121,6 +122,7 @@ export default function ProposalPage() {
       <IdentitySection/>
       <MarketSection/>
       <PositioningSection/>
+      <MarketingSection/>
     </main>
     <ProposalFooter/>
   </div>;

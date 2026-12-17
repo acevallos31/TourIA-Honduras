@@ -8,6 +8,7 @@ export const secciones = [
   {id: 'identidad', label: 'Identidad'},
   {id: 'mercado', label: 'Mercado'},
   {id: 'posicionamiento', label: 'Posicionamiento'},
+  {id: 'marketing', label: 'Marketing'},
 ];
 
 export const problemas = [
@@ -124,6 +125,38 @@ export const comparacion = [
   {criterio: 'Exploración 3D y realidad aumentada', valores: ['no', 'no', 'no']},
   {criterio: 'Inspiración visual con fotografías', valores: ['si', 'parcial', 'parcial']},
   {criterio: 'Autoservicio 24/7 y sin registro', valores: ['si', 'si', 'no']},
+];
+
+export const mensajes = [
+  {tipo: 'Mensaje principal', texto: 'Descubre Honduras a tu manera.', objetivo: 'Inspirar y despertar curiosidad por los destinos del país.',
+    etapa: 'Descubrimiento', cta: 'Explorar destinos'},
+  {tipo: 'Mensaje de valor', texto: 'Compara destinos según tu presupuesto y tus días.', objetivo: 'Mostrar la utilidad práctica del planificador.',
+    etapa: 'Consideración', cta: 'Planear mi aventura'},
+  {tipo: 'Mensaje diferenciador', texto: 'Explora antes de viajar.', objetivo: 'Destacar la experiencia 3D y de realidad aumentada.',
+    etapa: 'Decisión', cta: 'Probar la realidad aumentada'},
+];
+
+export const criterioCanales = 'canales orgánicos y de bajo costo, donde el segmento ya descubre, comparte y decide sus viajes, y que permiten mostrar el producto en funcionamiento.';
+
+export const canales = [
+  {icono: '◎', nombre: 'Instagram', rol: 'Descubrimiento visual',
+    justificacion: 'Vitrina natural para un público de 20 a 40 años que se inspira con imágenes; las fotografías acreditadas de cada destino son el gancho.',
+    formatos: 'carruseles por destino, historias con encuestas y destacados.', cta: 'Explorar destinos'},
+  {icono: '▶', nombre: 'TikTok y Reels', rol: 'Alcance con video corto',
+    justificacion: 'El video corto tiene alto alcance orgánico y permite demostrar en segundos el planificador y la realidad aumentada.',
+    formatos: 'demostraciones de 15 a 30 segundos y retos.', cta: 'Planear mi aventura'},
+  {icono: '☷', nombre: 'Facebook', rol: 'Comunidad y familias',
+    justificacion: 'Llega a viajeros de 30 a 40 años y a grupos de turismo nacional donde se piden y comparten recomendaciones.',
+    formatos: 'publicaciones en grupos de viaje y álbumes de destinos.', cta: 'Probar el asistente'},
+  {icono: '✆', nombre: 'WhatsApp', rol: 'Decisión en grupo',
+    justificacion: 'Es donde amigos y familias organizan el viaje; un enlace directo facilita compartir la recomendación, sin automatizaciones.',
+    formatos: 'enlace del portal, estados y mensajes listos para reenviar.', cta: 'Abrir TourIA'},
+  {icono: '✎', nombre: 'Comunidad universitaria', rol: 'Prueba en vivo',
+    justificacion: 'Público afín y accesible, con interés en tecnología; permite demostrar la realidad aumentada en persona.',
+    formatos: 'Demo Day, stand con código QR y marcador Hiro impreso.', cta: 'Escanear y probar'},
+  {icono: '⌂', nombre: 'Portal web', rol: 'Conversión',
+    justificacion: 'Todas las piezas dirigen aquí: es donde el interés se convierte en una recomendación generada.',
+    formatos: 'landing, planificador, asistente y fichas de destino.', cta: 'Generar recomendaciones'},
 ];
 
 export const pasos = [

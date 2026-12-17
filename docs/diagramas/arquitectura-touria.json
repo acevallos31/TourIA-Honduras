@@ -1,0 +1,566 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "TourIA Honduras · Arquitectura tecnológica",
+    "output": "docs/diagramas/arquitectura-touria.html",
+    "locale": "es",
+    "quality_profile": "showcase",
+    "feedback_links": false,
+    "repository": {
+      "url": "https://github.com/acevallos31/TourIA-Honduras.git",
+      "revision": "4a976f37ebb9639b36dd5011f564ccbfc68b85db"
+    },
+    "views": [
+      {
+        "id": "web",
+        "label": "Portal y guías",
+        "focus": [
+          "cliente",
+          "nginx",
+          "recursos",
+          "vite"
+        ],
+        "note": "React se ejecuta en el navegador; Vite compila y Nginx sirve los archivos locales y deriva /api."
+      },
+      {
+        "id": "ia",
+        "label": "Recomendaciones e IA",
+        "focus": [
+          "cliente",
+          "nginx",
+          "api",
+          "asistente",
+          "openrouter",
+          "nous",
+          "clima",
+          "postgres"
+        ],
+        "note": "Node controla reglas, catálogo de modelos y validación. Los proveedores requieren configuración y claves del servidor."
+      },
+      {
+        "id": "iot",
+        "label": "Ocupación simulada",
+        "focus": [
+          "esp32",
+          "broker",
+          "consumidor",
+          "postgres",
+          "api",
+          "nginx",
+          "cliente"
+        ],
+        "note": "Wokwi publica JSON; el consumidor de la API lo valida y persiste. El panel consulta por HTTP cada diez segundos."
+      },
+      {
+        "id": "ar",
+        "label": "Experiencias 3D y Hiro",
+        "focus": [
+          "cliente",
+          "ar",
+          "camara",
+          "nginx",
+          "recursos"
+        ],
+        "note": "Copán: GLB con respaldo procedural. Giro X/Y y pinza en AR. Hiro conserva pose hasta 5 s y luego oculta el modelo."
+      }
+    ]
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "cliente",
+      "type": "frontend",
+      "label": "Portal React",
+      "sublabel": "Navegador · PC / móvil",
+      "explanation": "La SPA muestra catálogo, planificación, chat y ocupación. Las guías locales /destinos/<slug> recuperan su registro mediante GET /api/destinations: presupuesto, duración, actividades y disponibilidad AR proceden del servicio. Ante un fallo se identifica el catálogo local de respaldo; un destino retirado del catálogo válido no se reconstruye con datos antiguos. Las guías y esta corrección siguen sin commit; las referencias Git acreditan el código publicado de origin/main. React no recibe claves de los proveedores.",
+      "sources": [
+        {
+          "path": "src/App.jsx"
+        },
+        {
+          "path": "src/components/ModelSelector.jsx"
+        },
+        {
+          "path": "src/components/OccupancyPanel.jsx"
+        }
+      ],
+      "pos": [
+        226,
+        78
+      ]
+    },
+    {
+      "id": "nginx",
+      "type": "frontend",
+      "label": "Nginx",
+      "sublabel": "HTTP :80 · /api",
+      "explanation": "Servicio frontend del Compose. Sirve dist y resuelve las rutas SPA mediante index.html. /api/ se reenvía por HTTP a api:8787. El repositorio no configura TLS aquí. La URL pública HTTPS observada es https://touria.nocpbx.com/ (Cloudflare); la ruta física de terminación TLS no está documentada.",
+      "sources": [
+        {
+          "path": "deploy/nginx.conf"
+        },
+        {
+          "path": "compose.yaml"
+        }
+      ],
+      "pos": [
+        78,
+        404
+      ]
+    },
+    {
+      "id": "api",
+      "type": "backend",
+      "label": "API Node.js",
+      "sublabel": "HTTP JSON :8787",
+      "explanation": "Valida cuerpos y parámetros, mantiene endpoints de catálogo, planificación, chat, proveedores/modelos, clima y ocupación. Se comunica con PostgreSQL. El proxy Nginx expone estos endpoints al mismo origen de React.",
+      "sources": [
+        {
+          "path": "server/index.mjs"
+        },
+        {
+          "path": "server/db.mjs"
+        },
+        {
+          "path": "server/iot/http.mjs"
+        }
+      ],
+      "pos": [
+        320,
+        472
+      ]
+    },
+    {
+      "id": "asistente",
+      "type": "backend",
+      "label": "Reglas + asistente",
+      "sublabel": "Módulos dentro de la API",
+      "explanation": "Las reglas aplican presupuesto, categoría y duración. El asistente agrega clima/ocupación y valida la respuesta estructurada del proveedor. El selector de modelos usa catálogos dinámicos, caché y política de precios. Sin proveedor o ante fallo, devuelve reglas identificadas.",
+      "sources": [
+        {
+          "path": "server/assistant.mjs"
+        },
+        {
+          "path": "server/ai/catalog.mjs"
+        },
+        {
+          "path": "src/lib/recommend.mjs"
+        }
+      ],
+      "pos": [
+        558,
+        472
+      ]
+    },
+    {
+      "id": "postgres",
+      "type": "database",
+      "label": "PostgreSQL 17",
+      "sublabel": "Catálogo + historial IoT",
+      "explanation": "Servicio postgres:17-alpine. Almacena destinos, dispositivos y mediciones. Recibe SQL parametrizado desde la API; el volumen touria_pgdata conserva la información. No publica un puerto del host y usa la red backend interna.",
+      "sources": [
+        {
+          "path": "server/db.mjs"
+        },
+        {
+          "path": "server/iot/repository.mjs"
+        },
+        {
+          "path": "compose.yaml"
+        }
+      ],
+      "pos": [
+        782,
+        394
+      ]
+    },
+    {
+      "id": "consumidor",
+      "type": "backend",
+      "label": "Consumidor MQTT",
+      "sublabel": "Módulo dentro de la API",
+      "explanation": "Forma parte del mismo proceso Node. Se activa con MQTT_ENABLED y base configurada. Se suscribe a un tópico concreto; rechaza retenidos, valida contrato y serializa escrituras de mediciones. Mantiene estados de conexión/persistencia.",
+      "sources": [
+        {
+          "path": "server/iot/service.mjs"
+        },
+        {
+          "path": "server/iot/validation.mjs"
+        },
+        {
+          "path": "server/iot/repository.mjs"
+        }
+      ],
+      "pos": [
+        569,
+        316
+      ]
+    },
+    {
+      "id": "broker",
+      "type": "messagebus",
+      "label": "Broker MQTT",
+      "sublabel": "test.mosquitto.org :1883",
+      "explanation": "Broker público externo, no es un contenedor de TourIA. La configuración piloto usa MQTT sin TLS y QoS 0; no autentica el origen de la simulación. Tópico por defecto touria/483442755384051713/copan/ocupacion. No debe interpretarse como un sensor de aforo real.",
+      "sources": [
+        {
+          "path": "iot/wokwi/sketch.ino"
+        },
+        {
+          "path": "server/iot/config.mjs"
+        },
+        {
+          "path": "compose.yaml"
+        }
+      ],
+      "pos": [
+        1000,
+        700
+      ]
+    },
+    {
+      "id": "esp32",
+      "type": "external",
+      "label": "ESP32 en Wokwi",
+      "sublabel": "Piloto Copán · simulado",
+      "explanation": "Los sensores virtuales A/B calculan entradas y salidas. El sketch publica JSON con visitantes, capacidad, contadores y simulado=true. Wokwi y el ESP32 son simulados; el transporte MQTT y la persistencia SQL sí son integraciones.",
+      "sources": [
+        {
+          "path": "iot/wokwi/sketch.ino"
+        },
+        {
+          "path": "iot/wokwi/diagram.json"
+        }
+      ],
+      "pos": [
+        1240,
+        700
+      ]
+    },
+    {
+      "id": "openrouter",
+      "type": "cloud",
+      "label": "OpenRouter",
+      "sublabel": "API externa · HTTPS",
+      "explanation": "Endpoint fijo de chat completions y catálogo de modelos. Solo se invoca inferencia si el proveedor y el modelo están configurados y autorizados. Claves en Node o archivos de secretos, nunca React. Pago deshabilitado por defecto.",
+      "sources": [
+        {
+          "path": "server/ai/openrouter.mjs"
+        },
+        {
+          "path": "server/ai/catalog.mjs"
+        },
+        {
+          "path": "compose.openrouter-secret.yaml"
+        }
+      ],
+      "pos": [
+        558,
+        700
+      ]
+    },
+    {
+      "id": "nous",
+      "type": "cloud",
+      "label": "Nous Research",
+      "sublabel": "API externa · HTTPS",
+      "explanation": "Proveedor alternativo con catálogo y credencial propios. La API solicita JSON en el mensaje de sistema y valida la respuesta. Un precio no publicado no se presume gratuito: requiere autorización administrativa mediante configuración. No depende de Ollama ni de otro proyecto.",
+      "sources": [
+        {
+          "path": "server/ai/openrouter.mjs"
+        },
+        {
+          "path": "server/ai/catalog.mjs"
+        },
+        {
+          "path": "compose.nous-secret.yaml"
+        }
+      ],
+      "pos": [
+        742,
+        700
+      ]
+    },
+    {
+      "id": "clima",
+      "type": "cloud",
+      "label": "Open-Meteo",
+      "sublabel": "Pronóstico · HTTPS",
+      "explanation": "Node consulta temperatura, precipitación y pronóstico por coordenadas. Caché de diez minutos y timeout de cinco segundos. Las fallas se muestran como clima no disponible, con fuente y fecha cuando hay datos.",
+      "sources": [
+        {
+          "path": "server/weather.mjs"
+        },
+        {
+          "path": "server/assistant.mjs"
+        }
+      ],
+      "pos": [
+        320,
+        700
+      ]
+    },
+    {
+      "id": "ar",
+      "type": "frontend",
+      "label": "A-Frame + AR.js",
+      "sublabel": "WebGL · 3D / patrón Hiro",
+      "explanation": "Comportamiento leído en origin/main 4a976f3, aún no integrado localmente. A-Frame crea geometría procedural; Copán intenta cargar el GLB fotogramétrico del Altar M y sustituye la geometría tras una carga válida, conservándola ante model-error. Omoa y Pico mantienen modelos conceptuales. El visor permite giro horizontal/vertical, zoom y restablecimiento. En cámara, un dedo gira y dos dedos escalan. Copán ofrece descripción del Altar M; Omoa/Pico mantienen resaltado y explicación de partes. Las bibliotecas y la ejecución son locales al dispositivo.",
+      "sources": [
+        {
+          "path": "public/ar/preview.js"
+        },
+        {
+          "path": "public/ar/camera.js"
+        },
+        {
+          "path": "public/ar/scenes.js"
+        }
+      ],
+      "pos": [
+        453,
+        78
+      ]
+    },
+    {
+      "id": "camara",
+      "type": "external",
+      "label": "Cámara + marcador",
+      "sublabel": "Permiso · contexto seguro",
+      "explanation": "Se necesita permiso y HTTPS o localhost. AR.js/ARToolKit reconoce el patrón Hiro y actualiza la pose del modelo desde su matriz detectada, con suavizado. Tras perder el marcador se conserva temporalmente la última pose; la nueva detección cancela el temporizador y actualiza el anclaje. Al cumplirse cinco segundos sin detección se oculta el modelo y se deshabilitan controles. No se envía el video a la API. La retención de pose no equivale a seguimiento continuo sin marcador; no es reconocimiento NFT.",
+      "sources": [
+        {
+          "path": "public/ar/camera.js"
+        },
+        {
+          "path": "public/ar/camera.html"
+        }
+      ],
+      "pos": [
+        714,
+        78
+      ]
+    },
+    {
+      "id": "vite",
+      "type": "backend",
+      "label": "Compilación Vite",
+      "sublabel": "Node 22 · npm run build",
+      "explanation": "Etapa build de la imagen frontend. Compila React y copia los recursos estáticos de public al producto dist. La mejora local incluye los dos HTML canónicos de docs/diagramas en el build, sin duplicarlos en public. No es un servidor Vite en producción.",
+      "sources": [
+        {
+          "path": "package.json"
+        },
+        {
+          "path": "deploy/Dockerfile.frontend"
+        }
+      ],
+      "pos": [
+        1217,
+        78
+      ]
+    },
+    {
+      "id": "recursos",
+      "type": "database",
+      "label": "Recursos estáticos",
+      "sublabel": "dist · fotos · fuentes · AR",
+      "explanation": "El build contiene fotografías WebP, fuentes, bibliotecas AR, marcador y geometrías procedurales. El código de 4a976f3 referencia /ar/assets/altar_m_parque_arqueologico_copan_ruinas_hn.glb, pero el archivo no está versionado en ese árbol; la fotogrametría requiere incorporarlo con sus créditos/licencia. Si no carga, la escena conserva la geometría conceptual. Las guías y diagramas son cambios locales sin commit. Nginx sirve los recursos incorporados a la imagen; no aparece un nuevo backend, proveedor o servicio por usar GLB.",
+      "sources": [
+        {
+          "path": "deploy/Dockerfile.frontend"
+        },
+        {
+          "path": "src/data/destination-photos.json"
+        },
+        {
+          "path": "public/ar/scenes.js"
+        }
+      ],
+      "pos": [
+        1467,
+        78
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Dispositivo del visitante",
+      "wraps": [
+        "cliente",
+        "ar",
+        "camara"
+      ]
+    },
+    {
+      "kind": "region",
+      "label": "Docker Compose · servicios TourIA",
+      "wraps": [
+        "nginx",
+        "api",
+        "asistente",
+        "consumidor",
+        "postgres"
+      ]
+    },
+    {
+      "kind": "security-group",
+      "label": "Mismo proceso Node.js",
+      "wraps": [
+        "api",
+        "asistente",
+        "consumidor"
+      ]
+    },
+    {
+      "kind": "region",
+      "label": "Preparación de la imagen frontend",
+      "wraps": [
+        "vite",
+        "recursos"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "cliente-web",
+      "from": "cliente",
+      "to": "nginx",
+      "label": "HTTP /api + archivos",
+      "variant": "emphasis"
+    },
+    {
+      "id": "proxy-api",
+      "from": "nginx",
+      "to": "api",
+      "label": "HTTP /api"
+    },
+    {
+      "id": "api-db",
+      "from": "api",
+      "to": "postgres",
+      "label": "SQL parametrizado"
+    },
+    {
+      "id": "api-plan",
+      "from": "api",
+      "to": "asistente",
+      "label": "llamada interna"
+    },
+    {
+      "id": "asistente-meteo",
+      "from": "asistente",
+      "to": "clima",
+      "label": "HTTPS · clima"
+    },
+    {
+      "id": "asistente-openrouter",
+      "from": "asistente",
+      "to": "openrouter",
+      "label": "si se elige"
+    },
+    {
+      "id": "asistente-nous",
+      "from": "asistente",
+      "to": "nous",
+      "label": "si se elige"
+    },
+    {
+      "id": "esp-broker",
+      "from": "esp32",
+      "to": "broker",
+      "label": "MQTT JSON",
+      "variant": "dashed"
+    },
+    {
+      "id": "consume-broker",
+      "from": "consumidor",
+      "to": "broker",
+      "label": "SUBSCRIBE",
+      "variant": "dashed"
+    },
+    {
+      "id": "consume-db",
+      "from": "consumidor",
+      "to": "postgres",
+      "label": "INSERT validado"
+    },
+    {
+      "id": "api-consume",
+      "from": "api",
+      "to": "consumidor",
+      "label": "estado MQTT"
+    },
+    {
+      "id": "web-ar",
+      "from": "cliente",
+      "to": "ar",
+      "label": "abrir visor"
+    },
+    {
+      "id": "ar-camera",
+      "from": "ar",
+      "to": "camara",
+      "label": "permiso + Hiro",
+      "variant": "security"
+    },
+    {
+      "id": "build-files",
+      "from": "vite",
+      "to": "recursos",
+      "label": "genera dist/"
+    },
+    {
+      "id": "files-nginx",
+      "from": "recursos",
+      "to": "nginx",
+      "label": "COPY a imagen"
+    },
+    {
+      "id": "api-clima-directo",
+      "from": "api",
+      "to": "clima",
+      "label": "GET clima"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Cómo leer este mapa",
+      "items": [
+        "Las flechas HTTP/SQL/MQTT indican solicitudes o acciones del emisor. SUBSCRIBE entrega después eventos al consumidor.",
+        "La respuesta JSON vuelve API → Nginx → React; el panel repite su consulta cada diez segundos."
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Acceso y límites de despliegue",
+      "items": [
+        "URL pública observada: https://touria.nocpbx.com/; cabecera Cloudflare. No se afirma dónde termina TLS.",
+        "Compose publica frontend en 127.0.0.1:18084 por defecto. PostgreSQL queda en la red backend interna; api también usa frontend."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Configuración y datos",
+      "items": [
+        "MQTT requiere activación y PostgreSQL; los proveedores IA requieren sus claves y modelos permitidos. No se exponen secretos.",
+        "Fotografías, fuentes y AR son locales. Fuentes turísticas, mapas, clima, proveedores IA y Wokwi/MQTT externos requieren red.",
+        "Copán: fotogrametría GLB si el archivo está disponible; respaldo procedural ante error. Omoa y Pico son conceptuales. Hiro sin detección: conservar hasta 5 s y ocultar."
+      ]
+    },
+    {
+      "dot": "slate",
+      "title": "Base y cambios locales",
+      "items": [
+        "Referencias fijadas a origin/main 4a976f3, consultadas con git show. No se hizo merge: la rama local permanece en fb8fa54 con guías sin commit.",
+        "El GLB referenciado no figura en el árbol Git de ese commit. No se afirma que la fotogrametría cargue ni que esta versión de AR esté desplegada.",
+        "La compilación y el runtime son distintos. No hay servicio Ollama, IDP ni nuevos contenedores en esta arquitectura."
+      ]
+    }
+  ]
+}

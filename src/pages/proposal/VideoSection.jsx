@@ -36,7 +36,8 @@ export default function VideoSection() {
   const irA = capitulo => {
     const v = ref.current;
     if (!v) return;
-    v.currentTime = capitulo.inicio + 0.05;
+    // Cada escena entra con un fundido: se salta al final para que el capítulo ya se vea completo.
+    v.currentTime = capitulo.inicio + video.transicion;
     setActual(capitulos.indexOf(capitulo));
     setIniciado(true);
     v.play().catch(() => { /* Si el navegador bloquea la reproducción, el video queda en el capítulo elegido. */ });

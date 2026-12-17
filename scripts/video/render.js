@@ -3,7 +3,7 @@
 // window.TourIAVideo.codificar(); también sirve para revisar la composición a mano.
 import {preparar, dibujar, duracionTotal, ancho, alto} from './escenas.js';
 import {crearMp4} from './mp4.mjs';
-import {video, formatoTiempo} from '/src/data/video.mjs';
+import {video, formatoTiempo, lineaDeTiempo} from '/src/data/video.mjs';
 
 const lienzo = document.getElementById('lienzo');
 const ctx = lienzo.getContext('2d', {alpha: false});
@@ -30,9 +30,12 @@ function copiarDescripcion(descripcion) {
   return vista.slice();
 }
 
-async function codificar({bitrate = 1_500_000, intervaloClave = 2} = {}) {
+async function codificar({bitrate = 1_800_000, intervaloClave = 2} = {}) {
   const config = await elegirConfiguracion(bitrate);
   const total = Math.round(duracionTotal * video.fps);
+  // Fotograma clave donde termina el fundido de cada escena: es el punto al que saltan
+  // los capítulos de /propuesta, así se ve nítido aunque el video esté en pausa.
+  const clavesEscena = new Set(lineaDeTiempo().map(e => Math.round((e.inicio + video.transicion) * video.fps)));
   const muestras = [];
   let avcC = null;
   let falla = null;
@@ -51,7 +54,7 @@ async function codificar({bitrate = 1_500_000, intervaloClave = 2} = {}) {
     if (falla) throw falla;
     dibujar(ctx, i / video.fps);
     const frame = new VideoFrame(lienzo, {timestamp: Math.round((i * 1e6) / video.fps), duration: Math.round(1e6 / video.fps)});
-    encoder.encode(frame, {keyFrame: i % (video.fps * intervaloClave) === 0});
+    encoder.encode(frame, {keyFrame: i % (video.fps * intervaloClave) === 0 || clavesEscena.has(i)});
     frame.close();
     while (encoder.encodeQueueSize > 6) await new Promise(r => setTimeout(r, 2));
     if (i % 300 === 0) console.log(`fotograma ${i} de ${total}`);

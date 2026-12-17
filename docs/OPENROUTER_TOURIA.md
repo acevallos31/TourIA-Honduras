@@ -2,8 +2,8 @@
 
 ## Decisión de arquitectura
 
-TourIA React → API Node.js (LXC 121) → OpenRouter (HTTPS).
-No usa IDP, su SQL Server, sus cuentas, su endpoint de IA, ni Ollama.
+TourIA React → API Node.js (LXC 121) → OpenRouter o Nous Research (HTTPS).
+No usa IDP, su SQL Server, sus cuentas, su endpoint de IA, ni Ollama. Consulte también [Nous Research](NOUS_RESEARCH.md).
 
 Se tomaron como referencia los patrones técnicos de Intelligent Data Platform:
 un proveedor conocido con URL fija, credencial de backend, parámetros acotados,

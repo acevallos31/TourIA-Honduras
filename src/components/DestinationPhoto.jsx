@@ -1,14 +1,19 @@
 import React, {useState} from 'react';
-import photos from '../data/destination-photos.json';
+import destinationPhotos from '../data/destination-photos.json';
+import attractionPhotos from '../data/attraction-photos.json';
+
+export const allPhotos = {...destinationPhotos, ...attractionPhotos};
 
 const sizes = {
   card: '(max-width: 710px) 100vw, (max-width: 1050px) 50vw, 25vw',
   detail: '(max-width: 780px) 100vw, 780px',
   thumbnail: '72px',
+  attraction: '(max-width: 700px) 100vw, 50vw',
+  guide: '100vw',
 };
 
-function findPhoto(id) {
-  return typeof id === 'string' && Object.hasOwn(photos, id) ? photos[id] : null;
+export function findPhoto(id) {
+  return typeof id === 'string' && Object.hasOwn(allPhotos, id) ? allPhotos[id] : null;
 }
 
 export function DestinationPhoto({id, name, variant = 'card', fallback = null}) {
@@ -19,14 +24,14 @@ export function DestinationPhoto({id, name, variant = 'card', fallback = null}) 
   return <span className={`destinationPhoto destinationPhoto--${variant}`} aria-hidden={decorative || undefined}>
     {available ? <img
       src={photo.large.src}
-      srcSet={`${photo.small.src} ${photo.small.width}w, ${photo.large.src} ${photo.large.width}w`}
+      srcSet={photo.small.width === photo.large.width ? undefined : `${photo.small.src} ${photo.small.width}w, ${photo.large.src} ${photo.large.width}w`}
       sizes={sizes[variant] || sizes.card}
       width={photo.large.width}
       height={photo.large.height}
       alt={decorative ? '' : photo.alt}
-      loading={variant === 'detail' ? 'eager' : 'lazy'}
+      loading={['detail','guide'].includes(variant) ? 'eager' : 'lazy'}
       decoding="async"
-      fetchPriority={variant === 'detail' ? 'high' : 'auto'}
+      fetchPriority={['detail','guide'].includes(variant) ? 'high' : 'auto'}
       style={{objectPosition: photo.position}}
       onError={() => setFailedSource(photo.large.src)}
     /> : <span className="photoFallback" role={decorative ? undefined : 'img'}
@@ -37,11 +42,11 @@ export function DestinationPhoto({id, name, variant = 'card', fallback = null}) 
   </span>;
 }
 
-export function PhotoCredit({id}) {
+export function PhotoCredit({id, compact = true}) {
   const photo = findPhoto(id);
   if (!photo) return null;
   return <a className="photoCredit" href={`/creditos-fotografias#${encodeURIComponent(id)}`}
     target="_blank" rel="noreferrer" aria-label={`Crédito fotográfico de ${photo.destination}: ${photo.author}, ${photo.license}`}>
-    Foto: {photo.author} <span aria-hidden="true">·</span> {photo.license} ↗
+    {compact ? 'ⓘ Crédito de la fotografía' : <>Foto: {photo.author} <span aria-hidden="true">·</span> {photo.license} ↗</>}
   </a>;
 }

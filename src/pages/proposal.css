@@ -62,6 +62,70 @@
 .pFacts strong{flex:0 0 auto;font-family:'Playfair Display',Georgia,serif;font-size:34px;line-height:1;color:#b07a45}
 .pFacts span{font-size:.84rem;line-height:1.45;color:#466356}
 
+/* Estructura de secciones */
+.pSection{padding:104px 0}
+.pSection--paper{background:var(--paper)}
+.pSection--sand{background:var(--sand)}
+.pHead{max-width:720px;margin-bottom:48px}
+.pHead--center{margin-left:auto;margin-right:auto;text-align:center}
+.pHead--center>p{margin-left:auto;margin-right:auto}
+.pEyebrow{display:inline-flex;align-items:center;gap:12px;text-transform:uppercase;letter-spacing:.19em;font-size:.7rem;font-weight:700;color:#9a6c3c}
+.pEyebrow b{display:inline-grid;place-items:center;width:32px;height:32px;border:1px solid #dcc59c;border-radius:50%;font-family:'Playfair Display',Georgia,serif;font-size:.85rem;letter-spacing:0;color:#93622f}
+.pHead h2{font-size:clamp(32px,3.8vw,50px);line-height:1.12;margin-top:16px}
+.pHead h2 em{color:#b9804c}
+.pHead>p{max-width:640px;margin-top:16px;color:var(--muted);font-size:1rem;line-height:1.8}
+.pHead--light h2{color:#f9f6ea}
+.pHead--light h2 em{color:var(--gold2)}
+.pHead--light>p{color:#c9dacd}
+.pHead--light .pEyebrow{color:#d9b875}
+.pHead--light .pEyebrow b{border-color:rgba(228,186,115,.45);color:var(--gold2)}
+.pTag{display:inline-block;padding:6px 12px;border-radius:999px;font-size:.66rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.pTag--clay{background:#f4e5d3;color:#8a5628}
+.pTag--gold{background:rgba(228,186,115,.16);color:#e8c48a}
+.pTag--leaf{background:#e1ecdf;color:#2b5d45}
+
+/* Problema y solución */
+.pVs{display:grid;grid-template-columns:1fr auto 1.15fr;gap:22px;align-items:stretch}
+.pProblem,.pSolution{border-radius:16px;padding:34px}
+.pProblem{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line)}
+.pVs .pProblem ul{margin-bottom:22px}
+.pProblem>.pTag{align-self:flex-start}
+.pProblem>.pProblemQuote{margin-top:auto;padding:18px 20px;border-left:3px solid var(--gold);border-radius:0 10px 10px 0;background:#faf5ea;font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:1rem;line-height:1.6;color:#5d4a2c}
+.pSolution{background:var(--deep);color:#eef2e8;box-shadow:0 24px 50px rgba(16,60,50,.18)}
+.pProblem h3,.pSolution h3{font-family:'Playfair Display',Georgia,serif;font-size:1.6rem;margin:16px 0 14px}
+.pVs ul{list-style:none;margin:0;padding:0}
+.pVs li{display:flex;gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+.pVs li b{font-size:.95rem}
+.pVs li p{margin-top:4px;font-size:.88rem;line-height:1.65;color:var(--muted)}
+.pNum{flex:0 0 28px;font-family:'Playfair Display',Georgia,serif;font-size:1.15rem;color:#b9804c}
+.pSolution li{border-top-color:rgba(255,255,255,.1)}
+.pSolution li p{color:#c4d6c9}
+.pIcon{display:grid;place-items:center;flex:0 0 40px;height:40px;border-radius:10px;background:rgba(228,186,115,.14);color:var(--gold2);font-size:18px}
+.pVsArrow{align-self:center;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--gold);color:#183a2f;font-size:22px;font-weight:700;box-shadow:0 10px 24px rgba(168,112,63,.3)}
+
+/* Propuesta de valor y beneficios */
+.pValue{max-width:900px;margin:100px auto 44px;text-align:center}
+.pValue blockquote{margin:22px 0 0;font-family:'Playfair Display',Georgia,serif;font-size:clamp(25px,3vw,38px);line-height:1.38;color:var(--ink)}
+.pValue blockquote em{color:#b9804c}
+.pBenefits{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.pBenefits li{padding:28px 26px;background:#fff;border:1px solid var(--line);border-radius:14px;transition:transform .25s ease,box-shadow .25s ease}
+.pBenefitIcon{display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:#e7eee4;color:var(--forest);font-size:20px}
+.pBenefits h3{font-family:'Playfair Display',Georgia,serif;font-size:1.2rem;margin:18px 0 8px}
+.pBenefits p{font-size:.88rem;line-height:1.65;color:var(--muted)}
+
+/* Cómo funciona */
+.pSteps{display:grid;grid-template-columns:1fr auto;gap:30px 36px;align-items:center;margin-top:72px;padding:36px 40px;border-radius:18px;background:var(--sand)}
+.pSteps>h3{grid-row:1;grid-column:1;font-family:'Playfair Display',Georgia,serif;font-size:1.9rem;line-height:1.15}
+.pSteps>h3 em{color:#b9804c}
+.pSteps>.pBtn{grid-row:1;grid-column:2}
+.pSteps ol{grid-row:2;grid-column:1/-1;list-style:none;margin:0;padding:28px 0 0;border-top:1px solid #dcd3bf;display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.pSteps li{position:relative;padding-left:52px}
+.pSteps li>span{position:absolute;left:0;top:0;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--forest);color:#fff;font-size:.78rem;font-weight:800}
+.pSteps li b{display:block;font-size:1rem;margin:2px 0 6px}
+.pSteps li p{font-size:.84rem;line-height:1.6;color:#546659}
+
+@media(hover:hover){.pBenefits li:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(24,60,49,.08)}}
+
 /* Pie */
 .pFooter a{color:#e8c48a;text-decoration:underline;text-underline-offset:4px;line-height:2}
 .pFooter a:hover{color:#f3d6a4}
@@ -73,6 +137,12 @@
   .pNav a{padding:8px 10px;font-size:.78rem}
   .pBack{display:none}
   .pFacts ul{grid-template-columns:1fr 1fr}
+  .pSection{padding:84px 0}
+  .pVs{grid-template-columns:1fr}
+  .pVsArrow{justify-self:center;transform:rotate(90deg)}
+  .pBenefits{grid-template-columns:1fr 1fr}
+  .pSteps{grid-template-columns:1fr;gap:24px}
+  .pSteps>.pBtn{grid-row:3;grid-column:1;justify-self:start}
 }
 @media(max-width:800px){
   .pTop{flex-wrap:wrap;gap:8px 16px;padding:12px 20px}
@@ -95,9 +165,17 @@
   .pHeroVisual figcaption{right:0}
   .pFacts ul{grid-template-columns:1fr;gap:14px;padding:24px 20px}
   .pFacts strong{width:64px;font-size:30px}
+  .pSection{padding:64px 0}
+  .pHead{margin-bottom:34px}
+  .pProblem,.pSolution{padding:26px 22px}
+  .pValue{margin-top:72px}
+  .pBenefits{grid-template-columns:1fr}
+  .pSteps{padding:28px 22px}
+  .pSteps ol{grid-template-columns:1fr;gap:20px}
+  .pSteps>.pBtn{justify-self:stretch}
 }
 @media(prefers-reduced-motion:reduce){
-  .pBtn,.pNav a{transition:none}
-  .pBtn:hover{transform:none}
+  .pBtn,.pNav a,.pBenefits li{transition:none}
+  .pBtn:hover,.pBenefits li:hover{transform:none}
   .pMock{transform:none}
 }

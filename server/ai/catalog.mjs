@@ -107,12 +107,11 @@ export async function chooseConfiguredModel(requested, {
       (typeof requested !== 'string' || (requested && !MODEL_ID.test(requested)))) {
     throw new Error('Seleccion de modelo invalida.');
   }
-  if (!requested && config.model) return config;
   const models = await loadCatalog();
   const allowed = models.filter(m => m.allowed);
   const chosen = requested
     ? allowed.find(m => m.id === requested)
-    : allowed.find(m => m.id === config.model) || allowed[0];
+    : (config.model ? allowed.find(m => m.id === config.model) : allowed[0]);
   if (!chosen) throw new Error('Modelo no autorizado o no disponible.');
   return { ...config, model: chosen.id };
 }

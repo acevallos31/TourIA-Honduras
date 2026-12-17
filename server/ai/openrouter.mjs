@@ -43,13 +43,13 @@ export function parseSelection(text) {
   try {
     selection = JSON.parse(text);
   } catch {
-    throw new Error('OpenRouter no devolvio JSON valido.');
+    throw new Error('El proveedor no devolvio JSON valido.');
   }
   if (!selection || Array.isArray(selection) || typeof selection !== 'object' ||
       Object.keys(selection).sort().join(',') !== 'destino_id,orden_actividades' ||
       typeof selection.destino_id !== 'string' ||
       !Array.isArray(selection.orden_actividades)) {
-    throw new Error('OpenRouter devolvio una seleccion invalida.');
+    throw new Error('El proveedor devolvio una seleccion invalida.');
   }
   return selection;
 }

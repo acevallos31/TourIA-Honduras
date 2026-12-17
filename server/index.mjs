@@ -11,7 +11,7 @@ import { createIotService } from './iot/service.mjs';
 import { createIotHandler } from './iot/http.mjs';
 import { createContactHandler } from './contact.mjs';
 import { consultarPronostico } from './weather.mjs';
-import { aiConfiguration, answerConversation, enrichPlan, generateExplanation } from './assistant.mjs';
+import { aiConfiguration, answerNaturalConversation, validateConversation, enrichPlan, generateExplanation } from './assistant.mjs';
 import { modelCatalog, chooseConfiguredModel } from './ai/catalog.mjs';
 import { providerConfiguration } from './ai/openrouter.mjs';
 
@@ -89,12 +89,13 @@ export function createApiServer({ iotHandler = handleIotRequest, contactHandler 
  if (requestPath === '/api/assistant' && req.method === 'POST') {
   try {
    const input = await readJson(req,32768);
-   return send(res,200,await answerConversation(input,{
-    generate:async context=>generateExplanation(context,{config:await selectedAIConfig(input)})
-   }));
+   validateConversation(input);
+   return send(res,200,await answerNaturalConversation(input,{config:await selectedAIConfig(input)}));
   }
-  catch(err) {return send(res,err instanceof ErrorValidacion?400:503,
-   {error:err instanceof ErrorValidacion?err.message:'El asistente no está disponible en este momento.'})}
+  catch(err) {
+   if (!(err instanceof ErrorValidacion)) console.warn('TourIA assistant failure', {name:err.name, status: /HTTP (\\d{3})/.exec(err.message)?.[1] || 'unavailable'});
+   return send(res,err instanceof ErrorValidacion?400:503,
+   {error:err instanceof ErrorValidacion?err.message:'La IA generativa no está disponible. Verifica el proveedor y modelo configurados.'})}
  }
  if (req.method === 'GET' && requestPath === '/api/destinations') {
   try {const rows=await loadDestinations(destinos);return send(res,200,{data:rows,total:rows.length,origen:process.env.PGHOST?'postgresql':'catalogo_local'})}

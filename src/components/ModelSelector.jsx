@@ -3,11 +3,11 @@ import React, { useEffect, useMemo, useState } from 'react';
 // Public metadata only. The OpenRouter API key remains in the Node.js backend.
 export default function ModelSelector({ value, onChange, provider='openrouter', onProviderChange=()=>{} }) {
  const [catalog,setCatalog]=useState(null),[error,setError]=useState(''),[loading,setLoading]=useState(true);
- const [search,setSearch]=useState(''),[onlyFree,setOnlyFree]=useState(true);
+ const [search,setSearch]=useState(''),[onlyFree,setOnlyFree]=useState(provider==='openrouter');
 
  useEffect(()=>{
   const controller=new AbortController();
-  setLoading(true);setCatalog(null);setError('');
+  setLoading(true);setCatalog(null);setError('');setOnlyFree(provider==='openrouter');
   fetch('/api/ai/models?proveedor='+encodeURIComponent(provider),{signal:controller.signal})
    .then(async response=>{if(!response.ok)throw Error('El catalogo no esta disponible');return response.json()})
    .then(data=>{if(!Array.isArray(data.modelos))throw Error('Catalogo invalido');setCatalog(data);})

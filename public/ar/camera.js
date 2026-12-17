@@ -256,7 +256,9 @@
         ? [
             {
               title:
-                mode === 'terrain'
+                mode === 'photo'
+                  ? 'Fotografia'
+                  : mode === 'terrain'
                   ? 'Relieve'
                   : mode === 'altar'
                     ? 'Altar M'

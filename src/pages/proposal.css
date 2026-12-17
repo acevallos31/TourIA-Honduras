@@ -1,0 +1,103 @@
+/* Página /propuesta: identidad, propuesta de valor y estrategia de marketing. */
+.proposal{--ink:#183c31;--deep:#103c32;--forest:#205945;--gold:#d7a663;--gold2:#e4ba73;--clay:#a8703f;--sand:#efe8da;--cream:#f7f6ef;--paper:#fbfaf5;--muted:#56675d;--line:#e2e2d4;background:var(--cream);color:var(--ink);min-height:100vh}
+.proposal .pWrap{max-width:1180px;margin:0 auto;padding:0 28px}
+.proposal section[id]{scroll-margin-top:96px}
+.proposal a:focus-visible,.proposal button:focus-visible,.proposal input:focus-visible,.proposal select:focus-visible,.proposal textarea:focus-visible{outline:3px solid #e0a84c;outline-offset:3px}
+
+/* Encabezado */
+.pTop{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:24px;min-height:76px;padding:12px max(4vw,24px);background:rgba(251,250,245,.94);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid #ede9dc}
+.pTop .brand{flex:0 0 auto}
+.pNav{display:flex;gap:4px;margin:0 auto;scrollbar-width:none}
+.pNav::-webkit-scrollbar{display:none}
+.pNav a{padding:9px 14px;border-radius:999px;font-size:.82rem;font-weight:600;color:#445f53;white-space:nowrap;transition:background .2s,color .2s}
+.pNav a:hover{background:#efece0;color:#1f5641}
+.pNav a.on{background:#e3ede1;color:#1f5641}
+.pTopActions{display:flex;align-items:center;gap:16px;flex:0 0 auto}
+.pBack{font-size:.8rem;font-weight:700;color:#5b6f63;white-space:nowrap}
+.pBack:hover{color:var(--forest)}
+.pTopActions .navCta{display:inline-flex;align-items:center;gap:10px;white-space:nowrap}
+
+/* Botones */
+.pBtn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:14px 22px;border:1px solid transparent;border-radius:6px;font-weight:700;font-size:.92rem;transition:transform .2s ease,box-shadow .2s ease,background .2s ease}
+.pBtn--gold{background:var(--gold);color:#183a2f}
+.pBtn--gold:hover{background:#e2b474;transform:translateY(-1px);box-shadow:0 10px 22px rgba(0,0,0,.18)}
+.pBtn--ghost{border-color:#73958a;color:#f9f6ec}
+.pBtn--ghost:hover{background:rgba(255,255,255,.08)}
+.pBtn--forest{background:var(--forest);color:#fff}
+.pBtn--forest:hover{background:#184a39;transform:translateY(-1px);box-shadow:0 10px 22px rgba(24,60,49,.2)}
+.pBtn--outline{border-color:#c9d3c6;color:var(--forest);background:transparent}
+.pBtn--outline:hover{background:#eef2ea}
+
+/* Portada */
+.pHero{position:relative;overflow:hidden;padding:80px 0 96px;color:#f9f6ea;background:radial-gradient(circle at 85% 12%,rgba(228,186,115,.24),transparent 40%),linear-gradient(160deg,#103c32 0%,#15483b 58%,#103c32 100%)}
+.pHeroGrid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.pKicker{display:inline-block;color:#d9b875;letter-spacing:.2em;font-size:.72rem;font-weight:700;text-transform:uppercase}
+.pHero h1{font-size:clamp(38px,4.5vw,60px);line-height:1.08;letter-spacing:-.02em;margin-top:22px}
+.pHero h1 em{color:var(--gold2)}
+.pHeroCopy>p{max-width:540px;color:#d5e3d7;line-height:1.8;font-size:1.05rem;margin-top:24px}
+.pHeroActions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.pHeroCopy>.pHeroNote{font-size:.78rem;color:#a9c4b3;margin-top:20px;letter-spacing:.02em}
+.pHeroVisual{position:relative;display:flex;justify-content:center;margin:0;padding:34px 10px 40px}
+.pMock{position:relative;width:min(100%,390px);padding:20px;border-radius:16px;background:var(--paper);color:var(--ink);box-shadow:0 30px 60px rgba(4,22,17,.45),0 0 0 1px rgba(255,255,255,.06);transform:rotate(1.5deg)}
+.pMockHead{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:.78rem;font-weight:800}
+.pMockHead span:last-child{font-size:.64rem;font-weight:700;padding:5px 8px;border-radius:5px;background:#ebe6d7;color:#735b35}
+.pMockChips{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
+.pMockChips span{padding:6px 10px;border-radius:999px;background:#e7eee4;color:#2c5a45;font-size:.7rem;font-weight:700}
+.pMockPhoto{position:relative;overflow:hidden;border-radius:10px}
+.pMockPhoto>.photoCredit{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:22px 10px 8px;color:#fff;background:linear-gradient(transparent,rgba(7,29,22,.85));font-size:.62rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pMock h3{font-family:'Playfair Display',Georgia,serif;font-size:1.45rem;margin:14px 0 4px}
+.pMockMeta{font-size:.78rem;color:var(--muted)}
+.pMockStatus{margin-top:14px;padding:10px 12px;border-radius:8px;background:#e1eddd;color:#285b3e;font-size:.78rem;font-weight:700}
+.pFloat{position:absolute;z-index:2;display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:#fffdf6;color:#21503e;font-size:.74rem;font-weight:700;box-shadow:0 12px 28px rgba(4,22,17,.35);white-space:nowrap}
+.pFloat b{color:#b9804c}
+.pFloat--a{top:8px;left:0}
+.pFloat--b{top:46%;right:-6px}
+.pFloat--c{bottom:22px;left:2%}
+.pHeroVisual figcaption{position:absolute;right:12px;bottom:0;font-size:.68rem;color:#a9c4b3}
+
+/* Cifras */
+.pFacts{background:var(--sand)}
+.pFacts ul{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;max-width:1180px;margin:0 auto;padding:28px}
+.pFacts li{display:flex;align-items:center;gap:14px}
+.pFacts strong{flex:0 0 auto;font-family:'Playfair Display',Georgia,serif;font-size:34px;line-height:1;color:#b07a45}
+.pFacts span{font-size:.84rem;line-height:1.45;color:#466356}
+
+/* Pie */
+.pFooter a{color:#e8c48a;text-decoration:underline;text-underline-offset:4px;line-height:2}
+.pFooter a:hover{color:#f3d6a4}
+
+@media(max-width:1020px){
+  .pHero{padding:64px 0 72px}
+  .pHeroGrid{grid-template-columns:1fr;gap:30px}
+  .pHeroVisual{width:100%;max-width:500px;margin:0 auto}
+  .pNav a{padding:8px 10px;font-size:.78rem}
+  .pBack{display:none}
+  .pFacts ul{grid-template-columns:1fr 1fr}
+}
+@media(max-width:800px){
+  .pTop{flex-wrap:wrap;gap:8px 16px;padding:12px 20px}
+  .pTopActions{margin-left:auto}
+  .pNav{order:3;width:calc(100% + 40px);margin:0 -20px;padding:2px 16px;overflow-x:auto}
+  .proposal section[id]{scroll-margin-top:124px}
+}
+@media(max-width:560px){
+  .proposal .pWrap{padding:0 20px}
+  .pTop .brand{font-size:21px}
+  .pTop .brandIcon{font-size:30px}
+  .pTopActions .navCta{padding:10px 12px;font-size:.74rem}
+  .pHero{padding:48px 0 56px}
+  .pHero h1{font-size:40px}
+  .pHeroActions .pBtn{flex:1 1 100%}
+  .pHeroVisual{flex-wrap:wrap;gap:8px;padding:6px 0 28px}
+  .pMock{transform:none;margin-bottom:10px}
+  .pFloat{position:static;background:rgba(255,255,255,.1);color:#f2efe2;box-shadow:none;font-size:.7rem;padding:8px 12px}
+  .pFloat b{color:var(--gold2)}
+  .pHeroVisual figcaption{right:0}
+  .pFacts ul{grid-template-columns:1fr;gap:14px;padding:24px 20px}
+  .pFacts strong{width:64px;font-size:30px}
+}
+@media(prefers-reduced-motion:reduce){
+  .pBtn,.pNav a{transition:none}
+  .pBtn:hover{transform:none}
+  .pMock{transform:none}
+}

@@ -78,7 +78,7 @@ export function createApiServer({ iotHandler = handleIotRequest } = {}) {
  catch {return send(res,500,{error:'No se pudo procesar la recomendación.'})}
  const { texto } = data;
  const fuente_catalogo = process.env.PGHOST ? 'postgresql' : 'catalogo_local';
- if (raw.incluir_condiciones === true) {
+ if (raw.incluir_condiciones === true || aiConfiguration().provider === 'idp') {
   plan = await enrichPlan(plan);
   let ai;
   try {ai=await generateExplanation({consulta:texto,origen_viaje:typeof raw.origen_viaje==='string'?raw.origen_viaje.slice(0,100):'No indicado',...plan})}
@@ -87,7 +87,7 @@ export function createApiServer({ iotHandler = handleIotRequest } = {}) {
    ? 'Destinos compatibles según las reglas del catálogo. Revisa el clima y la ocupación disponibles. La IA generativa no está disponible.'
    : 'No hay coincidencias exactas. Las alternativas muestran qué criterios incumplen. IA generativa no disponible.'})});
  }
- if (!process.env.OPENROUTER_API_KEY || !process.env.OPENROUTER_MODEL)
+ if (process.env.AI_PROVIDER === 'idp' || !process.env.OPENROUTER_API_KEY || !process.env.OPENROUTER_MODEL)
   return send(res,200,{...plan,origen:'reglas',fuente_catalogo,mensaje:plan.ajuste
    ? 'Recomendación basada en reglas; los destinos cumplen los criterios indicados.'
    : 'No hay destinos que cumplan todos los criterios indicados.'});

@@ -55,7 +55,7 @@
  requestAnimationFrame(follow);
   const camera=document.createElement('a-entity');camera.setAttribute('camera','');camera.setAttribute('cursor','rayOrigin: mouse; fuse: false');camera.setAttribute('raycaster','objects: .ar-part; far: 20');scene.appendChild(camera);
   marker.addEventListener('markerFound',()=>{clearTimeout(lostTimer);clearTimeout(timeout);status.textContent='Marcador detectado: maqueta RA visible';document.body.dataset.marker='found';tracking(true)});
-  marker.addEventListener('markerLost',()=>{status.textContent='Posicion conservada. Enfoca Hiro para actualizar el anclaje.';document.body.dataset.marker='lost';if(!lastPose)tracking(false)});
+  marker.addEventListener('markerLost',()=>{status.textContent='Posicion conservada. Enfoca Hiro para actualizar el anclaje.';document.body.dataset.marker='lost';clearTimeout(lostTimer);lostTimer=setTimeout(()=>{target.object3D.visible=false;tracking(false);status.textContent='Marcador perdido: vuelve a enfocar Hiro';},5000);if(!lastPose)tracking(false)});
   document.body.appendChild(scene);TourIAScene.createScene(target,chosen,false);modelEntity=document.getElementById('touria-model');modelEntity.setAttribute('scale','.55 .55 .55');
   if(!real)Array.from(modelEntity.children).forEach((part,index)=>{part.classList.add('ar-part');part.addEventListener('click',()=>selectPoint(Math.max(0,points.findIndex(point=>point.parts.includes(index))))) });
   if(real){
@@ -80,5 +80,5 @@
  for(const event of ['pointerup','pointercancel','lostpointercapture'])scene.addEventListener(event,e=>{fingers.delete(e.pointerId);distance=0});
  timeout=setTimeout(error,20000);
  };
- window.addEventListener('pagehide',()=>{clearTimeout(timeout);(video||document.querySelector('video'))?.srcObject?.getTracks().forEach(track=>track.stop());scene?.pause()});
+ window.addEventListener('pagehide',()=>{clearTimeout(timeout);clearTimeout(lostTimer);(video||document.querySelector('video'))?.srcObject?.getTracks().forEach(track=>track.stop());scene?.pause()});
 })();

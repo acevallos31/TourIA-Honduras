@@ -6,7 +6,7 @@
  for(const link of document.querySelectorAll('[data-preview]'))link.href='/ar/preview.html?destino='+encodeURIComponent(chosen);
  const button=document.getElementById('start-camera');
  if(!isSecureContext||!navigator.mediaDevices?.getUserMedia){button.disabled=true;status.textContent='Para usar cámara, abre TourIA en HTTPS o localhost. La vista 3D sigue disponible.';return}
- let scene,video,timeout,lostTimer;
+ let scene,video,timeout,lostTimer,lastPose;
  let points={
   copan:[{title:'Plataformas',parts:[1,2,3,4],text:'Explora los volúmenes escalonados de esta maqueta. Introducen la arquitectura y la arqueología del catálogo de Copán; la forma es conceptual.'},
    {title:'Acceso frontal',parts:[6,7,8],text:'La escalinata ilustrativa ayuda a distinguir el frente. Gira la maqueta o el marcador para observar su relación con las plataformas.'},
@@ -49,10 +49,13 @@
   scene=document.createElement('a-scene');scene.setAttribute('embedded','');scene.setAttribute('renderer','logarithmicDepthBuffer: true; precision: medium; alpha: true');scene.setAttribute('vr-mode-ui','enabled: false');
   scene.setAttribute('arjs','sourceType: webcam; debugUIEnabled: false; cameraParametersUrl: /ar/assets/camera_para.dat;');
   const marker=document.createElement('a-marker');marker.id='marker';marker.setAttribute('type','pattern');marker.setAttribute('url','/ar/assets/hiro.patt');marker.setAttribute('smooth','true');marker.setAttribute('smoothCount','8');marker.setAttribute('smoothTolerance','0.02');marker.setAttribute('smoothThreshold','3');marker.setAttribute('emitevents','true');
-  const target=document.createElement('a-entity');marker.appendChild(target);scene.appendChild(marker);
+  const target=document.createElement('a-entity');target.setAttribute('visible','false');scene.appendChild(target);scene.appendChild(marker);
+ const T=AFRAME.THREE;
+ function follow(){if(marker.object3D.visible){marker.object3D.updateWorldMatrix(true,false);target.object3D.matrix.copy(marker.object3D.matrixWorld);target.object3D.matrix.decompose(target.object3D.position,target.object3D.quaternion,target.object3D.scale);lastPose=true;target.object3D.visible=true;}if(scene.isConnected)requestAnimationFrame(follow)}
+ requestAnimationFrame(follow);
   const camera=document.createElement('a-entity');camera.setAttribute('camera','');camera.setAttribute('cursor','rayOrigin: mouse; fuse: false');camera.setAttribute('raycaster','objects: .ar-part; far: 20');scene.appendChild(camera);
   marker.addEventListener('markerFound',()=>{clearTimeout(lostTimer);clearTimeout(timeout);status.textContent='Marcador detectado: maqueta RA visible';document.body.dataset.marker='found';tracking(true)});
-  marker.addEventListener('markerLost',()=>{status.textContent='Marcador perdido: vuelve a enfocar Hiro';document.body.dataset.marker='lost';clearTimeout(lostTimer);lostTimer=setTimeout(()=>tracking(false),350)});
+  marker.addEventListener('markerLost',()=>{status.textContent='Posicion conservada. Enfoca Hiro para actualizar el anclaje.';document.body.dataset.marker='lost';if(!lastPose)tracking(false)});
   document.body.appendChild(scene);TourIAScene.createScene(target,chosen,false);modelEntity=document.getElementById('touria-model');modelEntity.setAttribute('scale','.55 .55 .55');
   if(!real)Array.from(modelEntity.children).forEach((part,index)=>{part.classList.add('ar-part');part.addEventListener('click',()=>selectPoint(Math.max(0,points.findIndex(point=>point.parts.includes(index))))) });
   if(real){

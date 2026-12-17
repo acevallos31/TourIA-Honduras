@@ -47,7 +47,7 @@ AI_PROVIDER=openrouter
 OPENROUTER_MODEL=ID_DEL_MODELO_VALIDADO
 ```
 
-Crear un secreto **propio de TourIA** según [integración OpenRouter](docs/OPENROUTER_TOURIA.md). El override `compose.openrouter-secret.yaml` monta `/etc/touria/secrets/openrouter-api-key` en el contenedor API. La clave no se guarda en React ni debe copiarse desde IDP.
+Crear un secreto **propio de TourIA**, legible por el UID 1000 de la API, según [integración OpenRouter](docs/OPENROUTER_TOURIA.md). El override `compose.openrouter-secret.yaml` monta `/etc/touria/secrets/openrouter-api-key` en el contenedor API. La clave no se guarda en React ni debe copiarse desde IDP.
 
 ```bash
 docker compose -f compose.yaml -f compose.openrouter-secret.yaml config --quiet

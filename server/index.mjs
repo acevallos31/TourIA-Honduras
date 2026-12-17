@@ -12,6 +12,18 @@ import { createIotHandler } from './iot/http.mjs';
 import { consultarPronostico } from './weather.mjs';
 import { aiConfiguration, answerConversation, enrichPlan, generateExplanation } from './assistant.mjs';
 import { modelCatalog, chooseConfiguredModel } from './ai/catalog.mjs';
+import { providerConfiguration } from './ai/openrouter.mjs';
+
+const PROVIDERS = ['openrouter', 'nous'];
+function selectedProvider(value) {
+ if (value === undefined || value === null || value === '') return undefined;
+ if (typeof value !== 'string' || !PROVIDERS.includes(value)) throw new ErrorValidacion('Proveedor de IA no autorizado.');
+ return value;
+}
+async function selectedAIConfig(input) {
+ const config = providerConfiguration(process.env, selectedProvider(input.proveedor_ia));
+ return chooseConfiguredModel(input.modelo_ia, { config });
+}
 
 const PORT = Number(process.env.PORT || 8787);
 const HOST = process.env.HOST || '127.0.0.1';
@@ -41,19 +53,33 @@ export function createApiServer({ iotHandler = handleIotRequest } = {}) {
   try {const db = await dbHealth(); return send(res,200,{ok:true,db,ai:aiConfiguration().provider!=='none'})}
   catch {return send(res,503,{ok:false,db:{configured:true,connected:false},ai:false})}
  }
+ if (req.method === 'GET' && requestPath === '/api/ai/providers') {
+  const defaultProvider = aiConfiguration().provider;
+  return send(res,200,{
+   predeterminado:defaultProvider==='none'?null:defaultProvider,
+   proveedores:PROVIDERS.map(id=>({
+    id,
+    nombre:id==='nous'?'Nous Research':'OpenRouter',
+    configurada:providerConfiguration(process.env,id).provider===id
+   }))
+  });
+ }
  if (req.method === 'GET' && requestPath === '/api/ai/models') {
+  const requested = requestUrl.searchParams.get('proveedor') || 'openrouter';
+  if (!PROVIDERS.includes(requested)) return send(res,400,{error:'Proveedor de IA no autorizado.'});
   try {
-   const models = await modelCatalog();
+   const models = await modelCatalog({provider:requested});
    return send(res,200,{
-    proveedor:'openrouter',
-    configurada:aiConfiguration().provider==='openrouter',
-    permitir_pago:process.env.OPENROUTER_ALLOW_PAID_MODELS==='true',
-    predeterminado:aiConfiguration().model||null,
+    proveedor:requested,
+    configurada:providerConfiguration(process.env,requested).provider===requested,
+    permitir_pago:process.env[requested.toUpperCase()+'_ALLOW_PAID_MODELS']==='true',
+    permitir_precio_desconocido:requested==='nous'&&process.env.NOUS_ALLOW_UNPRICED_MODELS==='true',
+    predeterminado:providerConfiguration(process.env,requested).model||null,
     total:models.length,
     modelos:models
    });
   } catch {
-   return send(res,503,{error:'El catalogo de modelos de OpenRouter no esta disponible.'});
+   return send(res,503,{error:'El catalogo de modelos no esta disponible.'});
   }
  }
  if (req.method === 'GET' && requestPath === '/api/capabilities') {
@@ -73,7 +99,7 @@ export function createApiServer({ iotHandler = handleIotRequest } = {}) {
   try {
    const input = await readJson(req,32768);
    return send(res,200,await answerConversation(input,{
-    generate:async context=>generateExplanation(context,{config:await chooseConfiguredModel(input.modelo_ia)})
+    generate:async context=>generateExplanation(context,{config:await selectedAIConfig(input)})
    }));
   }
   catch(err) {return send(res,err instanceof ErrorValidacion?400:503,
@@ -99,10 +125,10 @@ export function createApiServer({ iotHandler = handleIotRequest } = {}) {
  catch {return send(res,500,{error:'No se pudo procesar la recomendación.'})}
  const { texto } = data;
  const fuente_catalogo = process.env.PGHOST ? 'postgresql' : 'catalogo_local';
- if (raw.incluir_condiciones === true || aiConfiguration().provider === 'openrouter') {
+ if (raw.incluir_condiciones === true || aiConfiguration().provider !== 'none' || PROVIDERS.includes(raw.proveedor_ia)) {
   plan = await enrichPlan(plan);
   let ai;
-  try {ai=await generateExplanation({consulta:texto,origen_viaje:typeof raw.origen_viaje==='string'?raw.origen_viaje.slice(0,100):'No indicado',...plan},{config:await chooseConfiguredModel(raw.modelo_ia)})}
+  try {ai=await generateExplanation({consulta:texto,origen_viaje:typeof raw.origen_viaje==='string'?raw.origen_viaje.slice(0,100):'No indicado',...plan},{config:await selectedAIConfig(raw)})}
   catch { /* Se conserva el plan y se identifica la respuesta por reglas. */ }
   return send(res,200,{...plan,fuente_catalogo,...(ai||{origen:'reglas',mensaje:plan.ajuste
    ? 'Destinos compatibles según las reglas del catálogo. Revisa el clima y la ocupación disponibles. La IA generativa no está disponible.'

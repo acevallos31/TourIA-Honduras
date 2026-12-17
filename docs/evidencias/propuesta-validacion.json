@@ -1,6 +1,6 @@
 {
   "origin": "http://127.0.0.1:18084",
-  "fecha": "2026-12-17T04:51:52.714Z",
+  "fecha": "2026-12-17T05:57:51.554Z",
   "anchos": [
     {
       "pagina": "/",
@@ -70,27 +70,15 @@
         "existe": true
       },
       {
-        "href": "#propuesta",
+        "href": "#video",
         "existe": true
       },
       {
-        "href": "#identidad",
+        "href": "#mision",
         "existe": true
       },
       {
-        "href": "#mercado",
-        "existe": true
-      },
-      {
-        "href": "#posicionamiento",
-        "existe": true
-      },
-      {
-        "href": "#marketing",
-        "existe": true
-      },
-      {
-        "href": "#acciones",
+        "href": "#estrategia",
         "existe": true
       },
       {
@@ -109,9 +97,8 @@
         "ancla": "planificador"
       },
       {
-        "href": "/creditos-fotografias#copan",
-        "status": 200,
-        "ancla": "copan"
+        "href": "/video/touria-propuesta.mp4",
+        "status": 200
       },
       {
         "href": "/#ra",
@@ -150,20 +137,38 @@
   },
   "capturas": [
     "evidencias/portal-boton-propuesta.png",
-    "evidencias/propuesta-inicio.png",
-    "evidencias/propuesta-problema-solucion.png",
-    "evidencias/propuesta-identidad.png",
-    "evidencias/propuesta-mercado.png",
-    "evidencias/propuesta-posicionamiento.png",
-    "evidencias/propuesta-marketing.png",
-    "evidencias/propuesta-acciones.png",
-    "evidencias/propuesta-embudo.png",
+    "evidencias/propuesta-video.png",
+    "evidencias/propuesta-video-capitulo.png",
+    "evidencias/propuesta-video-escenas.png",
+    "evidencias/propuesta-mision.png",
+    "evidencias/propuesta-estrategia.png",
+    "evidencias/propuesta-estrategia-mensajes.png",
+    "evidencias/propuesta-estrategia-canales.png",
+    "evidencias/propuesta-estrategia-plan.png",
     "evidencias/propuesta-contacto-validacion.png",
     "evidencias/propuesta-contacto-enviado.png",
     "evidencias/propuesta-movil.png",
-    "evidencias/propuesta-movil-marketing.png"
+    "evidencias/propuesta-movil-estrategia.png"
   ],
   "errores_consola": [],
+  "video": {
+    "src": "/video/touria-propuesta.mp4",
+    "poster": "/video/touria-propuesta-poster.jpg",
+    "duracion_s": 142,
+    "ancho": 1280,
+    "alto": 720,
+    "adelantable": [
+      0,
+      142
+    ],
+    "controles": true,
+    "autoplay": false,
+    "capitulos": 9,
+    "sin_capitulo_marcado_al_inicio": true,
+    "clic_capitulo": "Mercado objetivo",
+    "tiempo_tras_clic_s": 65.6,
+    "capitulo_marcado": "Mercado objetivo"
+  },
   "formulario": {
     "error_visible": "Escribe tu nombre (entre 2 y 80 caracteres).",
     "foco": "nombre",

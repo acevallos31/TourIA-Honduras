@@ -2,6 +2,7 @@ import React, {useEffect, useState} from 'react';
 import {DestinationPhoto, PhotoCredit} from '../components/DestinationPhoto.jsx';
 import {secciones, datosClave} from '../data/proposal.mjs';
 import ValueSection from './proposal/ValueSection.jsx';
+import IdentitySection from './proposal/IdentitySection.jsx';
 import './proposal.css';
 
 function useSeccionActiva(ids) {
@@ -115,6 +116,7 @@ export default function ProposalPage() {
       <Hero/>
       <Facts/>
       <ValueSection/>
+      <IdentitySection/>
     </main>
     <ProposalFooter/>
   </div>;

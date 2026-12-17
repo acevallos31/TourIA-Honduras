@@ -5,6 +5,7 @@
 export const secciones = [
   {id: 'inicio', label: 'Inicio'},
   {id: 'propuesta', label: 'Propuesta'},
+  {id: 'identidad', label: 'Identidad'},
 ];
 
 export const problemas = [
@@ -30,6 +31,23 @@ export const beneficios = [
   {icono: '⇄', titulo: 'Hecho a tu medida', texto: 'Recomendaciones según tu interés, tu presupuesto por persona y los días que tienes.'},
   {icono: '✓', titulo: 'Información honesta', texto: 'Cada dato muestra su fuente y fecha; los costos se presentan como orientativos.'},
   {icono: '◈', titulo: 'Inspiración visual', texto: 'Fotografías reales, maquetas 3D y RA para imaginar tu viaje antes de salir.'},
+];
+
+export const paleta = [
+  {nombre: 'Verde bosque', hex: '#103C32', uso: 'Confianza y naturaleza. Fondos principales.'},
+  {nombre: 'Verde selva', hex: '#205945', uso: 'Acciones y botones primarios.'},
+  {nombre: 'Dorado maya', hex: '#D7A663', uso: 'Patrimonio y calidez. Llamadas a la acción.'},
+  {nombre: 'Terracota', hex: '#B9804C', uso: 'Cultura y énfasis en titulares.'},
+  {nombre: 'Arena', hex: '#EFE8DA', uso: 'Playa y calma. Fondos secundarios.'},
+];
+
+export const tono = [
+  {rasgo: 'Cercano', texto: 'Hablamos de tú, con frases cortas, como alguien que conoce el país y quiere ayudarte.',
+    decimos: '«Cuéntanos qué buscas.»', evitamos: '«Ingrese sus parámetros de búsqueda.»'},
+  {rasgo: 'Inspirador', texto: 'Invitamos a descubrir lo nuestro con imágenes reales y verbos de acción.',
+    decimos: '«Descubre Honduras a tu manera.»', evitamos: '«Consulte el listado de destinos.»'},
+  {rasgo: 'Transparente', texto: 'Aclaramos siempre qué es estimado, simulado o generado por IA.',
+    decimos: '«Costo orientativo por persona.»', evitamos: '«El mejor precio garantizado.»'},
 ];
 
 export const pasos = [

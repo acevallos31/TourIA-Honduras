@@ -126,6 +126,55 @@
 
 @media(hover:hover){.pBenefits li:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(24,60,49,.08)}}
 
+/* Identidad visual */
+.pBrandGrid{display:grid;grid-template-columns:.9fr 1.1fr;gap:22px}
+.pLogoCard{display:flex;flex-direction:column;gap:26px;padding:40px;border-radius:18px;color:#eef2e8;background:radial-gradient(circle at 80% 0%,rgba(228,186,115,.26),transparent 45%),var(--deep)}
+.pLogo{display:flex;align-items:center;gap:18px}
+.pLogoMark{font-size:76px;line-height:1;color:var(--gold)}
+.pLogoWord{font-family:Georgia,serif;font-size:52px;font-weight:700;line-height:.85;color:#f9f6ea}
+.pLogoWord>span{color:var(--gold2)}
+.pLogoWord small{display:block;margin-top:14px;font:700 12px 'DM Sans',sans-serif;letter-spacing:.42em;color:#d9b875}
+.pLogoCard>.pLogoTagline{font-family:'Playfair Display',Georgia,serif;font-size:1.35rem;color:#e6ece1}
+.pLogoTagline em{color:var(--gold2)}
+.pLogoMeaning{display:grid;gap:14px;margin:0}
+.pLogoMeaning div{padding-top:14px;border-top:1px solid rgba(255,255,255,.12)}
+.pLogoMeaning dt{font-size:.66rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#d9b875}
+.pLogoMeaning dd{margin:6px 0 0;font-size:.9rem;line-height:1.65;color:#c9dacd}
+.pLogoMeaning b{color:#f4f2e6}
+.pLogoLight{display:flex;align-items:center;gap:12px;margin-top:auto;padding:20px 22px;border-radius:12px;background:var(--paper)}
+.pLogoLight .brandIcon{font-size:38px}
+.pLogoLight .pLogoWord{font-size:26px;color:#1c503e}
+.pLogoLight .pLogoWord>span{color:#cb8b48}
+.pLogoLight .pLogoWord small{margin-top:8px;font-size:9px;letter-spacing:.3em;color:#1c503e}
+.pBrandSide{display:grid;gap:22px}
+.pPalette,.pType,.pTone{padding:32px;border:1px solid var(--line);border-radius:18px;background:#fff}
+.pPalette h3,.pTone h3{font-family:'Playfair Display',Georgia,serif;font-size:1.35rem;margin-bottom:22px}
+.pPalette ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.pSwatch{display:block;height:86px;margin-bottom:12px;border-radius:12px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.pPalette b{display:block;font-size:.84rem}
+.pPalette code{display:block;margin-top:3px;font:600 .72rem/1.4 ui-monospace,Consolas,monospace;color:#8a6a43}
+.pPalette p{margin-top:6px;font-size:.74rem;line-height:1.5;color:var(--muted)}
+.pType{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.pType>div{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;align-items:center}
+.pTypeSample{grid-row:span 2;font-family:'DM Sans',Arial,sans-serif;font-size:58px;font-weight:700;line-height:1;color:var(--forest)}
+.pTypeSample--serif{font-family:'Playfair Display',Georgia,serif;color:#b9804c}
+.pType b{font-size:.95rem}
+.pType p{font-size:.82rem;line-height:1.6;color:var(--muted)}
+.pType em{font-family:'Playfair Display',Georgia,serif;color:#b9804c}
+.pTone{margin-top:22px}
+.pTone ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.pTone li{padding:22px;border-radius:14px;background:var(--cream)}
+.pTone li>b{font-family:'Playfair Display',Georgia,serif;font-size:1.2rem}
+.pTone li>p{margin-top:8px;font-size:.86rem;line-height:1.6;color:var(--muted)}
+.pTone .pToneDo,.pTone .pToneDont{display:flex;gap:10px;align-items:baseline;margin-top:10px;padding:10px 12px;border-radius:8px;font-size:.82rem;color:var(--ink)}
+.pToneDo{background:#e1ecdf}
+.pToneDont{background:#f4e5d3}
+.pToneDo span,.pToneDont span{flex:0 0 66px;font-size:.62rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.pToneDo span{color:#2b5d45}
+.pToneDont span{color:#8a5628}
+@media(max-width:1020px){.pBrandGrid{grid-template-columns:1fr}.pPalette ul{grid-template-columns:repeat(3,minmax(0,1fr))}.pTone ul{grid-template-columns:1fr}}
+@media(max-width:560px){.pLogoCard,.pPalette,.pType,.pTone{padding:24px 20px}.pLogoMark{font-size:58px}.pLogoWord{font-size:40px}.pPalette ul{grid-template-columns:1fr 1fr}.pType{grid-template-columns:1fr}.pTypeSample{font-size:48px}}
+
 /* Pie */
 .pFooter a{color:#e8c48a;text-decoration:underline;text-underline-offset:4px;line-height:2}
 .pFooter a:hover{color:#f3d6a4}

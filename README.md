@@ -85,6 +85,8 @@ No hace falta repetir toda la suite antes de cada demostración; priorizar el re
 
 ## Documentación y créditos
 
+- [Arquitectura, bibliotecas y realidad aumentada v2](docs/AR_EXPERIENCE_V2.md).
+
 - [Síntesis, problema, público, propuesta, arquitectura, datos, tecnologías y marketing](docs/PROYECTO.md).
 - [Demo Day, AR física y video de respaldo](docs/DEMO_DAY.md).
 - [Contrato MQTT, persistencia y endpoints](docs/IOT_BACKEND.md).

@@ -1,7 +1,7 @@
 import React,{useState,useEffect,useRef} from 'react';
 import {DestinationPhoto} from './DestinationPhoto.jsx';
 import {GenerationLabel,PlanConditions} from './LiveConditions.jsx';
-export default function AssistantChat({setDetail}) {
+export default function AssistantChat({setDetail,modelChoice=''}) {
  const [messages,setMessages]=useState([]),[text,setText]=useState(''),[busy,setBusy]=useState(false),[error,setError]=useState('');
  const end=useRef(null);
  useEffect(()=>{const container=end.current?.parentElement,items=container?.querySelectorAll('.chatMessage'),last=items?.[items.length-1];
@@ -9,7 +9,7 @@ export default function AssistantChat({setDetail}) {
  },[messages,busy]);
  async function send(event){event.preventDefault();if(!text.trim()||busy)return;
   const next=[...messages,{role:'user',content:text.trim()}].slice(-11);setMessages(next);setText('');setBusy(true);setError('');
-  try{const r=await fetch('/api/assistant',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:next.map(({role,content})=>({role,content}))})});
+  try{const r=await fetch('/api/assistant',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:next.map(({role,content})=>({role,content})),...(modelChoice?{modelo_ia:modelChoice}:{})})});
    const data=await r.json();if(!r.ok||typeof data.mensaje!=='string')throw Error(data.error||'El asistente no está disponible.');
    setMessages([...next,{role:'assistant',content:data.mensaje,result:data}]);
   }catch(e){setError(e.message||'No se pudo contactar al asistente.')}finally{setBusy(false)}

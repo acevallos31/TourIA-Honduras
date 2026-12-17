@@ -16,8 +16,12 @@
    {title:'Patio',parts:[0,9],text:'El espacio interior permite reconocer la distribución ilustrativa. Fotografía y arquitectura son actividades disponibles en el catálogo del destino.'}],
   pico:[{title:'Relieve',parts:[1,2,3],text:'Las montañas estilizadas muestran el relieve de la representación. No indican cotas, rutas ni condiciones verificadas para senderismo.'},
    {title:'Bosque',parts:[4,5,6,7],text:'Los árboles representan el bosque tropical. Relaciona este entorno conceptual con las actividades de naturaleza del catálogo.'},
-   {title:'Entorno',parts:[0],text:'La base reúne los elementos del paisaje ilustrativo. Antes de una visita real, consulta el clima y verifica accesos con operadores del parque.'}],
+   {title:'Entorno',parts:[0],text:'La base, el río y la cascada reúnen los elementos del paisaje ilustrativo. Antes de una visita real, consulta el clima y verifica accesos con operadores del parque.'}],
  }[chosen];
+ // Associate added geometry with the existing educational points.
+ if(chosen==='copan'){for(let i=9;i<19;i++)points[1].parts.push(i);for(let i=19;i<model.parts.length;i++)points[0].parts.push(i);}
+ if(chosen==='omoa'){for(let i=10;i<30;i++)points[0].parts.push(i);for(let i=30;i<model.parts.length;i++)points[1].parts.push(i);}
+ if(chosen==='pico'){for(let i=8;i<26;i++)points[1].parts.push(i);for(let i=26;i<model.parts.length;i++)points[2].parts.push(i);}
  let modelEntity,selected=-1,visible=false;
  const controls=document.getElementById('ar-controls'),pointButtons=document.getElementById('ar-points');
  function selectPoint(index){

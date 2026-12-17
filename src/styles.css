@@ -78,3 +78,15 @@
 @media(max-width:1100px){.top nav{gap:12px}.navBtn{font-size:.7rem}.navCta{padding:10px}.iotSection{padding:65px 5%}}
 @media(max-width:800px){.top{flex-wrap:wrap;height:auto;padding:12px 20px}.top nav{order:3;width:100%;overflow-x:auto;gap:20px}.navBtn{font-size:.75rem}.iotGrid{grid-template-columns:1fr}.iotSection{padding:60px 22px}.simulationBadge{display:inline-block;margin-top:18px}.occupancyCard,.iotHistory{padding:22px}.occupancyNumber{font-size:66px}}
 @media(max-width:370px){.plannerTabs{gap:5px}.plannerTabs button{font-size:.68rem;padding:10px 4px}.duo{gap:9px}.plannerPanel{padding:18px}.occupancyMeta{flex-wrap:wrap}}
+
+/* Standalone OpenRouter catalog. Never put provider credentials in the UI. */
+.modelPicker{border:1px solid #dfded0;border-radius:12px;background:#f7f7f0;padding:16px;margin-bottom:18px;display:grid;gap:10px}
+.modelPickerHead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.modelPickerHead strong{color:#174532}
+.modelPickerHead span,.modelPicker p,.modelPicker small{color:#52685d;font-size:.78rem;line-height:1.5}
+.modelPickerControls{display:grid;grid-template-columns:minmax(130px,1fr) minmax(200px,2fr);gap:10px;align-items:end}
+.modelPickerControls label{font-size:.78rem;font-weight:700;color:#2b5142;display:grid;gap:6px}
+.modelPickerControls input:not([type=checkbox]),.modelPickerControls select{width:100%;max-width:100%;padding:10px;border:1px solid #b9cabc;border-radius:6px;background:white;color:#204231}
+.modelPickerToggle{grid-column:1/-1;display:flex!important;align-items:center;gap:7px!important;cursor:pointer}
+.modelPickerToggle input{accent-color:#205945}
+@media(max-width:700px){.modelPickerControls{grid-template-columns:1fr}}

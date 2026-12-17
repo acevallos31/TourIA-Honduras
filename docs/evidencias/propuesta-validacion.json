@@ -1,0 +1,172 @@
+{
+  "origin": "http://127.0.0.1:18084",
+  "fecha": "2026-12-17T04:51:52.714Z",
+  "anchos": [
+    {
+      "pagina": "/",
+      "ancho": 320,
+      "documento": 320,
+      "sin_desborde": true
+    },
+    {
+      "pagina": "/propuesta",
+      "ancho": 320,
+      "documento": 320,
+      "sin_desborde": true
+    },
+    {
+      "pagina": "/",
+      "ancho": 390,
+      "documento": 390,
+      "sin_desborde": true
+    },
+    {
+      "pagina": "/propuesta",
+      "ancho": 390,
+      "documento": 390,
+      "sin_desborde": true
+    },
+    {
+      "pagina": "/",
+      "ancho": 820,
+      "documento": 820,
+      "sin_desborde": true
+    },
+    {
+      "pagina": "/propuesta",
+      "ancho": 820,
+      "documento": 820,
+      "sin_desborde": true
+    },
+    {
+      "pagina": "/",
+      "ancho": 1024,
+      "documento": 1024,
+      "sin_desborde": true
+    },
+    {
+      "pagina": "/propuesta",
+      "ancho": 1024,
+      "documento": 1024,
+      "sin_desborde": true
+    },
+    {
+      "pagina": "/",
+      "ancho": 1440,
+      "documento": 1440,
+      "sin_desborde": true
+    },
+    {
+      "pagina": "/propuesta",
+      "ancho": 1440,
+      "documento": 1440,
+      "sin_desborde": true
+    }
+  ],
+  "enlaces": {
+    "anclas_internas": [
+      {
+        "href": "#contenido",
+        "existe": true
+      },
+      {
+        "href": "#propuesta",
+        "existe": true
+      },
+      {
+        "href": "#identidad",
+        "existe": true
+      },
+      {
+        "href": "#mercado",
+        "existe": true
+      },
+      {
+        "href": "#posicionamiento",
+        "existe": true
+      },
+      {
+        "href": "#marketing",
+        "existe": true
+      },
+      {
+        "href": "#acciones",
+        "existe": true
+      },
+      {
+        "href": "#contacto",
+        "existe": true
+      }
+    ],
+    "rutas": [
+      {
+        "href": "/",
+        "status": 200
+      },
+      {
+        "href": "/#planificador",
+        "status": 200,
+        "ancla": "planificador"
+      },
+      {
+        "href": "/creditos-fotografias#copan",
+        "status": 200,
+        "ancla": "copan"
+      },
+      {
+        "href": "/#ra",
+        "status": 200,
+        "ancla": "ra"
+      },
+      {
+        "href": "/#explorar",
+        "status": 200,
+        "ancla": "explorar"
+      },
+      {
+        "href": "/creditos-fotografias",
+        "status": 200
+      }
+    ],
+    "anclas_portal": [
+      {
+        "id": "planificador",
+        "existe": true
+      },
+      {
+        "id": "ra",
+        "existe": true
+      },
+      {
+        "id": "explorar",
+        "existe": true
+      }
+    ],
+    "boton_portal": {
+      "href": "/propuesta",
+      "texto": "✦Nuestra propuestaPropuesta"
+    },
+    "externos": []
+  },
+  "capturas": [
+    "evidencias/portal-boton-propuesta.png",
+    "evidencias/propuesta-inicio.png",
+    "evidencias/propuesta-problema-solucion.png",
+    "evidencias/propuesta-identidad.png",
+    "evidencias/propuesta-mercado.png",
+    "evidencias/propuesta-posicionamiento.png",
+    "evidencias/propuesta-marketing.png",
+    "evidencias/propuesta-acciones.png",
+    "evidencias/propuesta-embudo.png",
+    "evidencias/propuesta-contacto-validacion.png",
+    "evidencias/propuesta-contacto-enviado.png",
+    "evidencias/propuesta-movil.png",
+    "evidencias/propuesta-movil-marketing.png"
+  ],
+  "errores_consola": [],
+  "formulario": {
+    "error_visible": "Escribe tu nombre (entre 2 y 80 caracteres).",
+    "foco": "nombre",
+    "confirmacion": "¡Gracias, Evaluación!"
+  }
+}

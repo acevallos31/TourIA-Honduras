@@ -4,6 +4,7 @@
 
 export const secciones = [
   {id: 'inicio', label: 'Inicio'},
+  {id: 'mision', label: 'Misión y visión'},
   {id: 'propuesta', label: 'Propuesta'},
   {id: 'identidad', label: 'Identidad'},
   {id: 'mercado', label: 'Mercado'},
@@ -204,6 +205,17 @@ export const pasos = [
   {n: '01', titulo: 'Explora', texto: 'Recorre los destinos por categoría y abre su ficha con clima y actividades.'},
   {n: '02', titulo: 'Planifica', texto: 'Indica interés, presupuesto y días, o conversa con el asistente TourIA.'},
   {n: '03', titulo: 'Vive el destino', texto: 'Revisa tu recomendación y explora la maqueta en 3D o en realidad aumentada.'},
+];
+
+export const mision = 'Ayudar a los viajeros nacionales a descubrir y planificar escapadas por Honduras de forma sencilla y confiable, reuniendo en un solo lugar destinos, costos orientativos, clima y experiencias digitales con inteligencia artificial y realidad aumentada.';
+
+export const vision = 'Ser la plataforma de referencia para planificar el turismo interno en Honduras, reconocida por su información transparente y por acercar a las personas a los destinos y emprendimientos locales mediante la tecnología.';
+
+export const valores = [
+  {icono: '✓', titulo: 'Transparencia', texto: 'Mostramos la fuente de cada dato y aclaramos lo que es estimado o simulado.'},
+  {icono: '✺', titulo: 'Orgullo local', texto: 'Promovemos lo nuestro y un turismo interno responsable.'},
+  {icono: '✦', titulo: 'Innovación útil', texto: 'Usamos IA y realidad aumentada cuando ayudan a decidir mejor.'},
+  {icono: '⇄', titulo: 'Cercanía', texto: 'Hablamos el idioma del viajero y diseñamos para su día a día.'},
 ];
 
 export const datosClave = [

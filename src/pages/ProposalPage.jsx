@@ -1,6 +1,7 @@
 import React, {useEffect, useRef, useState} from 'react';
 import {DestinationPhoto, PhotoCredit} from '../components/DestinationPhoto.jsx';
 import {secciones, datosClave} from '../data/proposal.mjs';
+import MissionSection from './proposal/MissionSection.jsx';
 import ValueSection from './proposal/ValueSection.jsx';
 import IdentitySection from './proposal/IdentitySection.jsx';
 import MarketSection from './proposal/MarketSection.jsx';
@@ -131,6 +132,7 @@ export default function ProposalPage() {
     <main id="contenido" tabIndex={-1}>
       <Hero/>
       <Facts/>
+      <MissionSection/>
       <ValueSection/>
       <IdentitySection/>
       <MarketSection/>

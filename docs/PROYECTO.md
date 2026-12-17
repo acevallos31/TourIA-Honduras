@@ -15,6 +15,7 @@ TourIA Honduras es un prototipo universitario para explorar ocho destinos y eleg
 | Componente | Estado y naturaleza |
 |---|---|
 | Portal React y ocho destinos | Funcional; fotografías reales locales con atribución |
+| Página `/propuesta` y contacto | Funcional; identidad, propuesta de valor y estrategia de marketing propuesta. Las solicitudes de información se guardan en PostgreSQL |
 | Catálogo y persistencia IoT | PostgreSQL real; catálogo académico y mediciones sintéticas |
 | MQTT | Transporte real con broker público; dispositivos y aforo simulados, origen sin autenticar |
 | ESP32 | Microcontrolador simulado en Wokwi; programa y circuito incluidos en `iot/wokwi/` |
@@ -68,11 +69,12 @@ erDiagram
 | `destinos` | ID, nombre, departamento, categoría, coordenadas, costo y días académicos, descripción, actividades JSONB y disponibilidad de AR |
 | `iot_dispositivos` | ID, destino, estado activo y condición simulada. Registra el piloto `ESP32-COPAN-01` |
 | `iot_mediciones` | ID, dispositivo/destino, evento, visitantes, capacidad, entradas, salidas, porcentaje, indicador simulado y fecha de recepción del servidor |
+| `solicitudes_contacto` | ID, nombre, correo, perfil, mensaje, consentimiento obligatorio y fecha de recepción. Registra las solicitudes de información del formulario de `/propuesta` |
 | `schema_migrations` | Versión y checksum para aplicación transaccional e idempotente de migraciones |
 
 Se verifica `entradas - salidas = visitantes` y coherencia del porcentaje con la capacidad. No se limita artificialmente una medición superior al 100%. Sin medición se muestra «sin datos», no cero. Después de 300 segundos por defecto, un dato se identifica como desactualizado. El umbral es configurable para el receptor IoT.
 
-No hay tablas de usuarios, reservas ni pagos. La conversación se mantiene en la interfaz y se envía al backend para responder; no se persiste como historial en PostgreSQL. Fotografías y modelos se resuelven por ID de destino desde archivos locales.
+No hay tablas de usuarios, reservas ni pagos. Las solicitudes de contacto guardan solo los datos necesarios para responder, con consentimiento explícito; no crean cuentas. La conversación se mantiene en la interfaz y se envía al backend para responder; no se persiste como historial en PostgreSQL. Fotografías y modelos se resuelven por ID de destino desde archivos locales.
 
 ## Integraciones y decisiones de calidad
 
@@ -81,6 +83,8 @@ Las herramientas del asistente consultan destinos, detalle, clima y ocupación. 
 Los errores previsibles tienen estados visibles: catálogo local de demostración, respuesta por reglas, clima no disponible, recepción MQTT desconectada o dato antiguo. La cámara se inicia tras pulsar un botón; no se solicitan ubicación ni micrófono. Los secretos se configuran en `.env`, fuera de Git y del frontend.
 
 ## Estrategia de marketing propuesta
+
+La versión completa (identidad, mercado, perfiles ilustrativos, posicionamiento, canales, plan de cuatro semanas, embudo y coherencia) se presenta en la página `/propuesta` y en [PORTAL_Y_MARKETING.md](PORTAL_Y_MARKETING.md). Esta sección resume lo esencial.
 
 **Segmento y necesidad:** personas que planifican escapadas nacionales con restricciones de tiempo y presupuesto, interesadas en playa, cultura o naturaleza. **Posicionamiento:** un punto de partida visual y transparente para descubrir Honduras y comparar opciones.
 
@@ -102,7 +106,7 @@ Referencia: `Requerimientos_Proyecto_Integrador_Tecnologias_Emergentes_CCC504.pd
 | Fase | Puntos | Evidencia preparada |
 |---|---:|---|
 | Ideación y pitch | 5 | Problema, usuarios, propuesta de valor, pitch y arquitectura de este documento |
-| Portal y marketing | 5 | Portal demostrable, CTA, diseño responsive y estrategia propuesta |
+| Portal y marketing | 5 | Portal demostrable, página `/propuesta`, CTA, formulario de contacto, diseño responsive y estrategia propuesta ([detalle y evidencias](PORTAL_Y_MARKETING.md)) |
 | Producto y Demo Day | 25 | Código, instrucciones reproducibles, integraciones, modelo de datos y comprobación del sistema desplegado |
 | AR | 10 | Hiro imprimible, contenido 3D, selección explicativa de partes, giro, guía y evidencia de reconocimiento |
 

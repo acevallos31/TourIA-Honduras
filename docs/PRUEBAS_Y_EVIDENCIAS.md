@@ -11,7 +11,7 @@ Se aplicó la migración IoT tras respaldar la base. PostgreSQL mantuvo contened
 | Portada y propuesta | Portal navegable con CTA | [Inicio](evidencias/inicio.png) |
 | Ocho destinos / fotografías | Ocho tarjetas, imágenes locales y detalle con clima | [Catálogo](evidencias/catalogo.png), [ficha](evidencias/detalle.png), [créditos](evidencias/creditos.png) |
 | Planificador | Cultura, L 2000, dos días; compatibilidad y condiciones consultadas | [Planificador](evidencias/planificador.png) |
-| Asistente Ollama | Respuesta real etiquetada con proveedor/modelo; selección y actividades validadas | [IA](evidencias/asistente.png) |
+| Asistente Ollama (evidencia histórica de Heber) | Respuesta registrada en el entorno anterior, no demuestra OpenRouter ni el despliegue de pve02. La integración actual de OpenRouter requiere una prueba nueva. | [IA](evidencias/asistente.png) |
 | Reglas | Pregunta para completar preferencias identificada por reglas | [Reglas](evidencias/asistente-reglas.png) |
 | Clima | Consulta real de Open-Meteo a través del backend, con fuente y fecha | Ficha y condiciones del planificador |
 | IoT activo | API conectada y suscrita al broker; PostgreSQL disponible. Copán sin mediciones, identificado como tal | [Panel](evidencias/iot.png) |

@@ -33,4 +33,8 @@ El docente debe confirmar la aceptación de seguimiento por patrón Hiro como me
 
 ## Capturas y video
 
-Las imágenes de `docs/evidencias/` pertenecen al portal desplegado. No contienen `.env`, contraseñas ni respaldos. El marcador está en [PDF A4](../public/ar/assets/marcador-hiro-a4.pdf). La [guía de Demo Day](DEMO_DAY.md) incluye el guion de grabación de 3–4 minutos y la preparación de cámara real. El equipo debe añadir el enlace del video después de grabarlo y publicarlo con acceso al docente.
+Las capturas principales anteriores de `docs/evidencias/` pertenecen al portal desplegado. Las nuevas de `docs/evidencias/guias/` corresponden a una vista local aislada, sin un nuevo despliegue remoto. No contienen `.env`, contraseñas ni respaldos. El marcador está en [PDF A4](../public/ar/assets/marcador-hiro-a4.pdf). La [guía de Demo Day](DEMO_DAY.md) incluye el guion de grabación de 3–4 minutos y la preparación de cámara real. El equipo debe añadir el enlace del video después de grabarlo y publicarlo con acceso al docente.
+
+## Guías y diagramas · 17/12/2026
+
+Rama `mejora/guias-turisticas-diagramas-interactivos`, base `fb8fa54`: build de Vite correcto y **192/192 pruebas aprobadas** en Node 22/Linux, sin fallos ni omisiones. Se comprobaron las ocho guías en escritorio y móvil, sus imágenes, navegación desde tarjetas/recomendaciones y créditos separados. Los dos diagramas pasaron las cuatro compuertas de Archify y su selección/explicación de nodos se comprobó sin conexión. [Capturas y alcance de la validación](evidencias/guias/README.md). No se repitieron pruebas físicas de cámara/Wokwi ni inferencias reales de los proveedores en esta mejora.

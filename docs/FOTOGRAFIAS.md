@@ -28,3 +28,31 @@ Las tarjetas, la ficha y las recomendaciones resuelven imágenes por el ID de de
 Las fotografías y esta página de créditos se distribuyen con el build de Vite y Docker. No hay hotlinking ni solicitudes de imágenes a Wikimedia en ejecución. Los enlaces de fuente/licencia solo se abren si el visitante los elige. Otras integraciones previas (clima, fuentes tipográficas, RA) tienen su propio comportamiento de red y no se declaran disponibles sin conexión por esta mejora.
 
 Los originales y evidencia de descarga/procesamiento se conservan únicamente en .contexto/, excluida de Git y Docker. La optimización utilizó Sharp0.34.5 existente en el entorno de herramientas, sin agregar dependencias a la aplicación ni modificar el lockfile.
+
+## Fotografías de los atractivos · guías enriquecidas
+
+Registro adicional: `src/data/attraction-photos.json`; archivos en `public/images/attractions/`. Consulta: 17/12/2026. Se incorporan 17 fotografías verificadas, además de las ocho principales.
+
+| Atractivo | Autor | Fuente | Licencia |
+|---|---|---|---|
+| Escalinata Jeroglífica | HJPD | [Copan HG-Treppe.jpg](https://commons.wikimedia.org/wiki/File:Copan_HG-Treppe.jpg) | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) |
+| Gran Plaza y estelas | HJPD | [Copan Stelenhof1.jpg](https://commons.wikimedia.org/wiki/File:Copan_Stelenhof1.jpg) | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) |
+| Juego de pelota | Gerd Eichmann | [Copan-02-Ballspielplatz-1980-gje.jpg](https://commons.wikimedia.org/wiki/File:Copan-02-Ballspielplatz-1980-gje.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| Museo de Escultura Maya | talk2winik | [CPN Rosalila 01.jpg](https://commons.wikimedia.org/wiki/File:CPN_Rosalila_01.jpg) | [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/) |
+| Parque Gumbalimba | Larry D. Moore | [Suspension Bridge Gumbalimba Park Honduras 2025.jpg](https://commons.wikimedia.org/wiki/File:Suspension_Bridge_Gumbalimba_Park_Honduras_2025.jpg) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) |
+| West End y Half Moon Bay | rh43 | [Half Moon Bay, West End, Honduras - panoramio.jpg](https://commons.wikimedia.org/wiki/File:Half_Moon_Bay,_West_End,_Honduras_-_panoramio.jpg) | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) |
+| Parque Ecoarqueológico Los Naranjos | Dr. Samuel Kirkland Lothrop | [Los Naranjos pyramid Honduras.jpg](https://commons.wikimedia.org/wiki/File:Los_Naranjos_pyramid_Honduras.jpg) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) |
+| Cataratas de Pulhapanzak | Apoxyomenus | [Cataratas de Pulhapanzak.JPG](https://commons.wikimedia.org/wiki/File:Cataratas_de_Pulhapanzak.JPG) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| Playa de Omoa | amanderson2 | [Omoa Honduras - La Bahia.jpg](https://commons.wikimedia.org/wiki/File:Omoa_Honduras_-_La_Bahia.jpg) | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) |
+| Cuenca del río Cangrejal | JMigdonio | [Rio Cangrejal.jpg](https://commons.wikimedia.org/wiki/File:Rio_Cangrejal.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| Plaza Central León Alvarado | PhotographerJ.Betancourt | [PlazaCentralComayagua.jpg](https://commons.wikimedia.org/wiki/File:PlazaCentralComayagua.jpg) | [CC BY 2.5](https://creativecommons.org/licenses/by/2.5) |
+| Museo de Arqueología de Comayagua | Luis Alfredo Romero | [Comayagua Museum building.jpg](https://commons.wikimedia.org/wiki/File:Comayagua_Museum_building.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| Iglesia de La Merced | Luis Alfredo Romero | [La Merced Church Comayagua Honduras.jpg](https://commons.wikimedia.org/wiki/File:La_Merced_Church_Comayagua_Honduras.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| Caxa Real | Luis Alfredo Romero | [Caxa Real de Honduras en Comayagua.jpg](https://commons.wikimedia.org/wiki/File:Caxa_Real_de_Honduras_en_Comayagua.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| Jardín Botánico Lancetilla | Olmantorres20 | [Fotografía Jardín Botánico Lancetilla tela Atlántida derechos reservados Olman Torres.jpg](https://commons.wikimedia.org/wiki/File:Fotograf%C3%ADa_Jard%C3%ADn_Bot%C3%A1nico_Lancetilla_tela_Atl%C3%A1ntida_derechos_reservados_Olman_Torres.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| Parque Nacional Montaña de Celaque | JMRAFFi | [Celaque Parque.jpg](https://commons.wikimedia.org/wiki/File:Celaque_Parque.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| Parque central y plazas de Omoa | No machine-readable author provided. Holgerkrug~commonswiki assumed (based on copyright claims). | [Omoa Honduras - Parque y McDonalds.jpg](https://commons.wikimedia.org/wiki/File:Omoa_Honduras_-_Parque_y_McDonalds.jpg) | [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/) |
+
+Optimización de esta ampliación: Pillow 12.2, orientación normalizada, conversión RGB y WebP (calidad 79, método 6), variantes de hasta 480/960 px, sin ampliar originales ni modificar el contenido. El recorte visible se realiza con CSS. Las versiones de cada fotografía conservan su licencia individual. La foto del juego de pelota de Copán es histórica (1980) y se identifica así en el texto alternativo. Los metadatos registran URL original y URL realmente descargada —algunas descargas son miniaturas oficiales—, SHA-256, dimensiones y tamaños de los archivos locales.
+
+Las guías reutilizan las fotografías principales cuando representan el atractivo: West Bay, Lago de Yojoa, fortaleza de Omoa, bosque de Pico Bonito, catedral de Comayagua, playa de Tela y Fuerte San Cristóbal. No se duplican esos binarios. En otros atractivos se presenta una ficha sin imagen cuando no se incorporó una fotografía local verificada.

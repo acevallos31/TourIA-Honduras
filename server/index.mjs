@@ -5,10 +5,11 @@ import { destinos } from '../src/data/destinations.mjs';
 import { sugerir } from '../src/lib/recommend.mjs';
 import { ErrorValidacion, limitesPlanificador, validarSolicitud } from '../src/lib/recommend-input.mjs';
 import { closeDatabase, dbHealth, loadDestinations } from './db.mjs';
-import { sendJson as send } from './http.mjs';
+import { readJsonBody, sendJson as send } from './http.mjs';
 import { createIotRepository } from './iot/repository.mjs';
 import { createIotService } from './iot/service.mjs';
 import { createIotHandler } from './iot/http.mjs';
+import { createContactHandler } from './contact.mjs';
 import { consultarPronostico } from './weather.mjs';
 import { aiConfiguration, answerConversation, enrichPlan, generateExplanation } from './assistant.mjs';
 import { modelCatalog, chooseConfiguredModel } from './ai/catalog.mjs';
@@ -30,25 +31,15 @@ const HOST = process.env.HOST || '127.0.0.1';
 const iotRepository = createIotRepository();
 const iotService = createIotService({ repository: iotRepository });
 const handleIotRequest = createIotHandler({ repository: iotRepository, status: iotService.status });
-async function readJson(req, maximum = limitesPlanificador.cuerpoMaximoBytes) {
- const chunks = [];
- let bytes = 0;
- for await (const chunk of req) {
-  bytes += chunk.length;
-  if (bytes > maximum)
-   throw new ErrorValidacion(`La solicitud supera el límite de ${maximum} bytes.`);
-  chunks.push(chunk);
- }
- const raw = Buffer.concat(chunks).toString('utf8');
- try {return JSON.parse(raw || '{}')}
- catch {throw new ErrorValidacion('El cuerpo de la solicitud contiene JSON inválido.')}
-}
+const handleContactRequest = createContactHandler();
+const readJson = (req, maximum = limitesPlanificador.cuerpoMaximoBytes) => readJsonBody(req, maximum);
 
-export function createApiServer({ iotHandler = handleIotRequest } = {}) {
+export function createApiServer({ iotHandler = handleIotRequest, contactHandler = handleContactRequest } = {}) {
  return http.createServer(async (req, res) => {
  const requestUrl = new URL(req.url || '/', 'http://localhost');
  const requestPath = requestUrl.pathname;
  if (await iotHandler(req, res, requestUrl)) return;
+ if (await contactHandler(req, res, requestUrl)) return;
  if (req.method === 'GET' && requestPath === '/api/health') {
   try {const db = await dbHealth(); return send(res,200,{ok:true,db,ai:aiConfiguration().provider!=='none'})}
   catch {return send(res,503,{ok:false,db:{configured:true,connected:false},ai:false})}

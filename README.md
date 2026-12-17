@@ -11,7 +11,8 @@ Prototipo universitario de turismo inteligente para Honduras. Incluye React, Nod
 - OpenRouter o Nous Research opcionales: el modelo seleccionado valida un destino y actividades permitidas; Node valida y compone el itinerario. Solo se etiqueta `llm` cuando existe respuesta real.
 - Clima Open-Meteo con fecha y fuente.
 - Ocupación **simulada** de Copán mediante Wokwi, MQTT y PostgreSQL, tras habilitar y migrar el módulo IoT.
-- Maquetas conceptuales 3D/AR con marcador Hiro; cámara móvil física pendiente de validar.
+- Ocho destinos con maquetas 3D y marcador Hiro, siete relieves geográficos y Altar M en Copán cuando está instalado el GLB. Pendiente la validación con cámara móvil física.
+- Página **`/propuesta`** (botón «Nuestra propuesta» del encabezado): video de presentación de 2:22 con capítulos (identidad, problema y solución, mercado, posicionamiento, mensajes, canales, plan y embudo), misión y visión, estrategia de marketing y formulario «Solicitar información» persistido en PostgreSQL.
 
 Precios y ocupación son ilustrativos. No se implementan reservas, pagos, aforo real ni garantía de disponibilidad.
 
@@ -29,7 +30,7 @@ docker compose ps
 bash scripts/verify.sh
 ```
 
-Antes de reconstruir en una instalación existente, respaldar la base y el archivo `.env`. La migración IoT es explícita y se aplica solo después de respaldar:
+Antes de reconstruir en una instalación existente, respaldar la base y el archivo `.env`. Las migraciones son explícitas. La primera configura IoT y la segunda, `002_contacto.sql`, crea la tabla independiente de solicitudes de contacto sin reemplazar el catálogo. Revisar el plan antes de aplicar los cambios pendientes con la imagen actualizada de la API.
 
 ```bash
 docker compose run --rm --no-deps -e MQTT_ENABLED=false api node server/migrate.mjs --plan
@@ -70,6 +71,7 @@ Abrir `/api/health`, `/api/capabilities` y `/api/iot/status` desde la URL del po
 2. Planificar Cultura, L 2000, dos días, con interés en Copán Ruinas. Revisar compatibilidad y etiqueta IA/reglas.
 3. Iniciar el [ESP32 Wokwi](https://wokwi.com/projects/483442755384051713), esperar conexión MQTT y pulsar A→B para entrada, B→A para salida; observar el panel React hasta diez segundos después. Código y circuito: [iot/wokwi](iot/wokwi/README.md).
 4. Explorar una maqueta y abrir cámara AR. Imprimir el [Hiro A4](public/ar/assets/marcador-hiro-a4.pdf), reconocerlo y seleccionar una parte para resaltarla y leer su explicación.
+5. Pulsar «Nuestra propuesta», reproducir el video (o saltar a un capítulo), revisar misión, visión y estrategia, y enviar una solicitud de información. Detalle y evidencias en [PORTAL_Y_MARKETING.md](docs/PORTAL_Y_MARKETING.md).
 
 La guía de cámara real, seguimiento, interacción y grabación está en [DEMO_DAY.md](docs/DEMO_DAY.md). La rúbrica exige Image Tracking o equivalente aprobado: TourIA usa seguimiento de patrón Hiro; el equipo debe confirmar su aceptación con el docente. No se declara una aprobación no documentada.
 
@@ -81,6 +83,8 @@ npm test
 npm run build
 ```
 
+El video de `/propuesta` se genera desde el código: tras cambiar el guion (`src/data/video.mjs`) o la composición (`scripts/video/`), `npm run video` vuelve a escribir `public/video/`. Requiere Node.js 22 y Google Chrome o Chromium (variable `CHROME_PATH` si no está en la ruta habitual).
+
 No hace falta repetir toda la suite antes de cada demostración; priorizar el recorrido funcional. Resultados y capturas de la versión desplegada: [PRUEBAS_Y_EVIDENCIAS.md](docs/PRUEBAS_Y_EVIDENCIAS.md).
 
 ## Documentación y créditos
@@ -88,6 +92,7 @@ No hace falta repetir toda la suite antes de cada demostración; priorizar el re
 - [Arquitectura, bibliotecas y realidad aumentada v2](docs/AR_EXPERIENCE_V2.md).
 
 - [Síntesis, problema, público, propuesta, arquitectura, datos, tecnologías y marketing](docs/PROYECTO.md).
+- [Portal web y estrategia de marketing: requisitos, misión y visión, video, mercado, posicionamiento, canales, acciones y evidencias](docs/PORTAL_Y_MARKETING.md).
 - [Demo Day, AR física y video de respaldo](docs/DEMO_DAY.md).
 - [Contrato MQTT, persistencia y endpoints](docs/IOT_BACKEND.md).
 - [Fotografías: autores, fuentes y licencias](docs/FOTOGRAFIAS.md); créditos React publicados en `/creditos-fotografias`.

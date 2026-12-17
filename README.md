@@ -44,8 +44,11 @@ Configurar en `.env` (no se publica en Git):
 
 ```dotenv
 AI_PROVIDER=openrouter
-OPENROUTER_MODEL=ID_DEL_MODELO_VALIDADO
+OPENROUTER_MODEL=
+OPENROUTER_ALLOW_PAID_MODELS=false
 ```
+
+El modelo se elige desde el catálogo dentro de la web; no requiere un identificador fijo en `.env`. La selección se valida en la API y, por defecto, solo se autorizan modelos gratuitos.
 
 Crear un secreto **propio de TourIA**, legible por el UID 1000 de la API, según [integración OpenRouter](docs/OPENROUTER_TOURIA.md). El override `compose.openrouter-secret.yaml` monta `/etc/touria/secrets/openrouter-api-key` en el contenedor API. La clave no se guarda en React ni debe copiarse desde IDP.
 

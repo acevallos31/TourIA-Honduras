@@ -8,7 +8,7 @@ Prototipo universitario de turismo inteligente para Honduras. Incluye React, Nod
 
 - Ocho destinos con fotos locales y atribución.
 - Planificación por presupuesto, duración e intereses, con fallback por reglas.
-- OpenRouter o Nous Research opcionales: el modelo seleccionado valida un destino y actividades permitidas; Node valida y compone el itinerario. Solo se etiqueta `llm` cuando existe respuesta real.
+- Dos modos de IA: el planificador conserva la selección estructurada y el fallback por reglas; el chat generativo envía el historial al LLM y devuelve texto natural contextualizado con el catálogo. Si el proveedor falla, el chat informa el error sin sustituirlo por respuestas por reglas.
 - Clima Open-Meteo con fecha y fuente.
 - Ocupación **simulada** de Copán mediante Wokwi, MQTT y PostgreSQL, tras habilitar y migrar el módulo IoT.
 - Ocho destinos con maquetas 3D y marcador Hiro, siete relieves geográficos y Altar M en Copán cuando está instalado el GLB. Pendiente la validación con cámara móvil física.
@@ -59,7 +59,7 @@ docker compose -f compose.yaml -f compose.openrouter-secret.yaml up -d --build a
 curl -fsS http://127.0.0.1:18084/api/capabilities
 ```
 
-El estado de configuración no confirma que OpenRouter tenga saldo o esté disponible; verifícalo con una recomendación real y su etiqueta de origen. Si no está configurado, TourIA continúa por reglas.
+El estado de configuración no confirma que OpenRouter tenga saldo o esté disponible; verifícalo con una recomendación real y su etiqueta de origen. Si no está configurado, el planificador continúa por reglas; el chat informa que la IA generativa no está disponible.
 
 Para cámara AR se requiere localhost o HTTPS en el navegador. El HTTP de la LAN solo sirve para comprobar la web; no basta para la cámara en un móvil. Los servicios externos clima, Wokwi, broker MQTT y OpenRouter requieren Internet.
 
@@ -88,6 +88,8 @@ El video de `/propuesta` se genera desde el código: tras cambiar el guion (`src
 No hace falta repetir toda la suite antes de cada demostración; priorizar el recorrido funcional. Resultados y capturas de la versión desplegada: [PRUEBAS_Y_EVIDENCIAS.md](docs/PRUEBAS_Y_EVIDENCIAS.md).
 
 ## Documentación y créditos
+
+- [Arquitectura tecnológica y bibliotecas: IA conversacional, WebAR, IoT e infraestructura](docs/ARQUITECTURA_TECNOLOGICA.md).
 
 - [Guías turísticas enriquecidas: ocho destinos y 33 atractivos](docs/GUIAS_TURISTICAS.md). En el portal, la fotografía, el nombre y **Ver destino** abren `/destinos/<slug>`; cada guía permite compartir su enlace.
 - Diagramas interactivos Archify: [flujo de funcionamiento](docs/diagramas/flujo-funcionamiento.html) y [arquitectura tecnológica](docs/diagramas/arquitectura-touria.html). Descarga los HTML para abrirlos sin conexión; la vista HTML de GitHub muestra su código. [Uso y fuentes editables](docs/diagramas/README.md).

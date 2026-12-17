@@ -2,7 +2,7 @@
 
 ## Resumen ejecutivo y pitch
 
-TourIA Honduras es un prototipo universitario para explorar ocho destinos y elegir una experiencia según intereses, presupuesto y duración. Reúne un catálogo turístico, clima consultado, recomendaciones mediante IA local y ocupación simulada de Copán. La exploración 3D y AR introduce elementos del patrimonio y del paisaje mediante maquetas conceptuales interactivas.
+TourIA Honduras es un prototipo universitario para explorar ocho destinos y elegir una experiencia según intereses, presupuesto y duración. Reúne un catálogo turístico, clima consultado, recomendaciones mediante IA generativa de OpenRouter cuando esté configurada y ocupación simulada de Copán. La exploración 3D y AR introduce elementos del patrimonio y del paisaje mediante maquetas conceptuales interactivas.
 
 **Problema:** la información para organizar una escapada está dispersa; comparar destinos y condiciones exige consultar varias fuentes. **Público prioritario:** turistas nacionales de 20–40 años de San Pedro Sula, Tegucigalpa y La Ceiba, segmento propuesto en el avance de marketing. Esta segmentación es una hipótesis, no un resultado de entrevistas.
 
@@ -19,7 +19,7 @@ TourIA Honduras es un prototipo universitario para explorar ocho destinos y eleg
 | MQTT | Transporte real con broker público; dispositivos y aforo simulados, origen sin autenticar |
 | ESP32 | Microcontrolador simulado en Wokwi; programa y circuito incluidos en `iot/wokwi/` |
 | Planificador | Filtra por categoría, presupuesto y días; identifica alternativas incompatibles |
-| Asistente | Ollama ejecuta un modelo real; genera selección y orden de actividades como JSON validado. El servidor compone el texto con datos consultados |
+| Asistente | TourIA consulta OpenRouter directamente desde su API cuando tiene credenciales; la selección se valida contra el catálogo. Sin proveedor, aplica reglas explícitas. |
 | Reglas | Alternativa identificada ante indisponibilidad; las preguntas para completar preferencias también se etiquetan por reglas |
 | Clima | Consulta real Open-Meteo por backend, con fecha y fuente; puede no estar disponible |
 | 3D y AR | Seguimiento real del patrón Hiro; maquetas geométricas conceptuales, no escaneos de monumentos |
@@ -33,7 +33,7 @@ flowchart LR
   Web -->|HTTP /api| API[Node.js]
   API --> PG[(PostgreSQL 17)]
   API --> Clima[Open-Meteo]
-  API --> IA[Ollama local / Qwen]
+  API --> IA[OpenRouter externo / modelo configurado]
   ESP[ESP32 en Wokwi] -->|MQTT, datos simulados| Broker[test.mosquitto.org]
   Broker -->|suscripción| API
   Web --> AR[A-Frame + AR.js / Hiro]
@@ -47,12 +47,12 @@ flowchart LR
 | PostgreSQL / pg | Catálogo y trazabilidad temporal de mediciones; restricciones y consultas parametrizadas |
 | MQTT / mqtt.js | Recepción de eventos del piloto sin sondeo del microcontrolador |
 | ESP32 / Wokwi / PubSubClient | Demostración reproducible de entradas y salidas sin instalar sensores físicos |
-| Ollama / Qwen2.5 3B Instruct | Selección asistida por un modelo local existente; no necesita una clave API externa |
+| OpenRouter | Selección generativa por HTTPS con una clave propia de TourIA; el backend valida la salida y conserva fallback por reglas |
 | Open-Meteo | Contexto meteorológico consultado a demanda y almacenado temporalmente durante diez minutos |
 | A-Frame / AR.js / ARToolKit | Maquetas 3D y estimación de pose a partir del patrón visual Hiro |
 | Docker Compose / Nginx | Aísla frontend, API y PostgreSQL; publica únicamente el portal en loopback |
 
-OpenRouter es un proveedor alternativo preparado; no se requiere ni se activa para la demostración con Ollama. La interfaz principal y los créditos están en React; los visores especializados se ejecutan en páginas HTML de A-Frame. No se afirma que estos visores sean componentes React.
+La integración de OpenRouter es independiente de IDP; no se utilizan sus servicios, credenciales ni datos. Su ejecución real requiere clave y modelo configurados en TourIA. La interfaz principal y los créditos están en React; los visores especializados se ejecutan en páginas HTML de A-Frame. No se afirma que estos visores sean componentes React.
 
 ## Modelo de datos
 
@@ -112,6 +112,6 @@ La rúbrica permite datos sintéticos identificados. No obliga a añadir reserva
 
 ## Apoyo de IA y autoría
 
-Se utilizó asistencia de IA para implementar, revisar y documentar el código de este cierre. Ollama tiene además una función dentro del producto. El equipo debe revisar y comprender los cambios, adaptar el pitch y poder explicar las decisiones durante la defensa. No se inventa evidencia retrospectiva del uso de IA en la fase de ideación.
+Se utilizó asistencia de IA para implementar, revisar y documentar el código de este cierre. OpenRouter es el proveedor opcional del producto; las pruebas de Ollama documentadas anteriormente pertenecen a otro entorno, no al despliegue objetivo de TourIA. El equipo debe revisar y comprender los cambios, adaptar el pitch y poder explicar las decisiones durante la defensa. No se inventa evidencia retrospectiva del uso de IA en la fase de ideación.
 
 Las fuentes y licencias se detallan en [LICENCIAS.md](LICENCIAS.md). Ejecución en [README](../README.md), demostración en [DEMO_DAY.md](DEMO_DAY.md) y resultados verificables en [PRUEBAS_Y_EVIDENCIAS.md](PRUEBAS_Y_EVIDENCIAS.md).

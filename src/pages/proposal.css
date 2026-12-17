@@ -285,6 +285,44 @@
 @media(max-width:1020px){.pMessages,.pChannels{grid-template-columns:1fr 1fr}.pMessages li:last-child{grid-column:1/-1}.pChannelsHead{flex-direction:column;align-items:start;gap:12px}}
 @media(max-width:640px){.pMessages,.pChannels{grid-template-columns:1fr}.pMessages li{padding:24px 22px}.pChannelsHead{margin-top:60px}.pChannels li{padding:22px 20px}}
 
+/* Acciones, embudo y coherencia */
+.pCalendar{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.pCalendar>li{display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--line);border-radius:16px;background:#fff}
+.pCalendar header{padding:18px 20px;background:var(--sand)}
+.pCalendar header span{font-size:.64rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#9a6c3c}
+.pCalendar header h3{margin-top:4px;font-family:'Playfair Display',Georgia,serif;font-size:1.35rem}
+.pCalendar ul{list-style:none;margin:0;padding:0 20px}
+.pCalendar ul li{padding:16px 0;border-top:1px solid #eeeee4}
+.pCalendar ul li:first-child{border-top:0}
+.pPieceMeta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:.7rem;color:var(--muted)}
+.pPieceMeta b{padding:3px 8px;border-radius:6px;background:#e1ecdf;color:#2b5d45;font-size:.66rem;letter-spacing:.04em}
+.pCalendar h4{margin:10px 0 4px;font-size:.95rem}
+.pCalendar ul p{font-size:.82rem;line-height:1.55;color:var(--muted)}
+.pFunnel{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;counter-reset:etapa}
+.pFunnel li{position:relative;display:flex;flex-direction:column;padding:22px 20px;border:1px solid var(--line);border-radius:16px;background:#fff}
+.pFunnel li:not(:last-child)::after{content:'→';position:absolute;top:24px;right:-12px;z-index:1;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--cream);color:#b9804c;font-weight:800}
+.pFunnel li.is-main{border-color:var(--forest);background:var(--forest);color:#f4f2e6;box-shadow:0 18px 36px rgba(32,89,69,.25)}
+.pFunnelStep{font-family:'Playfair Display',Georgia,serif;font-size:1.6rem;line-height:1;color:#c58b4d}
+.pFunnel h4{margin-top:10px;font-family:'Playfair Display',Georgia,serif;font-size:1.25rem}
+.pFunnel .pFunnelWhere{margin-top:4px;font-size:.78rem;color:var(--muted)}
+.pFunnel .pFunnelAction,.pFunnel .pFunnelMetric{margin-top:14px;font-size:.84rem;line-height:1.5}
+.pFunnelAction span,.pFunnelMetric span{display:block;margin-bottom:3px;font-size:.6rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#9a6c3c}
+.pFunnel li.is-main .pFunnelWhere{color:#c9dacd}
+.pFunnel li.is-main .pFunnelStep,.pFunnel li.is-main p>span{color:var(--gold2)}
+.pFunnelBadge{align-self:flex-start;margin-top:16px;padding:5px 10px;border-radius:999px;background:var(--gold);font-size:.66rem;font-weight:800;color:#183a2f}
+.proposal .pFunnelNote{margin-top:18px;font-size:.86rem;line-height:1.7;color:var(--muted)}
+.pFunnelNote b{color:var(--ink)}
+.pCoherenceScroll{position:relative;overflow-x:auto;border:1px solid var(--line);border-radius:18px;background:#fff}
+.pCoherenceScroll:focus-visible{outline:3px solid #e0a84c;outline-offset:3px}
+.pCoherence table{width:100%;min-width:760px;border-collapse:collapse;font-size:.86rem}
+.pCoherence th,.pCoherence td{padding:16px 22px;border-top:1px solid #eeeee4;text-align:left;vertical-align:top;line-height:1.55}
+.pCoherence thead th{border-top:0;background:var(--sand);font-size:.66rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#6b5a3e}
+.pCoherence th[scope=row]{width:30%;font-family:'Playfair Display',Georgia,serif;font-size:1rem;font-style:italic;color:#7a5530}
+.pCoherence td{color:#3f5549}
+@media(max-width:1100px){.pFunnel{grid-template-columns:repeat(3,minmax(0,1fr))}.pFunnel li:not(:last-child)::after{display:none}}
+@media(max-width:1020px){.pCalendar{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.pCalendar,.pFunnel{grid-template-columns:1fr}}
+
 /* Pie */
 .pFooter a{color:#e8c48a;text-decoration:underline;text-underline-offset:4px;line-height:2}
 .pFooter a:hover{color:#f3d6a4}

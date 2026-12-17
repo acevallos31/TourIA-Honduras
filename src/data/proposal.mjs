@@ -9,6 +9,7 @@ export const secciones = [
   {id: 'mercado', label: 'Mercado'},
   {id: 'posicionamiento', label: 'Posicionamiento'},
   {id: 'marketing', label: 'Marketing'},
+  {id: 'acciones', label: 'Acciones'},
 ];
 
 export const problemas = [
@@ -157,6 +158,39 @@ export const canales = [
   {icono: '⌂', nombre: 'Portal web', rol: 'Conversión',
     justificacion: 'Todas las piezas dirigen aquí: es donde el interés se convierte en una recomendación generada.',
     formatos: 'landing, planificador, asistente y fichas de destino.', cta: 'Generar recomendaciones'},
+];
+
+export const planContenidos = [
+  {semana: 'Semana 1', tema: 'Descubre', piezas: [
+    {formato: 'Carrusel', canal: 'Instagram · Facebook', titulo: 'Destino de la semana', texto: 'Fotografía acreditada, tres datos clave y enlace al portal.'},
+    {formato: 'Reel', canal: 'TikTok · Reels', titulo: 'Planifica en 30 segundos', texto: 'Cultura, L 2,000 y dos días: así recomienda TourIA.'},
+  ]},
+  {semana: 'Semana 2', tema: 'Compara', piezas: [
+    {formato: 'Historias', canal: 'Instagram', titulo: '¿Qué cabe en tu presupuesto?', texto: 'Encuesta interactiva que enlaza con el planificador.'},
+    {formato: 'Publicación', canal: 'Grupos de Facebook', titulo: 'Ruta para el próximo feriado', texto: 'Recomendación del asistente con su origen identificado.'},
+  ]},
+  {semana: 'Semana 3', tema: 'Explora', piezas: [
+    {formato: 'Reto', canal: 'Instagram · TikTok', titulo: 'Reto RA TourIA', texto: 'Abre el marcador Hiro y comparte tu captura de la maqueta 3D.'},
+    {formato: 'Demostración', canal: 'Comunidad universitaria', titulo: 'Stand con código QR', texto: 'Prueba en vivo del planificador y de la realidad aumentada.'},
+  ]},
+  {semana: 'Semana 4', tema: 'Decide', piezas: [
+    {formato: 'Carrusel', canal: 'Instagram · Facebook', titulo: 'Datos con fuente', texto: 'Cómo TourIA muestra el clima, su fecha y los costos orientativos.'},
+    {formato: 'Mensaje', canal: 'WhatsApp', titulo: 'Comparte tu escapada', texto: 'Texto breve con el enlace del portal para el grupo de viaje.'},
+  ]},
+];
+
+export const embudo = [
+  {etapa: 'Descubrir', donde: 'Redes sociales y campus', accion: 'Ver una pieza y visitar el portal', metrica: 'Visitas al portal'},
+  {etapa: 'Explorar', donde: 'Catálogo de destinos', accion: 'Abrir la ficha de un destino', metrica: 'Fichas abiertas'},
+  {etapa: 'Probar', donde: 'Planificador y asistente', accion: 'Generar una recomendación', metrica: 'Recomendaciones completadas', principal: true},
+  {etapa: 'Vivir', donde: 'Vista 3D y cámara RA', accion: 'Explorar una maqueta', metrica: 'Aperturas del visor RA'},
+  {etapa: 'Conectar', donde: 'Formulario y WhatsApp', accion: 'Solicitar información o compartir', metrica: 'Solicitudes recibidas'},
+];
+
+export const coherencia = [
+  {mensaje: 'Descubre Honduras a tu manera.', portal: 'Portada y catálogo de destinos', identidad: 'Fotografías reales y titulares en Playfair', canal: 'Instagram y Facebook'},
+  {mensaje: 'Compara destinos según tu presupuesto y tus días.', portal: 'Planificador y asistente TourIA', identidad: 'Botón dorado «Planear mi aventura»', canal: 'TikTok, Reels y grupos'},
+  {mensaje: 'Explora antes de viajar.', portal: 'Vista 3D y cámara de realidad aumentada', identidad: 'Sello ✺ y paleta verde y dorada', canal: 'Comunidad universitaria'},
 ];
 
 export const pasos = [

@@ -19,5 +19,5 @@ export function PlanConditions({data=[]}) {
  </div>)}</div>;
 }
 export function GenerationLabel({result}) {
- return <span className={`generationBadge ${result.origen==='llm'?'generated':''}`}>{result.origen==='llm'?`IA generativa · ${result.proveedor==='ollama'?'Ollama local':result.proveedor||'API'}${result.modelo?' / '+result.modelo:''}`:'Respuesta por reglas'}</span>;
+ return <span className={`generationBadge ${result.origen==='llm'?'generated':''}`}>{result.origen==='llm'?`IA generativa · ${result.proveedor==='nous'?'Nous Research':result.proveedor==='openrouter'?'OpenRouter':result.proveedor||'API'}${result.modelo?' / '+result.modelo:''}`:'Respuesta por reglas'}</span>;
 }

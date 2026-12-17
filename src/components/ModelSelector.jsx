@@ -30,7 +30,7 @@ export default function ModelSelector({ value, onChange }) {
   {catalog&&<div className="modelPickerControls">
    <label>Buscar modelo<input value={search} onChange={event=>setSearch(event.target.value)} maxLength="80" placeholder="Nombre o proveedor"/></label>
    <label>Modelo disponible<select value={value} onChange={event=>onChange(event.target.value)} disabled={!catalog.configurada}>
-    <option value="">Automatico (mejor opcion permitida)</option>
+    <option value="">Automatico (primer modelo autorizado)</option>
     {selected&&!items.some(item=>item.id===selected.id)&&<option value={selected.id}>{selected.name}</option>}
     {items.map(item=><option key={item.id} value={item.id} disabled={!item.allowed}>
      {item.name} · {item.free?'Gratis':item.allowed?'Pago habilitado':'Pago no habilitado'}

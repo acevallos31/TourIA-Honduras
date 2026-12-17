@@ -25,9 +25,8 @@ const migration = { name: '001_iot.sql', sha256: 'a'.repeat(64), sql: 'SQL_SIMUL
 
 test('Migración prepara plan real con checksum sin abrir PostgreSQL', async () => {
   const plan = await planMigrations();
-  assert.equal(plan.length, 1);
-  assert.equal(plan[0].name, '001_iot.sql');
-  assert.match(plan[0].sha256, /^[a-f0-9]{64}$/);
+  assert.deepEqual(plan.map(m => m.name), ['001_iot.sql', '002_contacto.sql']);
+  for (const migration of plan) assert.match(migration.sha256, /^[a-f0-9]{64}$/);
   const command = spawnSync(process.execPath, ['server/migrate.mjs', '--plan'], {
     encoding: 'utf8', env: { ...process.env, PGHOST: '127.0.0.1', PGPORT: '1' },
   });

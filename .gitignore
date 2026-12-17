@@ -15,3 +15,5 @@ tmp/
 .ollama/
 *.pdf
 !public/ar/assets/marcador-hiro-a4.pdf
+docs/diagramas/*.delivery.json
+docs/diagramas/*.delivery-pending.json

@@ -1,0 +1,495 @@
+{
+  "copan-escalinata": {
+    "destination": "Escalinata Jeroglífica",
+    "alt": "Escalinata Jeroglífica del parque arqueológico de Copán.",
+    "position": "50% 50%",
+    "author": "HJPD",
+    "title": "Copan HG-Treppe.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Copan_HG-Treppe.jpg",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0e/Copan_HG-Treppe.jpg",
+    "downloadedFrom": "https://upload.wikimedia.org/wikipedia/commons/0/0e/Copan_HG-Treppe.jpg",
+    "downloadedSha256": "0292903f10b01cc80f593e5ed1f70dc5df0580072287ecda5c14f0fda2baa7ff",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "accessedAt": "2026-12-17",
+    "changes": "Orientación normalizada, redimensión y compresión WebP. Recorte de presentación mediante CSS; sin alteración del contenido.",
+    "small": {
+      "src": "/images/attractions/copan-escalinata-480.webp",
+      "width": 480,
+      "height": 731,
+      "bytes": 91062,
+      "sha256": "a8435d5249384a9cb5e5537e5f746aa78b7454899b3bced694f6c4f5eb11f597"
+    },
+    "large": {
+      "src": "/images/attractions/copan-escalinata-960.webp",
+      "width": 960,
+      "height": 1463,
+      "bytes": 263426,
+      "sha256": "c39280ddae42000377b771898ba9e6cb80e8d35a93e2120f7cdb87fa7027e404"
+    }
+  },
+  "copan-plaza": {
+    "destination": "Gran Plaza y estelas",
+    "alt": "Estelas y plaza del sitio maya de Copán.",
+    "position": "50% 50%",
+    "author": "HJPD",
+    "title": "Copan Stelenhof1.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Copan_Stelenhof1.jpg",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/21/Copan_Stelenhof1.jpg",
+    "downloadedFrom": "https://upload.wikimedia.org/wikipedia/commons/2/21/Copan_Stelenhof1.jpg",
+    "downloadedSha256": "0de50cd6a96fdcc0e419884ac3c65608f968fc8fa58df368cfab76aebd1932d8",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "accessedAt": "2026-12-17",
+    "changes": "Orientación normalizada, redimensión y compresión WebP. Recorte de presentación mediante CSS; sin alteración del contenido.",
+    "small": {
+      "src": "/images/attractions/copan-plaza-480.webp",
+      "width": 480,
+      "height": 311,
+      "bytes": 39710,
+      "sha256": "fde4cb1a402ec15831624fab73b38cb359356b5c96e4a8d2638e14a5ba0e4889"
+    },
+    "large": {
+      "src": "/images/attractions/copan-plaza-960.webp",
+      "width": 960,
+      "height": 622,
+      "bytes": 161058,
+      "sha256": "4aa4468129a74f55610a7619f7a1d16bb665fe651648c96e0352e005bf571c87"
+    }
+  },
+  "copan-pelota": {
+    "destination": "Juego de pelota",
+    "alt": "Juego de pelota de Copán en una fotografía histórica de 1980.",
+    "position": "50% 50%",
+    "author": "Gerd Eichmann",
+    "title": "Copan-02-Ballspielplatz-1980-gje.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Copan-02-Ballspielplatz-1980-gje.jpg",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/19/Copan-02-Ballspielplatz-1980-gje.jpg",
+    "downloadedFrom": "https://upload.wikimedia.org/wikipedia/commons/1/19/Copan-02-Ballspielplatz-1980-gje.jpg",
+    "downloadedSha256": "35d6406ba19bd7200dbe95e9f0a443f3847c47467e6a29e57eb1359589fd18ef",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "accessedAt": "2026-12-17",
+    "changes": "Orientación normalizada, redimensión y compresión WebP. Recorte de presentación mediante CSS; sin alteración del contenido.",
+    "small": {
+      "src": "/images/attractions/copan-pelota-480.webp",
+      "width": 480,
+      "height": 319,
+      "bytes": 34850,
+      "sha256": "8bb9acba048c5259303fc1e7d2e361dd2d66b2d29cf1db8f3fa7b765d2fe8d62"
+    },
+    "large": {
+      "src": "/images/attractions/copan-pelota-960.webp",
+      "width": 960,
+      "height": 637,
+      "bytes": 108910,
+      "sha256": "00f74ad2de749e0f17e1e76b9e341d70e38d073797f63de3a10ce327ff1204cf"
+    }
+  },
+  "copan-museo": {
+    "destination": "Museo de Escultura Maya",
+    "alt": "Detalle de la reproducción del templo Rosalila en el Museo de Escultura de Copán.",
+    "position": "50% 50%",
+    "author": "talk2winik",
+    "title": "CPN Rosalila 01.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:CPN_Rosalila_01.jpg",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c5/CPN_Rosalila_01.jpg",
+    "downloadedFrom": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/CPN_Rosalila_01.jpg/960px-CPN_Rosalila_01.jpg",
+    "downloadedSha256": "9c64066475842425f556694ff48a4a725626ce73699042e93e12cfe955512ef7",
+    "license": "Dominio público",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "accessedAt": "2026-12-17",
+    "changes": "Orientación normalizada, redimensión y compresión WebP. Recorte de presentación mediante CSS; sin alteración del contenido.",
+    "small": {
+      "src": "/images/attractions/copan-museo-480.webp",
+      "width": 480,
+      "height": 294,
+      "bytes": 32104,
+      "sha256": "3214e2e6d1c32e73da5ef76a11a27bcc161a0a3d5fa1fc151d4006683068a176"
+    },
+    "large": {
+      "src": "/images/attractions/copan-museo-960.webp",
+      "width": 960,
+      "height": 588,
+      "bytes": 117780,
+      "sha256": "502629d5c0730b7e7c333ec2d3d5d1bf9c07f00f99b1637cd26d2137cb151fed"
+    }
+  },
+  "roatan-gumbalimba": {
+    "destination": "Parque Gumbalimba",
+    "alt": "Puente colgante entre la vegetación del Parque Gumbalimba, Roatán.",
+    "position": "50% 50%",
+    "author": "Larry D. Moore",
+    "title": "Suspension Bridge Gumbalimba Park Honduras 2025.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Suspension_Bridge_Gumbalimba_Park_Honduras_2025.jpg",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/87/Suspension_Bridge_Gumbalimba_Park_Honduras_2025.jpg",
+    "downloadedFrom": "https://upload.wikimedia.org/wikipedia/commons/8/87/Suspension_Bridge_Gumbalimba_Park_Honduras_2025.jpg",
+    "downloadedSha256": "a6257eb163ee260b6be97a57ceb02910729fb10ec432755e7829b791c9d8d6c4",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "accessedAt": "2026-12-17",
+    "changes": "Orientación normalizada, redimensión y compresión WebP. Recorte de presentación mediante CSS; sin alteración del contenido.",
+    "small": {
+      "src": "/images/attractions/roatan-gumbalimba-480.webp",
+      "width": 480,
+      "height": 270,
+      "bytes": 39922,
+      "sha256": "3c1c29fe6c820b6c94229b34b25c4468aa0b19626fe876ed30ae58cfa7f37664"
+    },
+    "large": {
+      "src": "/images/attractions/roatan-gumbalimba-960.webp",
+      "width": 960,
+      "height": 540,
+      "bytes": 139232,
+      "sha256": "4a6b84c6714059fc95f575738bc4ce0a511bf860357d2456cc76cd0dbc76c547"
+    }
+  },
+  "roatan-half-moon": {
+    "destination": "West End y Half Moon Bay",
+    "alt": "Playa y bahía de Half Moon Bay en West End, Roatán.",
+    "position": "50% 50%",
+    "author": "rh43",
+    "title": "Half Moon Bay, West End, Honduras - panoramio.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Half_Moon_Bay,_West_End,_Honduras_-_panoramio.jpg",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Half_Moon_Bay%2C_West_End%2C_Honduras_-_panoramio.jpg",
+    "downloadedFrom": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Half_Moon_Bay%2C_West_End%2C_Honduras_-_panoramio.jpg",
+    "downloadedSha256": "b1fb0ee6edac64765633696b335a1126196353467bc9720fc83aa798502bbd33",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "accessedAt": "2026-12-17",
+    "changes": "Orientación normalizada, redimensión y compresión WebP. Recorte de presentación mediante CSS; sin alteración del contenido.",
+    "small": {
+      "src": "/images/attractions/roatan-half-moon-480.webp",
+      "width": 480,
+      "height": 320,
+      "bytes": 24290,
+      "sha256": "f4cc469da7613fc52e27841f60ee156c4917b3bec9b4e1f7757e63e104caf2df"
+    },
+    "large": {
+      "src": "/images/attractions/roatan-half-moon-960.webp",
+      "width": 960,
+      "height": 640,
+      "bytes": 99076,
+      "sha256": "b83265114df0aac3aa29cdc60d9ed78acb199a8abc302f434ea0ede68178c383"
+    }
+  },
+  "yojoa-naranjos": {
+    "destination": "Parque Ecoarqueológico Los Naranjos",
+    "alt": "Paisaje y montículo cubierto de vegetación en el sitio arqueológico Los Naranjos.",
+    "position": "50% 50%",
+    "author": "Dr. Samuel Kirkland Lothrop",
+    "title": "Los Naranjos pyramid Honduras.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Los_Naranjos_pyramid_Honduras.jpg",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Los_Naranjos_pyramid_Honduras.jpg",
+    "downloadedFrom": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Los_Naranjos_pyramid_Honduras.jpg",
+    "downloadedSha256": "c37db24305d56ef3ae6a6c7a9f28c9fd4a837969b85cc5d0313480112c6d8f83",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "accessedAt": "2026-12-17",
+    "changes": "Orientación normalizada, redimensión y compresión WebP. Recorte de presentación mediante CSS; sin alteración del contenido.",
+    "small": {
+      "src": "/images/attractions/yojoa-naranjos-480.webp",
+      "width": 480,
+      "height": 333,
+      "bytes": 18300,
+      "sha256": "f8f725ddf5a2ba56e191d89eacf2ff84c403f21fe8d1834e4dc6fcb1420bde49"
+    },
+    "large": {
+      "src": "/images/attractions/yojoa-naranjos-500.webp",
+      "width": 500,
+      "height": 347,
+      "bytes": 19654,
+      "sha256": "4e6020606830ecceba55d4509b651cdff41c2d619a75753946d830a147bd188a"
+    }
+  },
+  "yojoa-pulhapanzak": {
+    "destination": "Cataratas de Pulhapanzak",
+    "alt": "Caída de agua de las cataratas de Pulhapanzak, Honduras.",
+    "position": "50% 50%",
+    "author": "Apoxyomenus",
+    "title": "Cataratas de Pulhapanzak.JPG",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cataratas_de_Pulhapanzak.JPG",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Cataratas_de_Pulhapanzak.JPG",
+    "downloadedFrom": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Cataratas_de_Pulhapanzak.JPG",
+    "downloadedSha256": "b704616dda9299291363fcd44504471ee07611309d5efb06c9e3c0c0d0f16f84",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "accessedAt": "2026-12-17",
+    "changes": "Orientación normalizada, redimensión y compresión WebP. Recorte de presentación mediante CSS; sin alteración del contenido.",
+    "small": {
+      "src": "/images/attractions/yojoa-pulhapanzak-480.webp",
+      "width": 480,
+      "height": 571,
+      "bytes": 63738,
+      "sha256": "ee151622dbc52018962944dd0ef2c36da14017ca09c31ec05119ba1b7163a8a7"
+    },
+    "large": {
+      "src": "/images/attractions/yojoa-pulhapanzak-960.webp",
+      "width": 960,
+      "height": 1142,
+      "bytes": 207418,
+      "sha256": "51d3fc2f5096bc55142368960db535cfde432a407264c7f5e9e9cff84f16e23d"
+    }
+  },
+  "omoa-playa": {
+    "destination": "Playa de Omoa",
+    "alt": "Bahía y frente costero de Omoa.",
+    "position": "50% 50%",
+    "author": "amanderson2",
+    "title": "Omoa Honduras - La Bahia.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Omoa_Honduras_-_La_Bahia.jpg",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Omoa_Honduras_-_La_Bahia.jpg",
+    "downloadedFrom": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Omoa_Honduras_-_La_Bahia.jpg",
+    "downloadedSha256": "a821ef6db310d33a8752a2bf42b11744e70607a2b1de7d5da241ae381594f162",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "accessedAt": "2026-12-17",
+    "changes": "Orientación normalizada, redimensión y compresión WebP. Recorte de presentación mediante CSS; sin alteración del contenido.",
+    "small": {
+      "src": "/images/attractions/omoa-playa-480.webp",
+      "width": 480,
+      "height": 317,
+      "bytes": 21260,
+      "sha256": "0db4c889b1bad82bbf83e0c8a71f377fb55c52583bc6278fb38ede6efeb6bcc5"
+    },
+    "large": {
+      "src": "/images/attractions/omoa-playa-800.webp",
+      "width": 800,
+      "height": 529,
+      "bytes": 42676,
+      "sha256": "85893af3401a6a427af7acd128e1ef6100e4745a77732c4fc6c7081f5977a5ec"
+    }
+  },
+  "pico-cangrejal": {
+    "destination": "Cuenca del río Cangrejal",
+    "alt": "Agua y rocas del río Cangrejal, cerca de La Ceiba.",
+    "position": "50% 50%",
+    "author": "JMigdonio",
+    "title": "Rio Cangrejal.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rio_Cangrejal.jpg",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Rio_Cangrejal.jpg",
+    "downloadedFrom": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Rio_Cangrejal.jpg",
+    "downloadedSha256": "f0da20a6d50358642f57408d7d2c5ae48fde02be156bc74b0a552de6f3638164",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "accessedAt": "2026-12-17",
+    "changes": "Orientación normalizada, redimensión y compresión WebP. Recorte de presentación mediante CSS; sin alteración del contenido.",
+    "small": {
+      "src": "/images/attractions/pico-cangrejal-480.webp",
+      "width": 480,
+      "height": 307,
+      "bytes": 31458,
+      "sha256": "ee4e3d232898b70820ce833c1eeb1540c1851cdc972cbe4e34b9fe207f360156"
+    },
+    "large": {
+      "src": "/images/attractions/pico-cangrejal-960.webp",
+      "width": 960,
+      "height": 615,
+      "bytes": 122518,
+      "sha256": "18f67156b3602cedf6a6b9218f526eef74599e85acffaa2e67ddac0291af856c"
+    }
+  },
+  "comayagua-plaza": {
+    "destination": "Plaza Central León Alvarado",
+    "alt": "Fuente y árboles de la Plaza Central de Comayagua.",
+    "position": "50% 50%",
+    "author": "PhotographerJ.Betancourt",
+    "title": "PlazaCentralComayagua.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:PlazaCentralComayagua.jpg",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/82/PlazaCentralComayagua.jpg",
+    "downloadedFrom": "https://upload.wikimedia.org/wikipedia/commons/8/82/PlazaCentralComayagua.jpg",
+    "downloadedSha256": "bf42d256e69d2fa14afed9c302a51feb305c153ebc29cc8eb9b6407b2e53668a",
+    "license": "CC BY 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+    "accessedAt": "2026-12-17",
+    "changes": "Orientación normalizada, redimensión y compresión WebP. Recorte de presentación mediante CSS; sin alteración del contenido.",
+    "small": {
+      "src": "/images/attractions/comayagua-plaza-480.webp",
+      "width": 480,
+      "height": 325,
+      "bytes": 48868,
+      "sha256": "b584ddb18736b75f4d5ac62444c80de362d84502b723b4fe546fbacad7b7d3c3"
+    },
+    "large": {
+      "src": "/images/attractions/comayagua-plaza-630.webp",
+      "width": 630,
+      "height": 426,
+      "bytes": 86492,
+      "sha256": "c285f4f59edbce71fad0c00ed185d3cf0c39358c3e07cda4ab08c4d5535a24c4"
+    }
+  },
+  "comayagua-museo": {
+    "destination": "Museo de Arqueología de Comayagua",
+    "alt": "Fachada del Museo de Comayagua.",
+    "position": "50% 50%",
+    "author": "Luis Alfredo Romero",
+    "title": "Comayagua Museum building.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Comayagua_Museum_building.jpg",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Comayagua_Museum_building.jpg",
+    "downloadedFrom": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Comayagua_Museum_building.jpg/960px-Comayagua_Museum_building.jpg",
+    "downloadedSha256": "c71085e0da0143d1a2de5b1140d680561d456d1fb464528d58cb70aea9125190",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "accessedAt": "2026-12-17",
+    "changes": "Orientación normalizada, redimensión y compresión WebP. Recorte de presentación mediante CSS; sin alteración del contenido.",
+    "small": {
+      "src": "/images/attractions/comayagua-museo-480.webp",
+      "width": 480,
+      "height": 360,
+      "bytes": 20490,
+      "sha256": "fbee73df4c4638ffdaccd20ec3a7611effe4ff5d820cf9a605ce69031db47803"
+    },
+    "large": {
+      "src": "/images/attractions/comayagua-museo-960.webp",
+      "width": 960,
+      "height": 720,
+      "bytes": 81666,
+      "sha256": "9ad25b7994f3b2094562c1e20a91d822fa18b6074df0d3b8b24b9db4caec94c9"
+    }
+  },
+  "comayagua-merced": {
+    "destination": "Iglesia de La Merced",
+    "alt": "Fachada de la Iglesia de La Merced en Comayagua.",
+    "position": "50% 50%",
+    "author": "Luis Alfredo Romero",
+    "title": "La Merced Church Comayagua Honduras.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:La_Merced_Church_Comayagua_Honduras.jpg",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6d/La_Merced_Church_Comayagua_Honduras.jpg",
+    "downloadedFrom": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/La_Merced_Church_Comayagua_Honduras.jpg/960px-La_Merced_Church_Comayagua_Honduras.jpg",
+    "downloadedSha256": "468f54190cd47c26871fe63103581ffba902195573a1807954a19eae5f96abfc",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "accessedAt": "2026-12-17",
+    "changes": "Orientación normalizada, redimensión y compresión WebP. Recorte de presentación mediante CSS; sin alteración del contenido.",
+    "small": {
+      "src": "/images/attractions/comayagua-merced-480.webp",
+      "width": 480,
+      "height": 360,
+      "bytes": 23608,
+      "sha256": "6364523770326243c6cce06eefea8491ea180cfb4c71b4121efaba094b57bc15"
+    },
+    "large": {
+      "src": "/images/attractions/comayagua-merced-960.webp",
+      "width": 960,
+      "height": 720,
+      "bytes": 94208,
+      "sha256": "88a72a7f66f752225436dab469396f38414369c83df5b8d79962e54e56e51a69"
+    }
+  },
+  "comayagua-caxa": {
+    "destination": "Caxa Real",
+    "alt": "Patio interior y corredores del edificio colonial Caxa Real de Comayagua.",
+    "position": "50% 50%",
+    "author": "Luis Alfredo Romero",
+    "title": "Caxa Real de Honduras en Comayagua.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Caxa_Real_de_Honduras_en_Comayagua.jpg",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Caxa_Real_de_Honduras_en_Comayagua.jpg",
+    "downloadedFrom": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Caxa_Real_de_Honduras_en_Comayagua.jpg/960px-Caxa_Real_de_Honduras_en_Comayagua.jpg",
+    "downloadedSha256": "02495922c5a43a5a995371d03236e90b1b387e22f5256a9408dcc34bfea0ee3e",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "accessedAt": "2026-12-17",
+    "changes": "Orientación normalizada, redimensión y compresión WebP. Recorte de presentación mediante CSS; sin alteración del contenido.",
+    "small": {
+      "src": "/images/attractions/comayagua-caxa-480.webp",
+      "width": 480,
+      "height": 320,
+      "bytes": 40646,
+      "sha256": "f7dbed138bf79559953551bc74ace82426cf29336cf978b39e191d6d11bfdb57"
+    },
+    "large": {
+      "src": "/images/attractions/comayagua-caxa-960.webp",
+      "width": 960,
+      "height": 640,
+      "bytes": 171470,
+      "sha256": "2315b3b69dbf2bb9a225c12affa0712e588d247e57ed10e362f52643b8ddd4a0"
+    }
+  },
+  "tela-lancetilla": {
+    "destination": "Jardín Botánico Lancetilla",
+    "alt": "Vegetación y sendero del Jardín Botánico Lancetilla, Tela.",
+    "position": "50% 50%",
+    "author": "Olmantorres20",
+    "title": "Fotografía Jardín Botánico Lancetilla tela Atlántida derechos reservados Olman Torres.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fotograf%C3%ADa_Jard%C3%ADn_Bot%C3%A1nico_Lancetilla_tela_Atl%C3%A1ntida_derechos_reservados_Olman_Torres.jpg",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/68/Fotograf%C3%ADa_Jard%C3%ADn_Bot%C3%A1nico_Lancetilla_tela_Atl%C3%A1ntida_derechos_reservados_Olman_Torres.jpg",
+    "downloadedFrom": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Fotograf%C3%ADa_Jard%C3%ADn_Bot%C3%A1nico_Lancetilla_tela_Atl%C3%A1ntida_derechos_reservados_Olman_Torres.jpg/960px-Fotograf%C3%ADa_Jard%C3%ADn_Bot%C3%A1nico_Lancetilla_tela_Atl%C3%A1ntida_derechos_reservados_Olman_Torres.jpg",
+    "downloadedSha256": "b25037abfe7bc130316e71914a8fb4e77443f232f83aa65b77d0e2bcfab532c3",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "accessedAt": "2026-12-17",
+    "changes": "Orientación normalizada, redimensión y compresión WebP. Recorte de presentación mediante CSS; sin alteración del contenido.",
+    "small": {
+      "src": "/images/attractions/tela-lancetilla-480.webp",
+      "width": 480,
+      "height": 320,
+      "bytes": 39284,
+      "sha256": "9e04177f478fb5616a0eec8b96786e5ffc535c8ea077b1d54b5139a4a433c43f"
+    },
+    "large": {
+      "src": "/images/attractions/tela-lancetilla-960.webp",
+      "width": 960,
+      "height": 640,
+      "bytes": 115658,
+      "sha256": "b865f865c1e2ba06e87e7cf62dbf6bdddba3ccc2dabda66aee517192840f949a"
+    }
+  },
+  "gracias-celaque": {
+    "destination": "Parque Nacional Montaña de Celaque",
+    "alt": "Bosque y montaña del Parque Nacional Montaña de Celaque.",
+    "position": "50% 50%",
+    "author": "JMRAFFi",
+    "title": "Celaque Parque.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Celaque_Parque.jpg",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ee/Celaque_Parque.jpg",
+    "downloadedFrom": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Celaque_Parque.jpg/960px-Celaque_Parque.jpg",
+    "downloadedSha256": "8d37ba1b0d77d02c0c40f54185b4e974372b25e4e5388128b1183c30601a8e44",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "accessedAt": "2026-12-17",
+    "changes": "Orientación normalizada, redimensión y compresión WebP. Recorte de presentación mediante CSS; sin alteración del contenido.",
+    "small": {
+      "src": "/images/attractions/gracias-celaque-480.webp",
+      "width": 480,
+      "height": 320,
+      "bytes": 51168,
+      "sha256": "7881d99b514edd2bc38a0d65c2a20006127b97bad3f261841a61466070d4e2bc"
+    },
+    "large": {
+      "src": "/images/attractions/gracias-celaque-960.webp",
+      "width": 960,
+      "height": 640,
+      "bytes": 211750,
+      "sha256": "9ee7b5b8b92c863843f05b0d392144407c1da821ba1217b3f6ab2e42e8b030b4"
+    }
+  },
+  "omoa-parque": {
+    "destination": "Parque central y plazas de Omoa",
+    "alt": "Parque central de Omoa con su fuente y vegetación.",
+    "position": "50% 50%",
+    "author": "No machine-readable author provided. Holgerkrug~commonswiki assumed (based on copyright claims).",
+    "title": "Omoa Honduras - Parque y McDonalds.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Omoa_Honduras_-_Parque_y_McDonalds.jpg",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Omoa_Honduras_-_Parque_y_McDonalds.jpg",
+    "downloadedFrom": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Omoa_Honduras_-_Parque_y_McDonalds.jpg",
+    "downloadedSha256": "6534a601a7c5806293052d42d956d6f56eaf667695fc4f2c367a2f190389072c",
+    "license": "Dominio público",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "accessedAt": "2026-12-17",
+    "changes": "Orientación normalizada, redimensión y compresión WebP. Recorte de presentación mediante CSS; sin alteración del contenido.",
+    "small": {
+      "src": "/images/attractions/omoa-parque-480.webp",
+      "width": 480,
+      "height": 360,
+      "bytes": 21522,
+      "sha256": "f70fdb964494ed0342275d4575f053cc7774de383a0e5bfa6072a89a153eaa12"
+    },
+    "large": {
+      "src": "/images/attractions/omoa-parque-960.webp",
+      "width": 960,
+      "height": 720,
+      "bytes": 69154,
+      "sha256": "66b7e177598c0912ba7d222b04fc4282ae0760505cc196eae851b0d88a407ae1"
+    }
+  }
+}

@@ -1,0 +1,755 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "TourIA Honduras · Del descubrimiento a la experiencia",
+    "locale": "es",
+    "quality_profile": "showcase",
+    "output": "docs/diagramas/flujo-funcionamiento.html",
+    "repository": {
+      "url": "https://github.com/acevallos31/TourIA-Honduras.git",
+      "revision": "4a976f37ebb9639b36dd5011f564ccbfc68b85db"
+    },
+    "feedback_links": false,
+    "views": [
+      {
+        "id": "guias",
+        "label": "Explorar las guías",
+        "focus": [
+          "portal",
+          "guia",
+          "atractivos",
+          "visita",
+          "compartir",
+          "creditos"
+        ],
+        "note": "Ocho guías con URL propia; los créditos se consultan en una página independiente."
+      },
+      {
+        "id": "plan",
+        "label": "Planificador e IA",
+        "focus": [
+          "preferencias",
+          "catalogo",
+          "condiciones",
+          "proveedor",
+          "reglas",
+          "local",
+          "resultado"
+        ],
+        "note": "OpenRouter o Nous son opcionales. La API valida el modelo y la selección; el resultado identifica IA o reglas."
+      },
+      {
+        "id": "ocupacion",
+        "label": "Recorrido de la ocupación",
+        "focus": [
+          "wokwi",
+          "mqtt",
+          "validar",
+          "postgres",
+          "lectura",
+          "panel",
+          "condiciones"
+        ],
+        "note": "Wokwi simula el aforo. MQTT transporta JSON; Node valida, PostgreSQL persiste y React consulta por HTTP."
+      },
+      {
+        "id": "realidad",
+        "label": "3D y realidad aumentada",
+        "focus": [
+          "experiencia",
+          "visor",
+          "camara",
+          "hiro",
+          "interaccion"
+        ],
+        "note": "AR de origin/main 4a976f3: GLB opcional, controles táctiles y pose Hiro retenida hasta 5 s; luego se oculta el modelo."
+      }
+    ],
+    "legend": {
+      "entries": {
+        "frontend": {
+          "label": "Interfaz y visualización"
+        },
+        "backend": {
+          "label": "Lógica del servidor"
+        },
+        "database": {
+          "label": "Persistencia"
+        },
+        "messagebus": {
+          "label": "Mensajería MQTT"
+        },
+        "external": {
+          "label": "Simulación Wokwi"
+        },
+        "security": {
+          "label": "Permiso del dispositivo"
+        }
+      }
+    }
+  },
+  "lanes": [
+    {
+      "id": "iot",
+      "label": "A · Ocupación turística: flujo independiente de datos simulados"
+    },
+    {
+      "id": "principal",
+      "label": "B · Planificar: criterios, condiciones y recomendaciones"
+    },
+    {
+      "id": "respaldo",
+      "label": "Respaldo identificado: reglas y catálogo local",
+      "variant": "exception"
+    },
+    {
+      "id": "guias",
+      "label": "C · Descubrir: guía turística, atractivos y enlaces compartibles"
+    },
+    {
+      "id": "ar",
+      "label": "D · Explorar el patrimonio: 3D y realidad aumentada"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "wokwi",
+      "lane": "iot",
+      "col": 0,
+      "type": "external",
+      "label": "Simular visitas",
+      "sublabel": "ESP32 en Wokwi",
+      "explanation": "Los sensores virtuales A y B cuentan entradas (A→B) y salidas (B→A) del piloto de Copán. El programa publica instantáneas con visitantes, capacidad, contadores y simulado=true. No es aforo real.",
+      "sources": [
+        {
+          "path": "iot/wokwi/sketch.ino"
+        },
+        {
+          "path": "iot/wokwi/sketch.ino"
+        }
+      ],
+      "tag": "Copán · simulado"
+    },
+    {
+      "id": "mqtt",
+      "lane": "iot",
+      "col": 1,
+      "type": "messagebus",
+      "label": "Publicar evento",
+      "sublabel": "MQTT · broker público",
+      "explanation": "El ESP32 publica JSON en test.mosquitto.org:1883, tópico touria/483442755384051713/copan/ocupacion. Usa QoS 0 y no retiene el mensaje. El broker transporta datos simulados; su origen no está autenticado.",
+      "sources": [
+        {
+          "path": "iot/wokwi/sketch.ino"
+        },
+        {
+          "path": "iot/wokwi/sketch.ino"
+        }
+      ]
+    },
+    {
+      "id": "validar",
+      "lane": "iot",
+      "col": 2,
+      "type": "backend",
+      "label": "Recibir y validar",
+      "sublabel": "Node.js · cola serial",
+      "explanation": "Dentro del proceso API, el consumidor MQTT se conecta y se suscribe solo si MQTT_ENABLED y PostgreSQL están configurados. Valida JSON, dispositivo, simulación y coherencia del aforo; descarta retenidos e inválidos. Serializa INSERT y registra fallos de persistencia.",
+      "sources": [
+        {
+          "path": "server/iot/service.mjs"
+        },
+        {
+          "path": "server/iot/validation.mjs"
+        },
+        {
+          "path": "server/iot/repository.mjs"
+        }
+      ]
+    },
+    {
+      "id": "postgres",
+      "lane": "iot",
+      "col": 3,
+      "type": "database",
+      "label": "Persistir ocupación",
+      "sublabel": "PostgreSQL · historial",
+      "explanation": "El repositorio inserta la medición asociada a ESP32-COPAN-01 y Copán. Conserva la fecha de recepción. Las lecturas recuperan la última medición o el historial; sin registros devuelven sin datos, no cero.",
+      "sources": [
+        {
+          "path": "server/iot/repository.mjs"
+        }
+      ]
+    },
+    {
+      "id": "panel",
+      "lane": "iot",
+      "col": 5,
+      "type": "frontend",
+      "label": "Mostrar ocupación",
+      "sublabel": "React · cada 10 s",
+      "explanation": "React consulta por HTTP el estado MQTT, la última ocupación y el historial cada diez segundos. Muestra fuente, simulación, antigüedad y alerta de alta ocupación; no recibe el dato directamente desde MQTT.",
+      "sources": [
+        {
+          "path": "src/components/OccupancyPanel.jsx"
+        },
+        {
+          "path": "server/iot/http.mjs"
+        }
+      ]
+    },
+    {
+      "id": "portal",
+      "lane": "principal",
+      "col": 0,
+      "type": "frontend",
+      "label": "Explorar destinos",
+      "sublabel": "Catálogo · ocho lugares",
+      "explanation": "El portal conserva los ocho IDs y las categorías del catálogo. La fotografía, el nombre y Ver destino abren una guía con URL propia. El catálogo continúa usando la API con respaldo local. Las guías enriquecidas son cambios locales de esta rama, documentados en docs/GUIAS_TURISTICAS.md; no forman parte todavía del commit base.",
+      "sources": [
+        {
+          "path": "src/data/destinations.mjs"
+        },
+        {
+          "path": "src/App.jsx"
+        }
+      ]
+    },
+    {
+      "id": "preferencias",
+      "lane": "principal",
+      "col": 1,
+      "type": "frontend",
+      "label": "Indicar preferencias",
+      "sublabel": "Formulario o conversación",
+      "explanation": "El usuario indica intereses, presupuesto y días, con origen y consulta opcionales. El selector existente consulta proveedores y catálogos dinámicos de modelos. OpenRouter y Nous Research requieren configuración propia; precios desconocidos no se consideran gratuitos.",
+      "sources": [
+        {
+          "path": "src/App.jsx"
+        },
+        {
+          "path": "src/components/ModelSelector.jsx"
+        },
+        {
+          "path": "src/components/AssistantChat.jsx"
+        }
+      ]
+    },
+    {
+      "id": "catalogo",
+      "lane": "principal",
+      "col": 2,
+      "type": "backend",
+      "label": "Filtrar catálogo",
+      "sublabel": "Node.js + PostgreSQL",
+      "explanation": "La API carga los destinos y aplica primero reglas deterministas: categoría, presupuesto y días. Selecciona hasta tres compatibles; si no hay coincidencias, marca alternativas y sus incumplimientos. La IA no elimina estos controles.",
+      "sources": [
+        {
+          "path": "server/index.mjs"
+        },
+        {
+          "path": "server/db.mjs"
+        },
+        {
+          "path": "src/lib/recommend.mjs"
+        }
+      ]
+    },
+    {
+      "id": "condiciones",
+      "lane": "principal",
+      "col": 3,
+      "type": "backend",
+      "label": "Consultar condiciones",
+      "sublabel": "Clima + ocupación",
+      "explanation": "El backend consulta Open-Meteo para los destinos seleccionados y lee su última medición IoT en PostgreSQL. Mantiene fuente, fecha y estados de dato ausente o antiguo. El clima dispone de caché de diez minutos.",
+      "sources": [
+        {
+          "path": "server/assistant.mjs"
+        },
+        {
+          "path": "server/weather.mjs"
+        },
+        {
+          "path": "server/iot/repository.mjs"
+        }
+      ]
+    },
+    {
+      "id": "proveedor",
+      "lane": "principal",
+      "col": 4,
+      "type": "backend",
+      "label": "Consultar IA opcional",
+      "sublabel": "OpenRouter o Nous",
+      "explanation": "Node selecciona el proveedor solicitado y valida el modelo contra su catálogo y la política de precios. Si está configurado, llama por HTTPS al endpoint fijo del proveedor. El modelo elige un destino ya filtrado y ordena actividades existentes; Node valida el JSON y compone el mensaje. Las claves permanecen en el servidor.",
+      "sources": [
+        {
+          "path": "server/ai/catalog.mjs"
+        },
+        {
+          "path": "server/ai/openrouter.mjs"
+        },
+        {
+          "path": "server/assistant.mjs"
+        }
+      ],
+      "tag": "Si hay proveedor válido"
+    },
+    {
+      "id": "resultado",
+      "lane": "principal",
+      "col": 5,
+      "type": "frontend",
+      "label": "Recibir recomendaciones",
+      "sublabel": "IA o reglas · abrir guía",
+      "explanation": "React muestra las recomendaciones, origen IA/reglas, proveedor/modelo cuando corresponde, clima y ocupación con fuentes y estados. Las alternativas señalan criterios incumplidos. Abrir un destino lleva a su guía local enriquecida; la fuente base acredita la presentación existente de recomendaciones.",
+      "sources": [
+        {
+          "path": "src/App.jsx"
+        },
+        {
+          "path": "src/components/LiveConditions.jsx"
+        },
+        {
+          "path": "src/components/AssistantChat.jsx"
+        }
+      ]
+    },
+    {
+      "id": "local",
+      "lane": "respaldo",
+      "col": 1,
+      "type": "frontend",
+      "label": "Usar catálogo local",
+      "sublabel": "Sin servicio disponible",
+      "explanation": "Si la API no responde o devuelve 502, 503 o 504, el planificador del navegador aplica reglas al catálogo local y lo identifica como demostración. No afirma haber consultado PostgreSQL ni inventa ocupación o clima.",
+      "sources": [
+        {
+          "path": "src/lib/planner.mjs"
+        }
+      ]
+    },
+    {
+      "id": "reglas",
+      "lane": "respaldo",
+      "col": 4,
+      "type": "backend",
+      "label": "Responder por reglas",
+      "sublabel": "Sin IA o respuesta inválida",
+      "explanation": "Si el proveedor no está configurado, falla o devuelve una selección inválida, el backend conserva el plan por reglas y sus condiciones consultadas. El mensaje informa que la IA generativa no está disponible.",
+      "sources": [
+        {
+          "path": "server/index.mjs"
+        },
+        {
+          "path": "server/assistant.mjs"
+        }
+      ]
+    },
+    {
+      "id": "experiencia",
+      "lane": "ar",
+      "col": 0,
+      "type": "frontend",
+      "label": "Elegir experiencia",
+      "sublabel": "Copán · Omoa · Pico",
+      "explanation": "Se elige Copán, Omoa o Pico Bonito desde el portal o la guía. Las rutas de visor y cámara son independientes. En origin/main 4a976f3, Copán intenta cargar la fotogrametría GLB del Altar M; Omoa y Pico usan geometrías procedurales conceptuales. La maqueta de Copán se conserva como respaldo ante un error del GLB. Este comportamiento de AR se documenta desde ese commit mediante git show, sin integrarlo en la rama local.",
+      "sources": [
+        {
+          "path": "src/App.jsx"
+        },
+        {
+          "path": "public/ar/scenes.js"
+        }
+      ]
+    },
+    {
+      "id": "visor",
+      "lane": "ar",
+      "col": 1,
+      "type": "frontend",
+      "label": "Explorar en 3D",
+      "sublabel": "Giro y zoom locales",
+      "explanation": "El visor A-Frame crea primero la geometría procedural. Para destino=copan añade el GLB del Altar M y, tras model-loaded con dimensiones válidas, lo centra, normaliza y retira la geometría anterior. model-error retira el GLB y mantiene la maqueta. El arrastre gira horizontal y verticalmente; los botones acercan, alejan y restablecen. No necesita cámara. El archivo GLB está referenciado, pero no figura en el árbol Git de 4a976f3: su carga depende de que se incorpore al recurso local.",
+      "sources": [
+        {
+          "path": "public/ar/preview.js"
+        },
+        {
+          "path": "public/ar/scenes.js"
+        }
+      ]
+    },
+    {
+      "id": "camara",
+      "lane": "ar",
+      "col": 2,
+      "type": "security",
+      "label": "Permitir cámara",
+      "sublabel": "HTTPS o localhost",
+      "explanation": "El usuario pulsa Iniciar cámara RA y concede permiso. Se requiere contexto seguro y una cámara disponible. Si no puede usarse, la interfaz conserva el enlace a la alternativa 3D.",
+      "sources": [
+        {
+          "path": "public/ar/camera.js"
+        }
+      ],
+      "icon": "decision"
+    },
+    {
+      "id": "hiro",
+      "lane": "ar",
+      "col": 3,
+      "type": "frontend",
+      "label": "Reconocer Hiro",
+      "sublabel": "Seguimiento de patrón",
+      "explanation": "AR.js/ARToolKit reconoce el patrón Hiro y actualiza la pose de una entidad independiente mediante la matriz del marcador detectado, con suavizado configurado. Al perder Hiro después de una detección se conserva la última pose y la interacción durante cinco segundos. Si vuelve antes, se cancela el temporizador y se actualiza el anclaje. Si no vuelve, el temporizador oculta el modelo y deshabilita los controles. Esta retención temporal no es seguimiento continuo sin marcador ni reconocimiento NFT de imágenes naturales.",
+      "sources": [
+        {
+          "path": "public/ar/camera.js"
+        }
+      ]
+    },
+    {
+      "id": "interaccion",
+      "lane": "ar",
+      "col": 4,
+      "type": "frontend",
+      "label": "Explorar el modelo",
+      "sublabel": "Girar · ampliar · explicar",
+      "explanation": "En cámara AR, un dedo gira el modelo en los ejes horizontal y vertical; dos dedos cambian la escala mediante pinza. Girar 45° y restablecer siguen disponibles mientras la interacción está habilitada. Copán muestra una descripción del Altar M, atribuida en el código a sandma / Sketchfab / CC BY 4.0; no activa el resaltado por piezas de la fotogrametría. Omoa y Pico conservan selección, resaltado y explicación de partes conceptuales. Sin GLB se conserva la geometría procedural; cinco segundos sin Hiro ocultan el modelo y deshabilitan los controles.",
+      "sources": [
+        {
+          "path": "public/ar/camera.js"
+        },
+        {
+          "path": "public/ar/scenes.js"
+        }
+      ]
+    },
+    {
+      "id": "lectura",
+      "lane": "iot",
+      "col": 4,
+      "type": "backend",
+      "label": "Consultar mediciones",
+      "sublabel": "API · GET /api/iot",
+      "explanation": "React solicita la última medición, el historial y el estado MQTT por HTTP. Los manejadores Node consultan PostgreSQL y devuelven JSON con fuente, antigüedad y simulado=true. Si faltan registros o servicio, no se inventa aforo cero.",
+      "sources": [
+        {
+          "path": "server/iot/http.mjs"
+        },
+        {
+          "path": "server/iot/repository.mjs"
+        }
+      ]
+    },
+    {
+      "id": "guia",
+      "lane": "guias",
+      "col": 1,
+      "type": "frontend",
+      "label": "Abrir la guía",
+      "sublabel": "/destinos/<slug>",
+      "explanation": "Cada destino tiene URL propia y contenido editorial local. La guía recupera el registro de /api/destinations para conservar nombre, presupuesto, días, actividades y disponibilidad AR del backend. Solo utiliza findDestino como respaldo identificado si el servicio falla; si un catálogo válido retira el destino, no reaparecen sus valores antiguos. Esta corrección y las guías son cambios locales sin commit; las referencias Git adjuntas acreditan el catálogo de origin/main, no esos archivos nuevos.",
+      "tag": "Guías · cambio local",
+      "sources": [
+        {
+          "path": "src/data/destinations.mjs"
+        },
+        {
+          "path": "src/data/destination-photos.json"
+        }
+      ]
+    },
+    {
+      "id": "atractivos",
+      "lane": "guias",
+      "col": 2,
+      "type": "frontend",
+      "label": "Elegir qué conocer",
+      "sublabel": "Lugares + fuentes",
+      "explanation": "Cada guía presenta cuatro o cinco atractivos, ubicación, actividades y fuentes. Distingue lo que está en el destino de las excursiones cercanas. Las fotografías locales verificadas tienen atribución independiente; un lugar sin fotografía verificada se presenta sin imagen.",
+      "tag": "Guías · cambio local",
+      "sources": [
+        {
+          "path": "src/data/destinations.mjs"
+        },
+        {
+          "path": "src/data/destination-photos.json"
+        }
+      ]
+    },
+    {
+      "id": "visita",
+      "lane": "guias",
+      "col": 3,
+      "type": "frontend",
+      "label": "Preparar la visita",
+      "sublabel": "Clima · IoT · plan · AR",
+      "explanation": "La guía consulta clima y ocupación mediante los servicios existentes. El aforo se identifica como simulado. Permite abrir el planificador y, para Copán, Omoa y Pico Bonito, las experiencias 3D y cámara RA. Los datos ausentes se muestran como no disponibles.",
+      "tag": "Guías · cambio local",
+      "sources": [
+        {
+          "path": "src/data/destinations.mjs"
+        },
+        {
+          "path": "src/data/destination-photos.json"
+        }
+      ]
+    },
+    {
+      "id": "compartir",
+      "lane": "guias",
+      "col": 4,
+      "type": "frontend",
+      "label": "Compartir la guía",
+      "sublabel": "Copiar enlace",
+      "explanation": "El enlace /destinos/<slug> se puede copiar y pegar en WhatsApp. El destinatario necesita acceso al servidor donde esté publicada esta versión. La guía usa fotografías locales; mapas y fuentes externas se abren solo al pulsar sus enlaces.",
+      "tag": "Guías · cambio local",
+      "sources": [
+        {
+          "path": "src/data/destinations.mjs"
+        },
+        {
+          "path": "src/data/destination-photos.json"
+        }
+      ]
+    },
+    {
+      "id": "creditos",
+      "lane": "guias",
+      "col": 5,
+      "type": "frontend",
+      "label": "Consultar créditos",
+      "sublabel": "Página independiente",
+      "explanation": "Los enlaces de crédito abren /creditos-fotografias. La lista compacta muestra autor, origen, licencia y modificaciones; puede filtrarse por destino. No sustituye la guía turística ni ocupa la navegación principal.",
+      "tag": "Guías · cambio local",
+      "sources": [
+        {
+          "path": "src/data/destinations.mjs"
+        },
+        {
+          "path": "src/data/destination-photos.json"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "iot-pub",
+      "from": "wokwi",
+      "to": "mqtt",
+      "label": "JSON",
+      "role": "async",
+      "variant": "dashed"
+    },
+    {
+      "id": "iot-sql",
+      "from": "validar",
+      "to": "postgres",
+      "label": "INSERT"
+    },
+    {
+      "id": "prefs-api",
+      "from": "preferencias",
+      "to": "catalogo",
+      "label": "HTTP"
+    },
+    {
+      "id": "catalogo-contexto",
+      "from": "catalogo",
+      "to": "condiciones"
+    },
+    {
+      "id": "contexto-ia",
+      "from": "condiciones",
+      "to": "proveedor",
+      "label": "Con IA"
+    },
+    {
+      "id": "ia-vista",
+      "from": "proveedor",
+      "to": "resultado",
+      "label": "JSON válido"
+    },
+    {
+      "id": "lectura-iot",
+      "from": "postgres",
+      "to": "condiciones",
+      "label": "último dato",
+      "role": "branch"
+    },
+    {
+      "id": "sin-ia",
+      "from": "condiciones",
+      "to": "reglas",
+      "label": "Sin IA",
+      "role": "branch"
+    },
+    {
+      "id": "error-ia",
+      "from": "proveedor",
+      "to": "reglas",
+      "label": "Fallo IA",
+      "role": "error"
+    },
+    {
+      "id": "reglas-vista",
+      "from": "reglas",
+      "to": "resultado",
+      "label": "reglas",
+      "role": "return"
+    },
+    {
+      "id": "api-local",
+      "from": "preferencias",
+      "to": "local",
+      "label": "Sin API",
+      "role": "error"
+    },
+    {
+      "id": "local-vista",
+      "from": "local",
+      "to": "resultado",
+      "label": "reglas locales",
+      "role": "return"
+    },
+    {
+      "id": "ar-vista",
+      "from": "experiencia",
+      "to": "visor"
+    },
+    {
+      "id": "ar-permitida",
+      "from": "camara",
+      "to": "hiro",
+      "label": "Permiso"
+    },
+    {
+      "id": "ar-enfocar",
+      "from": "hiro",
+      "to": "interaccion",
+      "label": "Detectado"
+    },
+    {
+      "id": "ar-alternativa",
+      "from": "camara",
+      "to": "visor",
+      "label": "Sin cámara",
+      "role": "return"
+    },
+    {
+      "id": "iot-sub",
+      "from": "mqtt",
+      "to": "validar",
+      "label": "evento MQTT",
+      "role": "async",
+      "variant": "dashed"
+    },
+    {
+      "id": "iot-dato",
+      "from": "postgres",
+      "to": "lectura",
+      "label": "dato leído (SQL)"
+    },
+    {
+      "id": "iot-ui",
+      "from": "lectura",
+      "to": "panel",
+      "label": "HTTP JSON · 10 s"
+    },
+    {
+      "id": "web-guia",
+      "from": "portal",
+      "to": "guia",
+      "label": "Abrir destino",
+      "role": "branch"
+    },
+    {
+      "id": "guia-lugares",
+      "from": "guia",
+      "to": "atractivos"
+    },
+    {
+      "id": "lugares-visita",
+      "from": "atractivos",
+      "to": "visita"
+    },
+    {
+      "id": "guia-enlace",
+      "from": "visita",
+      "to": "compartir",
+      "label": "Copiar URL"
+    },
+    {
+      "id": "guia-creditos",
+      "from": "compartir",
+      "to": "creditos",
+      "label": "Ver autoría"
+    },
+    {
+      "id": "web-prefs",
+      "from": "portal",
+      "to": "preferencias",
+      "label": "Planificar",
+      "role": "branch"
+    },
+    {
+      "id": "portal-ar",
+      "from": "portal",
+      "to": "experiencia",
+      "label": "Abrir AR",
+      "role": "branch",
+      "route": "return-left",
+      "fromSide": "left",
+      "toSide": "left",
+      "labelSegment": 1,
+      "labelDx": 60
+    },
+    {
+      "id": "ar-camara",
+      "from": "experiencia",
+      "to": "camara",
+      "label": "Cámara RA",
+      "role": "branch"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Del lugar al plan",
+      "items": [
+        "La guía consulta el catálogo de la API; presupuesto, días, actividades y disponibilidad AR conservan sus valores actuales. El respaldo local se identifica.",
+        "El acceso a fuentes y mapas es voluntario; las fotografías se sirven desde TourIA."
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "La IA y sus límites",
+      "items": [
+        "OpenRouter y Nous son proveedores externos opcionales, con modelos consultados dinámicamente.",
+        "Los precios desconocidos no se consideran gratuitos; la API valida la selección. Una falla conserva las reglas."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Real y simulado",
+      "items": [
+        "MQTT y PostgreSQL transportan y persisten datos reales de una simulación Wokwi. React consulta por HTTP.",
+        "El piloto cubre Copán; la falta de medición en otros destinos no implica ocupación cero.",
+        "Copán intenta mostrar fotogrametría del Altar M; si el GLB falla, conserva la maqueta. Omoa y Pico siguen siendo modelos conceptuales."
+      ]
+    },
+    {
+      "dot": "slate",
+      "title": "Evidencia del código",
+      "items": [
+        "Fuentes verificadas en origin/main 4a976f3 mediante git show. La rama local sigue en fb8fa54: esta descripción de AR no significa que ya se haya integrado.",
+        "Hiro conserva la última pose hasta 5 s sin marcador; después oculta el modelo y deshabilita controles. La aceptación docente del seguimiento de patrón sigue pendiente.",
+        "El GLB del Altar M está referenciado, pero no versionado en ese commit. Las guías y la corrección de su consulta al catálogo son cambios locales sin commit."
+      ]
+    }
+  ]
+}

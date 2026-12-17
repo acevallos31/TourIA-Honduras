@@ -90,3 +90,6 @@
 .modelPickerToggle{grid-column:1/-1;display:flex!important;align-items:center;gap:7px!important;cursor:pointer}
 .modelPickerToggle input{accent-color:#205945}
 @media(max-width:700px){.modelPickerControls{grid-template-columns:1fr}}
+
+.modelProvider{display:flex;flex-direction:column;gap:7px;font-size:.82rem;font-weight:700;color:#2b5142}
+.modelProvider select{padding:10px;border:1px solid #b9cabc;border-radius:6px;background:white;color:#204231;max-width:100%}

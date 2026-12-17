@@ -28,8 +28,7 @@
       false,
     );
     document.getElementById('touria-model').setAttribute('scale', '1 1 1');
-    if (model === TourIAScene.scenes.copan)
-      TourIAScene.copanSelector(document.getElementById('touria-model'));
+    TourIAScene.modelSelector(document.getElementById('touria-model'), model);
     scene.style.touchAction = 'none';
     scene.addEventListener('renderstart', ready, { once: true });
     if (scene.renderStarted) ready();

@@ -250,22 +250,26 @@
           ),
         );
       });
-    if (chosen === 'copan')
-      TourIAScene.copanSelector(modelEntity, (mode, note) => {
-        singleObject = mode !== 'site';
-        points = singleObject
-          ? [
-              {
-                title: mode === 'altar' ? 'Altar M' : 'Estela M',
-                text: note,
-                parts: [],
-              },
-            ]
-          : sitePoints;
-        selected = -1;
-        renderPoints();
-        if (visible) tracking(true);
-      });
+    TourIAScene.modelSelector(modelEntity, model, (mode, note) => {
+      singleObject = mode !== 'site';
+      points = singleObject
+        ? [
+            {
+              title:
+                mode === 'terrain'
+                  ? 'Relieve'
+                  : mode === 'altar'
+                    ? 'Altar M'
+                    : 'Estela M',
+              text: note,
+              parts: [],
+            },
+          ]
+        : sitePoints;
+      selected = -1;
+      renderPoints();
+      if (visible) tracking(true);
+    });
     const fingers = new Map();
     let distance = 0;
     scene.style.touchAction = 'none';

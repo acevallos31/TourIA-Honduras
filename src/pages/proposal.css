@@ -175,6 +175,50 @@
 @media(max-width:1020px){.pBrandGrid{grid-template-columns:1fr}.pPalette ul{grid-template-columns:repeat(3,minmax(0,1fr))}.pTone ul{grid-template-columns:1fr}}
 @media(max-width:560px){.pLogoCard,.pPalette,.pType,.pTone{padding:24px 20px}.pLogoMark{font-size:58px}.pLogoWord{font-size:40px}.pPalette ul{grid-template-columns:1fr 1fr}.pType{grid-template-columns:1fr}.pTypeSample{font-size:48px}}
 
+/* Mercado objetivo */
+.pSegment{display:grid;grid-template-columns:1.2fr 1fr;gap:22px}
+.pSegmentMain{padding:36px;border-radius:18px;color:#eef2e8;background:linear-gradient(150deg,#205945,#103c32)}
+.pSegmentMain h3{font-family:'Playfair Display',Georgia,serif;font-size:clamp(26px,2.6vw,34px);line-height:1.2;margin:16px 0 12px;color:#f9f6ea}
+.pSegmentMain>p{max-width:520px;font-size:.95rem;line-height:1.75;color:#c9dacd}
+.pSegmentMain dl{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:26px 0 14px}
+.pSegmentMain dl div{padding:14px 16px;border-radius:12px;background:rgba(255,255,255,.07)}
+.pSegmentMain dt{font-size:.64rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#d9b875}
+.pSegmentMain dd{margin:6px 0 0;font-size:.92rem;font-weight:700;color:#f4f2e6}
+.pSegmentMain>small{font-size:.72rem;color:#a9c4b3}
+.pTraits{padding:32px;border:1px solid var(--line);border-radius:18px;background:#fff}
+.pTraits h3{font-family:'Playfair Display',Georgia,serif;font-size:1.35rem;margin-bottom:14px}
+.pTraits ul{list-style:none;margin:0;padding:0}
+.pTraits li{position:relative;padding:12px 0 12px 28px;border-top:1px solid #eeeee4;font-size:.9rem;line-height:1.6;color:#3f5549}
+.pTraits li:first-child{border-top:0}
+.pTraits li::before{content:'✦';position:absolute;left:2px;top:12px;color:#c58b4d;font-size:.8rem}
+.pSubhead{margin:64px 0 22px;font-family:'Playfair Display',Georgia,serif;font-size:clamp(24px,2.4vw,30px)}
+.pSubhead em{color:#b9804c}
+.pNeeds{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.pNeeds li{display:flex;gap:14px;padding:22px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.pNeeds .pBenefitIcon{flex:0 0 42px;width:42px;height:42px;font-weight:700}
+.pNeeds b{font-size:.95rem}
+.pNeeds p{margin-top:5px;font-size:.84rem;line-height:1.55;color:var(--muted)}
+.pPersonas{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.pPersona{padding:30px;border:1px solid var(--line);border-radius:18px;background:#fff}
+.pPersona header{display:flex;align-items:center;gap:16px}
+.pAvatar{display:grid;place-items:center;flex:0 0 56px;height:56px;border-radius:50%;background:var(--sand);color:#93622f;font-family:'Playfair Display',Georgia,serif;font-size:1.2rem;font-weight:700}
+.pPersona h4{font-family:'Playfair Display',Georgia,serif;font-size:1.3rem}
+.pPersona header small{font-size:.8rem;color:var(--muted)}
+.pPersona blockquote{margin:20px 0;padding:16px 18px;border-left:3px solid var(--gold);border-radius:0 10px 10px 0;background:#faf5ea;font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:1.02rem;line-height:1.55;color:#5d4a2c}
+.pPersona dl{display:grid;gap:12px;margin:0}
+.pPersona dt{font-size:.64rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#9a6c3c}
+.pPersona dd{margin:4px 0 0;font-size:.88rem;line-height:1.6;color:#3f5549}
+.pPersona .pPersonaHelp{padding:14px 16px;border-radius:10px;background:#e1ecdf}
+.pPersona .pPersonaHelp dt{color:#2b5d45}
+.pSecondary{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px}
+.pSecondary article{padding:26px 30px;border:1px dashed #cfd6c8;border-radius:18px}
+.pSecondary h4{font-family:'Playfair Display',Georgia,serif;font-size:1.2rem;margin:14px 0 6px}
+.pSecondary p{font-size:.88rem;line-height:1.6;color:var(--muted)}
+.proposal .pNote{max-width:860px;margin-top:28px;padding:16px 20px;border-radius:12px;background:#f1ede1;font-size:.8rem;line-height:1.7;color:#5b6559}
+.pNote b{color:var(--ink)}
+@media(max-width:1020px){.pSegment,.pPersonas,.pSecondary{grid-template-columns:1fr}.pNeeds{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.pSegmentMain,.pTraits,.pPersona{padding:24px 20px}.pSegmentMain dl{grid-template-columns:1fr}.pNeeds{grid-template-columns:1fr}.pSubhead{margin-top:48px}.pSecondary article{padding:22px 20px}}
+
 /* Pie */
 .pFooter a{color:#e8c48a;text-decoration:underline;text-underline-offset:4px;line-height:2}
 .pFooter a:hover{color:#f3d6a4}

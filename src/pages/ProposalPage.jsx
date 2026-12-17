@@ -3,6 +3,7 @@ import {DestinationPhoto, PhotoCredit} from '../components/DestinationPhoto.jsx'
 import {secciones, datosClave} from '../data/proposal.mjs';
 import ValueSection from './proposal/ValueSection.jsx';
 import IdentitySection from './proposal/IdentitySection.jsx';
+import MarketSection from './proposal/MarketSection.jsx';
 import './proposal.css';
 
 function useSeccionActiva(ids) {
@@ -117,6 +118,7 @@ export default function ProposalPage() {
       <Facts/>
       <ValueSection/>
       <IdentitySection/>
+      <MarketSection/>
     </main>
     <ProposalFooter/>
   </div>;

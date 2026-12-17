@@ -6,6 +6,7 @@ export const secciones = [
   {id: 'inicio', label: 'Inicio'},
   {id: 'propuesta', label: 'Propuesta'},
   {id: 'identidad', label: 'Identidad'},
+  {id: 'mercado', label: 'Mercado'},
 ];
 
 export const problemas = [
@@ -48,6 +49,52 @@ export const tono = [
     decimos: '«Descubre Honduras a tu manera.»', evitamos: '«Consulte el listado de destinos.»'},
   {rasgo: 'Transparente', texto: 'Aclaramos siempre qué es estimado, simulado o generado por IA.',
     decimos: '«Costo orientativo por persona.»', evitamos: '«El mejor precio garantizado.»'},
+];
+
+export const segmento = {
+  titulo: 'Turistas nacionales de 20 a 40 años',
+  texto: 'Personas que viven en San Pedro Sula, Tegucigalpa o La Ceiba y planifican escapadas cortas dentro de Honduras, con tiempo y presupuesto definidos.',
+  datos: [
+    {k: 'Edad', v: '20 a 40 años'},
+    {k: 'Ciudades', v: 'San Pedro Sula, Tegucigalpa y La Ceiba'},
+    {k: 'Duración', v: 'Escapadas de 1 a 3 días'},
+    {k: 'Presupuesto', v: 'L 850 a L 5,200 por persona*'},
+  ],
+};
+
+export const caracteristicas = [
+  'Viajan en fines de semana largos, feriados y vacaciones cortas.',
+  'Organizan el viaje en pareja, con amigos o en familia, y deciden en grupo.',
+  'Descubren destinos en redes sociales y comparten planes por mensajería.',
+  'Usan principalmente el teléfono para buscar y comparar opciones.',
+  'Les atraen la playa, la cultura y la naturaleza del país.',
+];
+
+export const necesidades = [
+  {icono: '⇄', titulo: 'Comparar rápido', texto: 'Ver en un solo lugar qué opciones caben en su presupuesto y sus días.'},
+  {icono: 'L', titulo: 'Estimar el costo', texto: 'Tener una referencia por persona antes de decidir con el grupo.'},
+  {icono: '✓', titulo: 'Confiar en los datos', texto: 'Saber de dónde viene la información y qué tan actual es.'},
+  {icono: '◈', titulo: 'Inspirarse', texto: 'Ver el destino antes de ir para entusiasmar a quienes los acompañan.'},
+];
+
+export const perfiles = [
+  {iniciales: 'DM', nombre: 'Daniela', edad: 27, ciudad: 'San Pedro Sula', rol: 'Analista contable',
+    cita: 'Quiero ver opciones reales para el feriado sin pasar horas revisando redes sociales.',
+    busca: 'Playa o naturaleza para ir con amigas, con L 2,000 a L 3,000 por persona.',
+    frena: 'Información dispersa y precios que no sabe si siguen vigentes.',
+    ayuda: 'Filtra por presupuesto y días y comparte con su grupo el destino recomendado.'},
+  {iniciales: 'CR', nombre: 'Carlos', edad: 35, ciudad: 'Tegucigalpa', rol: 'Docente y padre de familia',
+    cita: 'Necesito saber cuánto nos costará y qué clima habrá antes de salir con mis hijos.',
+    busca: 'Escapadas culturales de uno o dos días con su familia.',
+    frena: 'Poco tiempo para investigar y temor a improvisar en el destino.',
+    ayuda: 'Consulta el clima con fuente y explora Copán u Omoa en 3D antes de decidir.'},
+];
+
+export const segmentosSecundarios = [
+  {etiqueta: 'Segmento secundario', titulo: 'Comunidades universitarias',
+    texto: 'Estudiantes y docentes que buscan escapadas económicas y valoran probar tecnologías como IA y realidad aumentada.'},
+  {etiqueta: 'A futuro', titulo: 'Operadores y oficinas de turismo',
+    texto: 'Podrían aportar información verificada de horarios y precios. No forman parte del prototipo actual.'},
 ];
 
 export const pasos = [

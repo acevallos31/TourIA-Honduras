@@ -706,5 +706,152 @@
     glb.setAttribute('gltf-model', 'url(/ar/terrain/' + id + '.glb)');
     base.append(glb);
   }
-  window.TourIAScene = { createScene, scenes, copanSelector, modelSelector };
+
+  const arPhotos = {
+    copan: [
+      ['Escalinata jeroglifica', 'copan-escalinata-960.webp'],
+      ['Juego de pelota', 'copan-pelota-960.webp'],
+      ['Gran Plaza', 'copan-plaza-960.webp'],
+      ['Museo de Escultura', 'copan-museo-960.webp']
+    ],
+    comayagua: [
+      ['CAXA', 'comayagua-caxa-960.webp'],
+      ['Iglesia La Merced', 'comayagua-merced-960.webp'],
+      ['Museo', 'comayagua-museo-960.webp'],
+      ['Plaza Central', 'comayagua-plaza-630.webp']
+    ],
+    omoa: [
+      ['Parque de Omoa', 'omoa-parque-960.webp'],
+      ['Playa de Omoa', 'omoa-playa-800.webp']
+    ],
+    roatan: [
+      ['Parque Gumbalimba', 'roatan-gumbalimba-960.webp'],
+      ['Half Moon Bay', 'roatan-half-moon-960.webp']
+    ],
+    tela: [
+      ['Jardin Botanico Lancetilla', 'tela-lancetilla-960.webp']
+    ],
+    yojoa: [
+      ['Cataratas de Pulhapanzak', 'yojoa-pulhapanzak-960.webp'],
+      ['Los Naranjos', 'yojoa-naranjos-500.webp']
+    ],
+    lempira: [
+      ['Parque Nacional Celaque', 'gracias-celaque-960.webp']
+    ],
+    pico: [
+      ['Rio Cangrejal', 'pico-cangrejal-960.webp']
+    ]
+  };
+
+  function photoSelector(base, model, onChange) {
+    modelSelector(base, model, onChange);
+
+    const id = Object.keys(scenes).find(
+      key => scenes[key] === model
+    );
+
+    const photos = arPhotos[id] || [];
+    if (!photos.length) return;
+
+    const host = document.querySelector('.chip, .overlay>div');
+    if (!host) return;
+
+    function install() {
+      const select = host.querySelector('.copan-select');
+      if (!select) return false;
+
+      const group = document.createElement('optgroup');
+      group.label = 'Fotografias reales';
+
+      photos.forEach(([title, file], index) => {
+        group.append(new Option(title, 'photo-' + index));
+      });
+
+      select.append(group);
+
+      const photo = document.createElement('a-entity');
+      photo.setAttribute('visible', false);
+
+      const panel = document.createElement('a-image');
+      panel.setAttribute('width', '2.2');
+      panel.setAttribute('height', '1.45');
+      panel.setAttribute('position', '0 0.95 0');
+      panel.setAttribute('rotation', onChange ? '-35 0 0' : '0 0 0');
+      panel.setAttribute('material', 'shader: flat; side: double');
+
+      const label = document.createElement('a-text');
+      label.setAttribute('align', 'center');
+      label.setAttribute('color', '#ffffff');
+      label.setAttribute('width', '3.2');
+      label.setAttribute('position', '0 0.12 0.03');
+      label.setAttribute('rotation', onChange ? '-35 0 0' : '0 0 0');
+
+      photo.append(panel, label);
+      base.append(photo);
+
+      select.addEventListener('change', event => {
+        const mode = select.value;
+
+        if (!mode.startsWith('photo-')) {
+          photo.setAttribute('visible', false);
+          return;
+        }
+
+        event.stopImmediatePropagation();
+
+        const index = Number(mode.slice(6));
+        const [title, file] = photos[index];
+
+        Array.from(base.children).forEach(el => {
+          if (el !== photo) {
+            el.setAttribute('visible', false);
+            el.classList.remove('ar-part');
+          }
+        });
+
+        const url = '/images/attractions/' + file;
+
+        panel.setAttribute('src', url);
+        label.setAttribute('value', title);
+        photo.setAttribute('visible', true);
+
+        const image = new Image();
+        image.onload = () => {
+          if (select.value !== mode) return;
+          const height = 2.2 * image.height / image.width;
+          panel.setAttribute('height', height);
+        };
+        image.src = url;
+
+        const note = document.querySelector(
+          '[data-description],.chip small'
+        );
+
+        if (note) note.textContent = title + ' - Fotografia real';
+
+        const credit = host.querySelector('.terrain-credit');
+        if (credit) credit.hidden = true;
+
+        onChange?.('photo', title + ' - Fotografia del atractivo turistico.');
+      }, true);
+
+      return true;
+    }
+
+    if (!install()) {
+      const observer = new MutationObserver(() => {
+        if (install()) observer.disconnect();
+      });
+      observer.observe(host, {childList: true, subtree: true});
+      setTimeout(() => observer.disconnect(), 30000);
+    }
+  }
+
+  window.TourIAScene = {
+    createScene,
+    scenes,
+    copanSelector,
+    modelSelector: photoSelector
+  };
+
 })();
